@@ -1,5 +1,5 @@
 <template>
-    <div class="shadow-lg ns-box w-[85.71vw] md:w-[60vw] lg:w-[40vw] h-[75vh] flex flex-col overflow-hidden">
+    <div class="shadow-lg ns-box w-[94vw] md:w-[72vw] lg:w-[54vw] h-[78vh] flex flex-col overflow-hidden karlabs-pos-popup karlabs-pos-pending-popup">
         <div class="p-2 flex justify-between text-fontcolor items-center ns-box-header border-b">
             <h3 class="font-semibold">{{ __( 'Orders' ) }}</h3>
             <div>

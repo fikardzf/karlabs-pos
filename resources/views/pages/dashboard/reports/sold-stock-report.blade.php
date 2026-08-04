@@ -9,7 +9,7 @@
         </div>
         <ns-sold-stock-report 
             storeName="{{ ns()->option->get( 'ns_store_name' ) }}" 
-            storeLogo="{{ ns()->option->get( 'ns_store_rectangle_logo' ) }}" v-cloak>
+            storeLogo="{{ ns()->option->get( 'ns_store_rectangle_logo' ) ?: asset( 'images/karlabs/karlabs-logo-transparent.png' ) }}" v-cloak>
         </ns-sold-stock-report>
     </div>
 </div>

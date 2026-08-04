@@ -1,11 +1,11 @@
 <template>
-    <div class="flex justify-between items-center flex-shrink-0">
-        <span class="hidden md:inline-block px-2">{{ __( 'Howdy, {name}' ).replace( '{name}', this.displayName ) }}</span>
-        <span class="md:hidden px-2">{{ displayName }}</span>
-        <div class="px-2">
-            <div class="overflow-hidden rounded-full bg-gray-600">
-                <ns-avatar-image :url="avatarUrl" :name="displayName"></ns-avatar-image>
-            </div>
+    <div class="karlabs-avatar-content flex min-w-0 items-center justify-between flex-shrink-0">
+        <div class="karlabs-avatar-copy min-w-0 text-left">
+            <span class="karlabs-avatar-kicker">{{ __( 'Account' ) }}</span>
+            <span class="karlabs-avatar-name truncate">{{ displayName }}</span>
+        </div>
+        <div class="karlabs-avatar-image-wrap overflow-hidden rounded-full bg-gray-600">
+            <ns-avatar-image :url="avatarUrl" :name="displayName"></ns-avatar-image>
         </div>
     </div>
 </template>

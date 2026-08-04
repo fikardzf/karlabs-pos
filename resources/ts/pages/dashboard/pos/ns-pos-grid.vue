@@ -1,21 +1,21 @@
 <template>
-    <div id="pos-grid" class="flex-auto flex flex-col overflow-hidden">
+    <div id="pos-grid" class="flex-auto flex flex-col overflow-hidden karlabs-pos-grid">
         <div id="tools" class="flex pl-2" v-if="visibleSection === 'grid'">
-            <div @click="switchTo( 'cart' )" class="switch-cart flex cursor-pointer rounded-tl-lg rounded-tr-lg px-3 py-2 border-t border-r border-l">
+            <button type="button" @click="switchTo( 'cart' )" :aria-label="__( 'Open cart' )" class="switch-cart flex cursor-pointer rounded-tl-lg rounded-tr-lg px-3 py-2 border-t border-r border-l">
                 <span>{{ __( 'Cart' ) }}</span>
                 <span v-if="order" class="products-count flex items-center justify-center text-sm rounded-full h-6 w-6 ml-1">{{ cartProducts.length }}</span>
-            </div>
-            <div @click="switchTo( 'grid' )" class="switch-grid cursor-pointer rounded-tl-lg rounded-tr-lg px-3 py-2 font-semibold">
+            </button>
+            <button type="button" @click="switchTo( 'grid' )" aria-current="page" class="switch-grid cursor-pointer rounded-tl-lg rounded-tr-lg px-3 py-2 font-semibold">
                 {{ __( 'Products' ) }}
-            </div>
+            </button>
         </div>
-        <div id="grid-container" class="rounded shadow  overflow-hidden flex-auto flex flex-col">
-            <div id="grid-header" class="p-2 border-b ">
+        <div id="grid-container" class="rounded shadow overflow-hidden flex-auto flex flex-col karlabs-pos-surface">
+            <div id="grid-header" class="p-2 border-b karlabs-pos-grid-header">
                 <div class="border rounded flex  overflow-hidden">
-                    <button :title="__( 'Search for products.' )" @click="openSearchPopup()" class="w-10 h-10 border-r  outline-hidden">
+                    <button type="button" :title="__( 'Search for products.' )" :aria-label="__( 'Search for products' )" @click="openSearchPopup()" class="w-10 h-10 border-r outline-hidden">
                         <i class="las la-search"></i>
                     </button>
-                    <button :title="__( 'Toggle merging similar products.' )" @click="posToggleMerge()" :class="settings.ns_pos_items_merge ? 'pos-button-clicked' : ''" class="outline-hidden w-10 h-10 border-r ">
+                    <button type="button" :title="__( 'Toggle merging similar products.' )" :aria-pressed="settings.ns_pos_items_merge" @click="posToggleMerge()" :class="settings.ns_pos_items_merge ? 'pos-button-clicked' : ''" class="outline-hidden w-10 h-10 border-r ">
                         <i class="las la-compress-arrows-alt"></i>
                     </button>
                     <template v-if="options.ns_pos_barcode_reader_type === 'wireless'">
@@ -32,14 +32,18 @@
                         </template>
                     </template>
                     <template v-else>
-                        <button :title="__( 'Toggle auto focus.' )" 
+                        <button type="button" :title="__( 'Toggle auto focus.' )" :aria-label="__( 'Toggle scanner autofocus' )" :aria-pressed="options.ns_pos_force_autofocus" 
                             @click="options.ns_pos_force_autofocus = ! options.ns_pos_force_autofocus" 
                             :class="options.ns_pos_force_autofocus ? 'pos-button-clicked' : ''" 
                             class="outline-hidden w-10 h-10 border-r">
                             <i class="las la-barcode"></i>
                         </button>
                     </template>
-                    <input ref="search" v-model="barcode" type="text" class="flex-auto outline-hidden px-2 ">
+                    <input ref="search" v-model="barcode" @keydown.enter.prevent="submitSearch( barcode )" type="text" autocomplete="off" inputmode="search" :placeholder="__( 'Scan barcode or type SKU' )" :aria-label="__( 'Barcode or SKU input' )" class="flex-auto outline-hidden px-2 karlabs-pos-scanner-input">
+                    <span class="karlabs-pos-scanner-status" aria-live="polite">
+                        <i class="las la-barcode" aria-hidden="true"></i>
+                        {{ options.ns_pos_force_autofocus ? __( 'Scanner ready' ) : __( 'Manual input' ) }}
+                    </span>
                 </div>
             </div>
             <div style="height: 0px">
@@ -47,17 +51,17 @@
                     <div class="bar"></div>
                 </div>
             </div>
-            <div id="grid-breadcrumb" class="p-2">
+            <div id="grid-breadcrumb" class="p-2 karlabs-pos-categories">
                 <ul class="flex">
-                    <li><a @click="loadCategories()" href="javascript:void(0)" class="px-3 ">{{ __( 'Home' ) }} </a> <i class="las la-angle-right"></i> </li>
-                    <li><a @click="loadCategories( bread )" v-for="bread of breadcrumbs" :key="bread.id" href="javascript:void(0)" class="px-3">{{ bread.name }} <i class="las la-angle-right"></i></a></li>
+                    <li><button type="button" @click="loadCategories()" class="px-3">{{ __( 'Home' ) }}</button> <i class="las la-angle-right" aria-hidden="true"></i></li>
+                    <li v-for="bread of breadcrumbs" :key="bread.id"><button type="button" @click="loadCategories( bread )" class="px-3">{{ bread.name }}</button> <i class="las la-angle-right" aria-hidden="true"></i></li>
                 </ul>
             </div>
             
-            <div v-if="options.ns_pos_enable_pinned_products && pinnedProducts.length > 0" id="pinned-products">
+            <div v-if="options.ns_pos_enable_pinned_products && pinnedProducts.length > 0" id="pinned-products" class="karlabs-pos-pinned">
                 <div class="overflow-x-hidden pinned-wrapper">
                     <div class="shadow-sm grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 divide-x-1 divide-y-1 divide-solid divide-pos-button-edge flex-nowrap flex items-center">
-                        <div @click="addToTheCart( product )" v-for="product of pinnedProducts" :key="product.id" 
+                        <div @click="addToTheCart( product )" @keydown.enter.prevent="addToTheCart( product )" @keydown.space.prevent="addToTheCart( product )" role="button" tabindex="0" :aria-label="__( 'Add pinned product to cart' ) + ': ' + product.name" v-for="product of pinnedProducts" :key="product.id" 
                             :class="options.ns_pos_show_preview_pinned_products ? 'h-36' : 'h-20 small-pinned-product'"
                             class="cursor-pointer flex flex-col items-center relativ justify-center overflow-hidden relative flex-shrink-0">
                             <div v-if="options.ns_pos_show_preview_pinned_products" class="h-full w-full flex items-center justify-center overflow-hidden">
@@ -89,10 +93,10 @@
                     </div>
                 </div>
             </div>
-            <div id="grid-items" class="overflow-y-auto h-full flex-col flex">
+            <div id="grid-items" class="overflow-y-auto h-full flex-col flex karlabs-pos-grid-items">
                 <div v-if="hasCategories" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-                    <div @click="loadCategories( category )" v-for="category of categories" :key="category.id" 
-                        class="cell-item w-full h-36 cursor-pointer border flex flex-col items-center justify-center overflow-hidden relative">
+                    <div @click="loadCategories( category )" @keydown.enter.prevent="loadCategories( category )" @keydown.space.prevent="loadCategories( category )" role="button" tabindex="0" :aria-label="__( 'Open category' ) + ': ' + category.name" v-for="category of categories" :key="category.id" 
+                        class="cell-item karlabs-pos-product-card w-full h-36 cursor-pointer border flex flex-col items-center justify-center overflow-hidden relative">
                         <div class="h-full w-full flex items-center justify-center">
                             <img v-if="category.preview_url" :src="category.preview_url" class="object-cover h-full w-full" :alt="category.name">
                             <i class="las la-image text-6xl" v-if="! category.preview_url"></i>
@@ -115,8 +119,8 @@
                 </div>
 
                 <div  v-if="! hasCategories" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-                    <div @click="addToTheCart( product )" v-for="product of products" :key="product.id" 
-                        class="cell-item w-full h-36 cursor-pointer border flex flex-col items-center justify-center overflow-hidden relative">
+                    <div @click="addToTheCart( product )" @keydown.enter.prevent="addToTheCart( product )" @keydown.space.prevent="addToTheCart( product )" role="button" tabindex="0" :aria-label="__( 'Add product to cart' ) + ': ' + product.name" v-for="product of products" :key="product.id" 
+                        class="cell-item karlabs-pos-product-card w-full h-36 cursor-pointer border flex flex-col items-center justify-center overflow-hidden relative">
                         <div class="h-full w-full flex items-center justify-center overflow-hidden">
                             <img v-if="product.galleries && product.galleries.filter( i => i.featured ).length > 0" :src="product.galleries.filter( i => i.featured )[0].url" class="object-cover h-full w-full" :alt="product.name"/>
                             <img v-else-if="hasNoFeatured( product )" :src="product.galleries[0].url" class="object-cover h-full w-full" :alt="product.name"/>
@@ -561,7 +565,7 @@ export default {
         inviteToMyNexoPOSConnexion() {
             nsNotice.info( 
                 __( 'Authentication Required' ),
-                __( 'You need to connect your installation to My NexoPOS for using websocket features.' ), {
+                __( 'You need to connect this installation to the external core service to use websocket features.' ), {
                 actions: {
                     close: {
                         type: 'info',

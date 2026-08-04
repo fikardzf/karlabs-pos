@@ -1,17 +1,17 @@
 <template>
-    <div id="pos-cart" class="flex-auto flex flex-col">
+    <div id="pos-cart" class="flex-auto flex flex-col karlabs-pos-cart">
         <div id="tools" class="flex pl-2 ns-tab" v-if="visibleSection === 'cart'">
-            <div @click="switchTo( 'cart' )" class="flex cursor-pointer rounded-tl-lg rounded-tr-lg px-3 py-2 font-semibold active tab">
+            <button type="button" @click="switchTo( 'cart' )" aria-current="page" class="flex cursor-pointer rounded-tl-lg rounded-tr-lg px-3 py-2 font-semibold active tab">
                 <span>{{ __( 'Cart' ) }}</span>
                 <span v-if="order" class="flex items-center justify-center text-sm rounded-full h-6 w-6 bg-green-500 text-white ml-1">{{ products.length }}</span>
-            </div>
-            <div @click="switchTo( 'grid' )" class="cursor-pointer rounded-tl-lg rounded-tr-lg px-3 py-2 border-t border-r border-l inactive tab">
+            </button>
+            <button type="button" @click="switchTo( 'grid' )" :aria-label="__( 'Open products' )" class="cursor-pointer rounded-tl-lg rounded-tr-lg px-3 py-2 border-t border-r border-l inactive tab">
                 {{ __( 'Products' ) }}
-            </div>
+            </button>
         </div>
-        <div class="rounded shadow ns-tab-item flex-auto flex overflow-hidden">
+        <div class="rounded shadow ns-tab-item flex-auto flex overflow-hidden karlabs-pos-surface">
             <div class="cart-table flex flex-auto flex-col overflow-hidden">
-                <div id="cart-toolbox" class="w-full p-2 border-b">
+                <div id="cart-toolbox" class="w-full p-2 border-b karlabs-pos-cart-toolbox">
                     <div class="border rounded overflow-hidden">
                         <div class="flex flex-wrap">
                             <template v-for="component of cartHeaderButtons" :key="component">
@@ -20,22 +20,23 @@
                         </div>
                     </div>
                 </div>
-                <div id="cart-table-header" class="w-full text-fontcolor font-semibold flex">
+                <div id="cart-table-header" class="w-full text-fontcolor font-semibold flex karlabs-pos-cart-header">
                     <div class="w-full lg:w-4/6 p-2 border border-l-0 border-t-0">{{ __( 'Product' ) }}</div>
                     <div class="hidden lg:flex lg:w-1/6 p-2 border-b border-t-0">{{ __( 'Quantity' ) }}</div>
                     <div class="hidden lg:flex lg:w-1/6 p-2 border border-r-0 border-t-0">{{ __( 'Total' ) }}</div>
                 </div>
-                <div id="cart-products-table" class="flex flex-auto flex-col overflow-auto">
+                <div id="cart-products-table" class="flex flex-auto flex-col overflow-auto karlabs-pos-cart-products">
                     
                     <!-- Loop Procuts On Cart -->
 
-                    <div class="text-fontcolor flex" v-if="products.length === 0">
+                    <div class="text-fontcolor flex karlabs-pos-empty-cart" v-if="products.length === 0">
                         <div class="w-full text-center py-4 border-b">
+                            <i class="las la-shopping-basket karlabs-pos-empty-cart-icon" aria-hidden="true"></i>
                             <h3>{{ __( 'No products added...' ) }}</h3>
                         </div>
                     </div>
 
-                    <div :product-index="index" :key="product.barcode" class="product-item flex" v-for="(product, index) of products">
+                    <div :product-index="index" :key="product.barcode" class="product-item flex karlabs-pos-cart-item" v-for="(product, index) of products">
                         <div class="w-full lg:w-4/6 p-2 border border-l-0 border-t-0">
                             <div class="flex justify-between product-details mb-1">
                                 <h3 class="font-semibold">
@@ -84,7 +85,7 @@
                     <!-- End Loop -->
 
                 </div>
-                <div id="cart-products-summary" class="flex">
+                <div id="cart-products-summary" class="flex karlabs-pos-summary">
                     <table class="table ns-table w-full text-sm " v-if="visibleSection === 'both'">
                         <tbody>
                             <template v-if="[ 'products_vat' ].includes( options.ns_pos_vat )">
@@ -222,7 +223,7 @@
                         </tbody>
                     </table>
                 </div>
-                <div class="h-16 flex flex-shrink-0 border-t border-box-edge" id="cart-bottom-buttons">
+                <div class="h-16 flex flex-shrink-0 border-t border-box-edge karlabs-pos-actions" id="cart-bottom-buttons">
                     <template v-for="button of (new Array(4)).fill()" v-if="Object.keys( cartButtons ).length === 0"> 
                         <div :class="takeRandomClass()" class="animate-pulse flex-shrink-0 w-1/4 flex items-center font-bold cursor-pointer justify-center  border-r  flex-auto">
                             <i class="mx-4 rounded-full bg-slate-300 h-5 w-5"></i>

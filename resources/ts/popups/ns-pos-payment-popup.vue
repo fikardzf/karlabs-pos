@@ -30,6 +30,9 @@ export default {
             orderSubscription: null,
             currentPaymentComponent: null,
             activePaymentSubscription: null,
+            isSubmitting: false,
+            completedOrder: null,
+            receiptPrintStarted: false,
         } 
     },
     computed: {
@@ -118,7 +121,6 @@ export default {
             POS.setPaymentActive( payment );
         },
         closePopup() {
-            console.log( this.popup );
             this.popup.close();
             POS.selectedPaymentType.next( null );
         },
@@ -152,17 +154,17 @@ export default {
                                     POS.proceedSubmitting( order, resolve, reject );
                                 });
 
-                                // If the code reach here, the operation was successful. Let's display a message.
-                                nsSnackBar.success( submitPromise.message );
+                                const printStarted = POS.printOrderReceipt( submitPromise.data.order, 'silent' );
+                                this.completedOrder = submitPromise.data.order;
+                                this.receiptPrintStarted = printStarted;
 
-                                // If the order is likely to be printed, we'll trigger the print method.
-                                POS.printOrderReceipt( submitPromise.data.order, 'silent' );
+                                nsSnackBar.success(
+                                    printStarted
+                                        ? __( 'Unpaid order saved. Receipt printing has been started.' )
+                                        : ( submitPromise.message || __( 'Unpaid order saved successfully.' ) )
+                                );
 
-                                // the loading popup is still open, so we'll close it.
                                 loadingPopup.close();
-
-                                // From here we should have finish. There we'll close the popup.
-                                this.popup.close();
                             } catch ( exception ) {
                                 loadingPopup.close();
                                 nsSnackBar.error( exception.message || __( 'An error occurred while saving the order as unpaid.' ) );
@@ -181,44 +183,183 @@ export default {
 
             return payment.identifier;
         },
-        submitOrder( data = {}) {
-            const popup     =   Popup.show( nsPosLoadingPopupVue );
-            
+        getCustomerName( order ) {
+            const customer = order?.customer || {};
+            const fullName = [ customer.first_name, customer.last_name ].filter( Boolean ).join( ' ' ).trim();
+
+            return fullName || customer.name || customer.username || __( 'Walk-in customer' );
+        },
+        getReceiptPreviewUrl( order ) {
+            const printingUrl = window[ 'systemUrls' ]?.sale_printing_url;
+
+            if ( ! printingUrl || ! order?.id ) {
+                return null;
+            }
+
+            return printingUrl
+                .replace( '{reference_id}', order.id )
+                .replace( /[?&]autoprint=true/g, '' )
+                .replace( /[?&]dash-visibility=disabled/g, '' )
+                .replace( /\?&/, '?' )
+                .replace( /[?&]$/, '' );
+        },
+        openReceiptPreview() {
+            const url = this.getReceiptPreviewUrl( this.completedOrder );
+
+            if ( ! url ) {
+                return nsSnackBar.error( __( 'The receipt preview URL is unavailable.' ) );
+            }
+
+            const previewWindow = window.open( url, '_blank' );
+
+            if ( previewWindow ) {
+                previewWindow.opener = null;
+            }
+        },
+        reprintReceipt() {
+            if ( ! this.completedOrder?.id ) {
+                return nsSnackBar.error( __( 'The completed order could not be found for reprinting.' ) );
+            }
+
+            POS.print.process( this.completedOrder.id, 'sale', 'aloud' );
+            this.receiptPrintStarted = true;
+            nsSnackBar.success( __( 'Receipt reprint has been started.' ) );
+        },
+        startNewOrder() {
+            this.completedOrder = null;
+            this.receiptPrintStarted = false;
+            this.closePopup();
+            nsSnackBar.info( __( 'A new order is ready.' ), null, { duration: 3000 } );
+        },
+        getErrorMessage( error ) {
+            return error?.response?.data?.message
+                || error?.error?.message
+                || error?.message
+                || __( 'The transaction could not be completed. Please review the order and try again.' );
+        },
+        isConnectivityError( error ) {
+            const status = error?.status || error?.response?.status;
+            const message = this.getErrorMessage( error ).toLowerCase();
+
+            return ! navigator.onLine
+                || status === 0
+                || [ 'network', 'connection', 'offline', 'timeout' ].some( keyword => message.includes( keyword ) );
+        },
+        showRecoveryPrompt( error, data ) {
+            const connectivityIssue = this.isConnectivityError( error );
+            Popup.show( nsConfirmPopup, {
+                title: connectivityIssue ? __( 'Connection interrupted' ) : __( 'Transaction not completed' ),
+                message: connectivityIssue
+                    ? __( 'KAR Labs POS could not reach the server. Confirm the connection, then choose Yes to retry this same order.' )
+                    : __( 'The order remains in the cart. Choose Yes to retry after reviewing the error message.' ),
+                onAction: action => {
+                    if ( action ) {
+                        this.submitOrder( data );
+                    }
+                }
+            });
+        },
+        async submitOrder( data = {}) {
+            if ( this.isSubmitting ) {
+                return nsSnackBar.info( __( 'The order is already being processed. Please wait.' ) );
+            }
+
+            if ( ! navigator.onLine ) {
+                nsSnackBar.error( __( 'No internet connection. The order remains in the cart and has not been submitted.' ), __( 'OKAY' ), { duration: false } );
+                return this.showRecoveryPrompt( { message: 'offline' }, data );
+            }
+
+            this.isSubmitting = true;
+            const popup = Popup.show( nsPosLoadingPopupVue, {
+                state: 'loading',
+                title: __( 'Saving order' ),
+                message: __( 'Validating stock, payments, and order details. Please do not close this window.' ),
+            }, { closeOnOverlayClick: false } );
+
             try {
+                const order = { ...POS.order.getValue(), ...data };
+                const result: HttpStatusResponse = await POS.submitOrder( order );
 
-                const order     =   { ...POS.order.getValue(), ...data };
+                popup.params.state = 'success';
+                popup.params.title = __( 'Order completed' );
+                popup.params.message = result.message || __( 'The order was saved successfully.' );
 
-                POS.submitOrder( order ).then( result => {
-                    // close spinner
-                    popup.close();
+                const printStarted = POS.printOrderReceipt( result.data.order, 'silent' );
+                this.completedOrder = result.data.order;
+                this.receiptPrintStarted = printStarted;
 
-                    nsSnackBar.success( result.message );
+                nsSnackBar.success(
+                    printStarted
+                        ? __( 'Order saved. Receipt printing has been started.' )
+                        : ( result.message || __( 'Order saved successfully.' ) ),
+                    null,
+                    { duration: 5000 }
+                );
 
-                    POS.printOrderReceipt( result.data.order, 'silent' );
-    
-                    // close payment popup
-                    this.popup.close();
-                }, ( error ) => {
-                    // close loading popup
-                    popup.close();
-    
-                    // show error message
-                    nsSnackBar.error( error.message );
-                });
-            } catch( exception ) {
+                await new Promise( resolve => setTimeout( resolve, 650 ) );
                 popup.close();
-    
-                // show error message
-                nsSnackBar.error( exception.message || __( 'An unexpected error occurred while submitting the order.' ) );
-                console.log( exception );
+            } catch( error ) {
+                popup.close();
+                const message = this.getErrorMessage( error );
+                nsSnackBar.error( message, __( 'OKAY' ), { duration: false } );
+                this.showRecoveryPrompt( error, data );
+            } finally {
+                this.isSubmitting = false;
             }
         }
     }
 }
 </script>
 <template>
-    <div id="ns-payment-popup" class="w-screen h-screen p-8 flex overflow-hidden" v-if="order">
-        <div class="flex flex-col flex-auto lg:flex-row shadow-xl">
+    <div id="ns-payment-popup" class="w-screen h-screen p-3 sm:p-5 lg:p-8 flex overflow-hidden karlabs-pos-payment-popup" v-if="order">
+        <div v-if="completedOrder" class="karlabs-post-transaction-overlay" role="dialog" aria-modal="true" aria-labelledby="karlabs-order-complete-title">
+            <section class="karlabs-post-transaction-card">
+                <div class="karlabs-post-transaction-icon" aria-hidden="true">
+                    <i class="las la-check"></i>
+                </div>
+                <div class="text-center">
+                    <p class="karlabs-post-transaction-eyebrow">{{ __( 'Transaction complete' ) }}</p>
+                    <h2 id="karlabs-order-complete-title" class="karlabs-post-transaction-title">{{ completedOrder.code || __( 'Order saved' ) }}</h2>
+                    <p class="karlabs-post-transaction-copy">{{ __( 'The cart has been cleared and KAR Labs POS is ready for the next customer.' ) }}</p>
+                </div>
+                <div class="karlabs-post-transaction-summary">
+                    <div>
+                        <span>{{ __( 'Customer' ) }}</span>
+                        <strong>{{ getCustomerName( completedOrder ) }}</strong>
+                    </div>
+                    <div>
+                        <span>{{ __( 'Total' ) }}</span>
+                        <strong>{{ nsCurrency( completedOrder.total ) }}</strong>
+                    </div>
+                    <div>
+                        <span>{{ __( 'Receipt' ) }}</span>
+                        <strong :class="receiptPrintStarted ? 'text-success-primary' : 'text-fontcolor-soft'">
+                            {{ receiptPrintStarted ? __( 'Print started' ) : __( 'Not printed automatically' ) }}
+                        </strong>
+                    </div>
+                    <div>
+                        <span>{{ __( 'Customer display' ) }}</span>
+                        <strong class="text-success-primary">{{ __( 'Ready for next order' ) }}</strong>
+                    </div>
+                </div>
+                <div class="karlabs-post-transaction-actions">
+                    <button type="button" class="karlabs-post-action karlabs-post-action-secondary" @click="openReceiptPreview()">
+                        <i class="las la-receipt"></i>
+                        <span>{{ __( 'Preview receipt' ) }}</span>
+                    </button>
+                    <button type="button" class="karlabs-post-action karlabs-post-action-secondary" @click="reprintReceipt()">
+                        <i class="las la-print"></i>
+                        <span>{{ __( 'Reprint' ) }}</span>
+                    </button>
+                    <button type="button" class="karlabs-post-action karlabs-post-action-primary" @click="startNewOrder()">
+                        <i class="las la-plus-circle"></i>
+                        <span>{{ __( 'New order' ) }}</span>
+                    </button>
+                </div>
+                <p class="karlabs-post-transaction-hint">{{ __( 'Choose New order to return to the product workspace.' ) }}</p>
+            </section>
+        </div>
+        <div class="flex flex-col flex-auto lg:flex-row shadow-xl karlabs-pos-payment-shell">
             <div class="w-full lg:w-56 lg:h-full flex justify-between px-2 lg:px-0 lg:block items-center lg:items-start">
                 <h3 class="lg:hidden text-xl text-center my-4 font-bold lg:my-8">{{ __( 'Gateway' ) }} <span v-if="activePayment">: {{ activePayment.label }}</span></h3>
                 <div class="h-16 hidden lg:block"></div>
@@ -279,10 +420,10 @@ export default {
                     <button @click="selectPayment()" class="flex items-center justify-center w-1/3 text-2xl flex-auto h-12 font-bold ns-payment-type-button">
                         <span class="text-sm">{{ __( 'Payment Type' ) }}</span>
                     </button>
-                    <button v-if="order.tendered >= order.total" @click="submitOrder()" class="flex items-center justify-center w-1/3 text-2xl flex-auto h-12 ns-submit-button font-bold">
+                    <button v-if="order.tendered >= order.total" @click="submitOrder()" :disabled="isSubmitting" class="flex items-center justify-center w-1/3 text-2xl flex-auto h-12 ns-submit-button font-bold">
                         <span class="text-sm">{{ __( 'Submit Payment' ) }}</span>
                     </button>
-                    <button v-if="order.tendered < order.total" @click="submitOrder({ payment_status: 'unpaid' })" class="flex items-center justify-center w-1/3 text-2xl flex-auto h-12 ns-layaway-button font-bold">
+                    <button v-if="order.tendered < order.total" @click="submitOrder({ payment_status: 'unpaid' })" :disabled="isSubmitting" class="flex items-center justify-center w-1/3 text-2xl flex-auto h-12 ns-layaway-button font-bold">
                         <span class="text-sm">{{ __( 'Layaway' ) }}</span>
                     </button>
                     <button @click="showPayment = true" class="w-1/3 flex ns-payment-button text-2xl flex-auto h-12 items-center justify-center font-bold">
@@ -292,15 +433,15 @@ export default {
                 </div>
                 <div v-if="activePayment" class="flex-col sm:flex-row w-full ns-payment-footer justify-end p-2 hidden lg:flex">
                     <div class="flex justify-end">
-                        <ns-button v-if="order.tendered >= order.total" @click="submitOrder()" :type="order.tendered >= order.total ? 'success' : 'info'">
+                        <ns-button v-if="order.tendered >= order.total" @click="submitOrder()" :disabled="isSubmitting" :type="order.tendered >= order.total ? 'success' : 'info'">
                             <span ><i class="las la-cash-register"></i> {{ __( 'Submit Payment' ) }}</span>
                         </ns-button>
                         <div v-if="order.tendered < order.total" class="flex -mx-2">
                             <div class="px-2">
-                                <ns-button v-if="order.tendered === 0" @click="submitOrder({ payment_status: 'unpaid' })" :type="order.tendered >= order.total ? 'success' : 'info'">
+                                <ns-button v-if="order.tendered === 0" @click="submitOrder({ payment_status: 'unpaid' })" :disabled="isSubmitting" :type="order.tendered >= order.total ? 'success' : 'info'">
                                     <span><i class="las la-bookmark"></i> {{ __( 'Layaway' ) }} &mdash; {{ nsCurrency( expectedPayment ) }}</span>
                                 </ns-button>                         
-                                <ns-button v-if="order.tendered > 0" @click="submitOrder({ payment_status: 'unpaid' })" type="info">
+                                <ns-button v-if="order.tendered > 0" @click="submitOrder({ payment_status: 'unpaid' })" :disabled="isSubmitting" type="info">
                                     <span><i class="las la-save"></i> {{ __( 'Update' ) }}</span>
                                 </ns-button>                         
                             </div>

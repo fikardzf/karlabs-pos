@@ -1,5 +1,5 @@
 <template>
-    <div class="ns-box shadow min-h-[40vh] w-[75vw] md:w-[60vw] lg:w-[40vw] xl:w-[40vw] relative">
+    <div class="ns-box shadow min-h-[40vh] w-[92vw] md:w-[60vw] lg:w-[40vw] xl:w-[34vw] relative karlabs-pos-popup karlabs-pos-numpad-popup">
         <div id="loading-overlay" v-if="isLoading" style="background:rgb(202 202 202 / 49%)" class="flex w-full h-full absolute top-O left-0 items-center justify-center">
             <ns-spinner></ns-spinner>
         </div>
@@ -121,7 +121,7 @@ export default {
                         ( holdQuantity )
                     )
                 ) {
-                    return nsSnackBar.error( __( 'Unable to add the product, there is not enough stock. Remaining %s' ).replace( '%s', ( data.$quantities().quantity - holdQuantity ) ) );
+                    return nsSnackBar.error( __( 'Insufficient stock. Available quantity: %s. Reduce the requested quantity before continuing.' ).replace( '%s', ( data.$quantities().quantity - holdQuantity ) ), __( 'OKAY' ), { duration: false } );
                 }
             }
 

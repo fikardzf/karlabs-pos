@@ -14,7 +14,7 @@
 
         <div class="my-4 flex justify-between">
             <div>
-                <img class="w-72" src="{{ ns()->option->get( 'ns_store_rectangle_logo' ) }}" alt="{{ ns()->option->get( 'ns_store_name' ) }}">
+                <img class="w-72 max-h-28 object-contain object-left" src="{{ ns()->option->get( 'ns_store_rectangle_logo' ) ?: asset( 'images/karlabs/karlabs-logo-transparent.png' ) }}" alt="{{ ns()->option->get( 'ns_store_name' ) }}">
             </div>
             <div class="text-gray-600">
                 {{ sprintf( __( 'Date : %s' ), $procurement->updated_at ) }}

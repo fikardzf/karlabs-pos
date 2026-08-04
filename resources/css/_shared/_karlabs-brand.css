@@ -1,0 +1,2036 @@
+/**
+ * KAR Labs POS visual identity layer.
+ * Presentation-only: no core selectors, routes, permissions, or option keys are renamed.
+ */
+:root {
+    --karlabs-green: #16a34a;
+    --karlabs-green-strong: #15803d;
+    --karlabs-green-soft: rgba(34, 197, 94, 0.14);
+    --karlabs-ink: #07140d;
+}
+
+.karlabs-auth-page {
+    background:
+        radial-gradient(circle at 50% -10%, rgba(34, 197, 94, 0.2), transparent 36rem),
+        linear-gradient(145deg, #eef7f1 0%, #e5e7eb 55%, #d1d5db 100%);
+}
+
+.karlabs-auth-shell {
+    max-width: 28rem;
+}
+
+.karlabs-logo-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-inline: auto;
+    width: 8.5rem;
+    height: 8.5rem;
+    padding: 0.5rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.76);
+    border: 1px solid rgba(21, 128, 61, 0.16);
+    box-shadow: 0 18px 45px rgba(7, 20, 13, 0.15);
+    backdrop-filter: blur(10px);
+}
+
+.karlabs-logo-stage img,
+.karlabs-auth-logo {
+    width: 100%;
+    height: 100%;
+    max-width: 8rem;
+    max-height: 8rem;
+    object-fit: contain;
+}
+
+.karlabs-sidebar-brand {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    min-height: 7.25rem;
+    padding: 0.85rem 1rem 0.75rem;
+    background: linear-gradient(180deg, rgba(22, 163, 74, 0.13), rgba(9, 9, 11, 0));
+    border-bottom: 1px solid rgba(34, 197, 94, 0.14);
+    backdrop-filter: blur(8px);
+}
+
+.karlabs-sidebar-brand img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 5.25rem;
+    object-fit: contain;
+}
+
+.karlabs-sidebar-brand .karlabs-sidebar-fallback {
+    width: 5.25rem;
+    height: 5.25rem;
+}
+
+.karlabs-footer {
+    min-height: 2.25rem;
+    padding: 0.5rem 1rem;
+    border-top: 1px solid rgba(107, 114, 128, 0.18);
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(8px);
+}
+
+.karlabs-footer span::before {
+    content: '';
+    display: inline-block;
+    width: 0.45rem;
+    height: 0.45rem;
+    margin-right: 0.5rem;
+    border-radius: 9999px;
+    background: var(--karlabs-green);
+    box-shadow: 0 0 0 4px var(--karlabs-green-soft);
+    vertical-align: 0.05rem;
+}
+
+.karlabs-welcome-card {
+    border-top: 3px solid var(--karlabs-green);
+    box-shadow: 0 18px 45px rgba(7, 20, 13, 0.12);
+}
+
+.karlabs-pos-loader-logo {
+    width: 7rem;
+    height: 7rem;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 22px rgba(22, 163, 74, 0.18));
+}
+
+/* Refine the existing accent palette toward the KAR Labs green identity. */
+[data-theme="light"] {
+    --color-primary: #22c55e;
+    --color-secondary: #16a34a;
+    --color-tertiary: #15803d;
+    --color-aside-background: #07140d;
+    --color-aside-menu-background: #07140d;
+    --color-aside-menu-background-hover: #10271a;
+    --color-aside-submenu-background: #0d2116;
+    --color-aside-submenu-background-hover: #163824;
+}
+
+[data-theme="dark"],
+html.dark {
+    --color-primary: #22c55e;
+    --color-secondary: #16a34a;
+    --color-tertiary: #15803d;
+    --color-aside-background: #050d08;
+    --color-aside-menu-background: #050d08;
+    --color-aside-menu-background-hover: #10271a;
+    --color-aside-submenu-background: #0d2116;
+    --color-aside-submenu-background-hover: #163824;
+}
+
+[data-theme="dark"] .karlabs-auth-page,
+html.dark .karlabs-auth-page {
+    background:
+        radial-gradient(circle at 50% -10%, rgba(34, 197, 94, 0.17), transparent 36rem),
+        linear-gradient(145deg, #07140d 0%, #111827 55%, #030712 100%);
+}
+
+[data-theme="dark"] .karlabs-logo-stage,
+html.dark .karlabs-logo-stage {
+    background: rgba(5, 13, 8, 0.74);
+    border-color: rgba(34, 197, 94, 0.22);
+}
+
+[data-theme="dark"] .karlabs-footer,
+html.dark .karlabs-footer {
+    background: rgba(3, 7, 18, 0.5);
+}
+
+@media (max-width: 767px) {
+    .karlabs-auth-page {
+        align-items: flex-start;
+        padding-top: 1.25rem;
+    }
+
+    .karlabs-auth-shell {
+        max-width: 100%;
+    }
+
+    .karlabs-logo-stage {
+        width: 6.75rem;
+        height: 6.75rem;
+        padding: 0.4rem;
+    }
+
+    .karlabs-logo-stage img,
+    .karlabs-auth-logo {
+        max-width: 6.25rem;
+        max-height: 6.25rem;
+    }
+
+    .karlabs-sidebar-brand {
+        min-height: 6.5rem;
+    }
+
+    .karlabs-sidebar-brand .karlabs-sidebar-fallback {
+        width: 4.75rem;
+        height: 4.75rem;
+    }
+
+    .karlabs-footer {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+/* Dashboard header, navigation, account menu, and notification polish. */
+.karlabs-dashboard-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    min-height: 4.5rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(107, 114, 128, 0.16);
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 8px 24px rgba(7, 20, 13, 0.04);
+    backdrop-filter: blur(16px);
+}
+
+.karlabs-header-action,
+.karlabs-account-trigger {
+    border-color: rgba(107, 114, 128, 0.22);
+    background: rgba(255, 255, 255, 0.74);
+    color: inherit;
+    transition: border-color 160ms ease, background 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.karlabs-header-action:hover,
+.karlabs-header-action.is-open,
+.karlabs-account-trigger:hover,
+.karlabs-account-trigger.is-open {
+    border-color: rgba(34, 197, 94, 0.42);
+    background: rgba(34, 197, 94, 0.08);
+    box-shadow: 0 8px 20px rgba(22, 163, 74, 0.12);
+}
+
+.karlabs-header-action:active,
+.karlabs-account-trigger:active {
+    transform: translateY(1px);
+}
+
+.karlabs-header-context {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+.karlabs-header-eyebrow,
+.karlabs-avatar-kicker {
+    color: var(--karlabs-green-strong);
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.karlabs-header-current {
+    max-width: 28rem;
+    margin-top: 0.2rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.karlabs-header-tools {
+    gap: 0.65rem;
+}
+
+.karlabs-account-trigger {
+    min-width: 11.5rem;
+    min-height: 2.75rem;
+    padding: 0.35rem 0.55rem 0.35rem 0.75rem;
+}
+
+.karlabs-avatar-content {
+    flex: 1 1 auto;
+    gap: 0.65rem;
+}
+
+.karlabs-avatar-copy {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    line-height: 1.05;
+}
+
+.karlabs-avatar-name {
+    max-width: 8.5rem;
+    margin-top: 0.22rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.karlabs-avatar-image-wrap {
+    width: 2rem;
+    height: 2rem;
+    flex: 0 0 2rem;
+    box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.16);
+}
+
+.karlabs-account-chevron {
+    margin-left: 0.45rem;
+    font-size: 0.75rem;
+    transition: transform 160ms ease;
+}
+
+.karlabs-account-trigger.is-open .karlabs-account-chevron {
+    transform: rotate(180deg);
+}
+
+.karlabs-account-menu {
+    top: 0.5rem;
+    width: 15rem;
+    border-color: rgba(107, 114, 128, 0.2);
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(16px);
+}
+
+.karlabs-account-menu-heading {
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid rgba(107, 114, 128, 0.14);
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.11), rgba(34, 197, 94, 0.02));
+}
+
+.karlabs-account-menu-heading span {
+    color: var(--karlabs-green-strong);
+    font-weight: 800;
+}
+
+.karlabs-account-menu-heading strong {
+    margin-top: 0.2rem;
+}
+
+.karlabs-account-menu-link {
+    gap: 0.7rem;
+    min-height: 2.65rem;
+    padding: 0.6rem 1rem;
+    transition: background 150ms ease, color 150ms ease;
+}
+
+.karlabs-account-menu-link:hover {
+    background: rgba(34, 197, 94, 0.09);
+    color: var(--karlabs-green-strong);
+}
+
+.karlabs-notification-counter {
+    position: absolute;
+    top: -0.35rem;
+    right: -0.35rem;
+    display: flex;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.28rem;
+    border: 2px solid white;
+    border-radius: 9999px;
+    background: #dc2626;
+    color: white;
+    font-size: 0.62rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.karlabs-notification-panel {
+    border-color: rgba(107, 114, 128, 0.2);
+    background: rgba(255, 255, 255, 0.99);
+}
+
+.karlabs-notification-heading {
+    min-height: 4.25rem;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid rgba(107, 114, 128, 0.14);
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.12), rgba(34, 197, 94, 0.02));
+}
+
+.karlabs-notification-heading span {
+    color: var(--karlabs-green-strong);
+    font-weight: 800;
+}
+
+.karlabs-notification-close:hover {
+    background: rgba(34, 197, 94, 0.1);
+}
+
+.karlabs-notification-card {
+    border-color: rgba(107, 114, 128, 0.14);
+    transition: background 150ms ease;
+}
+
+.karlabs-notification-card:hover {
+    background: rgba(34, 197, 94, 0.045);
+}
+
+.karlabs-notification-empty-icon {
+    width: 4rem;
+    height: 4rem;
+    background: rgba(34, 197, 94, 0.12);
+    color: var(--karlabs-green-strong);
+    box-shadow: 0 0 0 8px rgba(34, 197, 94, 0.05);
+}
+
+.karlabs-notification-footer {
+    border-top: 1px solid rgba(107, 114, 128, 0.14);
+}
+
+.karlabs-notification-footer button:hover {
+    background: rgba(34, 197, 94, 0.08);
+    color: var(--karlabs-green-strong);
+}
+
+.karlabs-dashboard-content {
+    width: 100%;
+    max-width: 100%;
+    padding-top: 1rem;
+    padding-bottom: 1.5rem;
+}
+
+.karlabs-page-heading {
+    padding: 1rem 1.1rem;
+    border: 1px solid rgba(107, 114, 128, 0.15);
+    border-left: 3px solid var(--karlabs-green);
+    border-radius: 0.85rem;
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.075), rgba(255, 255, 255, 0.42));
+}
+
+.karlabs-breadcrumb {
+    gap: 0.45rem;
+    margin-bottom: 0.55rem;
+    color: rgba(75, 85, 99, 0.88);
+    font-size: 0.75rem;
+}
+
+.karlabs-breadcrumb a {
+    gap: 0.35rem;
+    color: var(--karlabs-green-strong);
+    font-weight: 700;
+}
+
+.karlabs-breadcrumb > span {
+    max-width: 32rem;
+}
+
+.karlabs-page-heading h1 {
+    font-size: clamp(1.45rem, 2vw, 2rem);
+    line-height: 1.2;
+}
+
+.karlabs-page-heading p {
+    margin-top: 0.35rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.karlabs-aside-menu {
+    padding-top: 0.5rem;
+    padding-bottom: 1rem;
+}
+
+.karlabs-aside-menu .ns-aside-menu {
+    margin-top: 0.15rem;
+    margin-bottom: 0.15rem;
+    border-left-width: 4px;
+    border-radius: 0 0.65rem 0.65rem 0;
+    transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.karlabs-aside-menu .ns-aside-menu:hover {
+    transform: translateX(2px);
+}
+
+.karlabs-aside-menu .ns-aside-menu.toggled,
+.karlabs-aside-menu .ns-aside-submenu.active {
+    border-color: #22c55e;
+    background: linear-gradient(90deg, rgba(34, 197, 94, 0.2), rgba(34, 197, 94, 0.06));
+}
+
+.karlabs-aside-menu .ns-aside-submenu {
+    margin: 0.1rem 0;
+    border-left-width: 3px;
+    transition: background 150ms ease, padding 150ms ease;
+}
+
+.karlabs-aside-menu .ns-aside-submenu:hover,
+.karlabs-aside-menu .ns-aside-submenu.active {
+    padding-left: 1.2rem;
+}
+
+[data-theme="dark"] .karlabs-dashboard-header,
+html.dark .karlabs-dashboard-header {
+    border-bottom-color: rgba(148, 163, 184, 0.13);
+    background: rgba(3, 7, 18, 0.86);
+}
+
+[data-theme="dark"] .karlabs-header-action,
+[data-theme="dark"] .karlabs-account-trigger,
+html.dark .karlabs-header-action,
+html.dark .karlabs-account-trigger {
+    border-color: rgba(148, 163, 184, 0.2);
+    background: rgba(15, 23, 42, 0.76);
+}
+
+[data-theme="dark"] .karlabs-account-menu,
+[data-theme="dark"] .karlabs-notification-panel,
+html.dark .karlabs-account-menu,
+html.dark .karlabs-notification-panel {
+    border-color: rgba(148, 163, 184, 0.16);
+    background: rgba(3, 7, 18, 0.98);
+}
+
+[data-theme="dark"] .karlabs-page-heading,
+html.dark .karlabs-page-heading {
+    border-color: rgba(148, 163, 184, 0.14);
+    border-left-color: var(--karlabs-green);
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(15, 23, 42, 0.5));
+}
+
+[data-theme="dark"] .karlabs-notification-counter,
+html.dark .karlabs-notification-counter {
+    border-color: #030712;
+}
+
+@media (max-width: 767px) {
+    .karlabs-dashboard-header {
+        min-height: 4rem;
+        padding: 0.6rem 0.75rem;
+    }
+
+    .karlabs-header-context {
+        max-width: calc(100vw - 11.5rem);
+        margin-left: 0.65rem;
+    }
+
+    .karlabs-header-eyebrow,
+    .karlabs-avatar-copy,
+    .karlabs-account-chevron {
+        display: none;
+    }
+
+    .karlabs-header-current {
+        margin-top: 0;
+        font-size: 0.82rem;
+    }
+
+    .karlabs-header-tools {
+        gap: 0.45rem;
+    }
+
+    .karlabs-account-trigger {
+        min-width: 2.75rem;
+        width: 2.75rem;
+        padding: 0.35rem;
+    }
+
+    .karlabs-avatar-content {
+        justify-content: center;
+        gap: 0;
+    }
+
+    .karlabs-account-menu {
+        position: fixed;
+        top: 4.25rem;
+        right: 0.75rem;
+        width: min(17rem, calc(100vw - 1.5rem));
+    }
+
+    .karlabs-notification-positioner {
+        padding-top: 4rem;
+        background: rgba(3, 7, 18, 0.35);
+        backdrop-filter: blur(3px);
+    }
+
+    .karlabs-notification-panel {
+        height: calc(100dvh - 4rem);
+        border-radius: 1rem 1rem 0 0;
+    }
+
+    .karlabs-dashboard-content {
+        padding-right: 0.75rem;
+        padding-left: 0.75rem;
+    }
+
+    .karlabs-page-heading {
+        margin-bottom: 1rem;
+        padding: 0.85rem 0.9rem;
+        border-radius: 0.75rem;
+    }
+
+    .karlabs-breadcrumb > span {
+        max-width: 58vw;
+    }
+
+    .karlabs-page-heading h1 {
+        font-size: 1.3rem;
+    }
+
+    .karlabs-page-heading p {
+        font-size: 0.82rem;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1180px) {
+    .karlabs-account-trigger {
+        min-width: 9.5rem;
+    }
+
+    .karlabs-avatar-name {
+        max-width: 6.5rem;
+    }
+
+    .karlabs-header-current {
+        max-width: 20rem;
+    }
+}
+
+/* Dashboard CRUD, cards, tables, forms, filters, and pagination consistency. */
+:root {
+    --karlabs-radius-sm: 0.65rem;
+    --karlabs-radius-md: 0.9rem;
+    --karlabs-radius-lg: 1.15rem;
+    --karlabs-surface-border: rgba(107, 114, 128, 0.18);
+    --karlabs-surface-shadow: 0 10px 28px rgba(7, 20, 13, 0.06);
+    --karlabs-surface-shadow-hover: 0 14px 34px rgba(7, 20, 13, 0.09);
+}
+
+.karlabs-crud-shell {
+    overflow: hidden;
+    border: 1px solid var(--karlabs-surface-border);
+    border-radius: var(--karlabs-radius-lg);
+    background: var(--color-box-background, #fff);
+    box-shadow: var(--karlabs-surface-shadow);
+}
+
+.karlabs-crud-toolbar {
+    gap: 0.75rem;
+    padding: 0.9rem;
+    border-bottom: 1px solid var(--karlabs-surface-border);
+    background: linear-gradient(180deg, rgba(34, 197, 94, 0.055), rgba(34, 197, 94, 0));
+}
+
+.karlabs-crud-search,
+.karlabs-crud-actions {
+    gap: 0.55rem;
+    align-items: center;
+}
+
+.karlabs-crud-search-field {
+    min-width: 15rem;
+    min-height: 2.5rem;
+    overflow: hidden;
+    border: 1px solid var(--karlabs-surface-border);
+    border-radius: 0.8rem;
+    background: var(--color-input-background, rgba(255, 255, 255, 0.8));
+    transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.karlabs-crud-search-field:focus-within {
+    border-color: rgba(34, 197, 94, 0.62);
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.13);
+}
+
+.karlabs-crud-primary,
+#crud-table .ns-crud-button,
+.karlabs-row-actions {
+    min-height: 2.5rem;
+    border-radius: 0.75rem;
+    transition: border-color 150ms ease, background 150ms ease, color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.karlabs-crud-primary {
+    border-color: var(--karlabs-green) !important;
+    background: var(--karlabs-green) !important;
+    color: #fff !important;
+    box-shadow: 0 7px 16px rgba(22, 163, 74, 0.2);
+}
+
+.karlabs-crud-primary:hover {
+    background: var(--karlabs-green-strong) !important;
+    transform: translateY(-1px);
+}
+
+#crud-table .ns-crud-button:hover,
+.karlabs-row-actions:hover {
+    border-color: rgba(34, 197, 94, 0.48);
+    background: rgba(34, 197, 94, 0.08);
+    box-shadow: 0 6px 16px rgba(22, 163, 74, 0.1);
+}
+
+#crud-table .table-filters-enabled {
+    border-color: rgba(34, 197, 94, 0.6) !important;
+    background: rgba(34, 197, 94, 0.13) !important;
+    color: var(--karlabs-green-strong);
+}
+
+.karlabs-crud-table-wrap {
+    min-height: 8rem;
+    background: var(--color-box-background, #fff);
+}
+
+.karlabs-data-table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.karlabs-data-table thead th {
+    height: 3rem;
+    padding: 0.7rem 0.75rem !important;
+    border-top: 0 !important;
+    border-right: 0 !important;
+    border-left: 0 !important;
+    border-color: var(--karlabs-surface-border) !important;
+    background: rgba(15, 23, 42, 0.035);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+}
+
+.karlabs-table-row {
+    transition: background 140ms ease, box-shadow 140ms ease;
+}
+
+.karlabs-table-row td {
+    min-height: 3rem;
+    padding: 0.7rem 0.75rem !important;
+    border-right: 0 !important;
+    border-left: 0 !important;
+    border-color: rgba(107, 114, 128, 0.13) !important;
+    vertical-align: middle;
+}
+
+.karlabs-table-row:hover td {
+    background: rgba(34, 197, 94, 0.045);
+}
+
+.karlabs-row-actions {
+    width: auto !important;
+    min-width: 5.75rem;
+    padding: 0.4rem 0.65rem !important;
+}
+
+.karlabs-empty-state {
+    padding: 3rem 1rem !important;
+    border-right: 0 !important;
+    border-left: 0 !important;
+}
+
+.karlabs-empty-state > * {
+    display: block;
+}
+
+.karlabs-empty-state strong {
+    margin-top: 0.65rem;
+    font-size: 0.95rem;
+}
+
+.karlabs-empty-state span {
+    margin-top: 0.25rem;
+    color: rgba(107, 114, 128, 0.95);
+    font-size: 0.8rem;
+}
+
+.karlabs-empty-icon {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    margin-inline: auto;
+    border-radius: 9999px;
+    background: var(--karlabs-green-soft);
+    color: var(--karlabs-green-strong);
+    font-size: 1.45rem;
+}
+
+.karlabs-crud-footer {
+    gap: 0.75rem;
+    padding: 0.85rem 0.9rem;
+    border-top: 1px solid var(--karlabs-surface-border);
+    background: rgba(15, 23, 42, 0.018);
+}
+
+.karlabs-pagination {
+    gap: 0.3rem;
+    flex-wrap: wrap;
+}
+
+.karlabs-pagination a {
+    width: 2.15rem !important;
+    height: 2.15rem !important;
+    margin: 0 !important;
+    border-radius: 0.65rem !important;
+    box-shadow: none !important;
+    transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.karlabs-pagination a:hover,
+.karlabs-pagination a.active {
+    border-color: var(--karlabs-green) !important;
+    background: var(--karlabs-green) !important;
+    color: #fff !important;
+}
+
+.karlabs-crud-form {
+    border-radius: var(--karlabs-radius-lg);
+}
+
+.karlabs-form-modal-header {
+    min-height: 3.75rem;
+    padding: 0.85rem 1rem;
+    background: linear-gradient(180deg, rgba(34, 197, 94, 0.06), transparent);
+}
+
+.karlabs-form-heading {
+    gap: 1rem;
+    margin-bottom: 0.65rem;
+}
+
+.karlabs-form-heading > label {
+    font-size: 1rem;
+}
+
+.karlabs-main-input,
+.karlabs-control {
+    border-radius: 0.75rem !important;
+    border-color: var(--karlabs-surface-border) !important;
+    background: var(--color-input-background, rgba(255, 255, 255, 0.86));
+    box-shadow: none !important;
+    transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+
+.karlabs-main-input:focus-within,
+.karlabs-control:focus-within {
+    border-color: rgba(34, 197, 94, 0.65) !important;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.13) !important;
+}
+
+.karlabs-field > label {
+    margin-bottom: 0.1rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.karlabs-field input,
+.karlabs-field select,
+.karlabs-main-input input {
+    min-height: 2.65rem;
+}
+
+.karlabs-tabs-header {
+    gap: 0.3rem;
+    margin-left: 0 !important;
+    overflow-x: auto;
+    padding: 0 0.2rem;
+    scrollbar-width: thin;
+}
+
+.karlabs-form-tab {
+    flex: 0 0 auto;
+    border-radius: 0.7rem 0.7rem 0 0 !important;
+    font-size: 0.82rem;
+    font-weight: 700;
+    transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.karlabs-form-tab.active {
+    border-color: rgba(34, 197, 94, 0.45) !important;
+    background: rgba(34, 197, 94, 0.1) !important;
+    color: var(--karlabs-green-strong);
+}
+
+.karlabs-form-panel {
+    border-radius: var(--karlabs-radius-md) !important;
+    border-color: var(--karlabs-surface-border) !important;
+    background: var(--color-box-background, #fff);
+    box-shadow: 0 8px 22px rgba(7, 20, 13, 0.035);
+}
+
+.karlabs-button > button,
+.karlabs-button > a,
+.ns-button > button,
+.ns-button > a {
+    min-height: 2.5rem;
+    border-radius: 0.7rem;
+    transition: filter 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+}
+
+.karlabs-button > button:hover,
+.karlabs-button > a:hover,
+.ns-button > button:hover,
+.ns-button > a:hover {
+    filter: brightness(0.98);
+    box-shadow: 0 7px 16px rgba(7, 20, 13, 0.09);
+}
+
+.karlabs-button > button:active,
+.karlabs-button > a:active,
+.ns-button > button:active,
+.ns-button > a:active {
+    transform: translateY(1px);
+}
+
+/* Harmonize generic dashboard boxes and report surfaces without changing component behavior. */
+#dashboard-content .ns-box,
+#dashboard-content .shadow.bg-box-background,
+#dashboard-content .bg-box-background.shadow,
+#dashboard-content .text-fontcolor.shadow.rounded {
+    border: 1px solid var(--karlabs-surface-border);
+    border-radius: var(--karlabs-radius-md) !important;
+    box-shadow: var(--karlabs-surface-shadow) !important;
+}
+
+#dashboard-content .ns-table thead th {
+    background: rgba(15, 23, 42, 0.035);
+}
+
+[data-theme="dark"] .karlabs-crud-shell,
+html.dark .karlabs-crud-shell,
+[data-theme="dark"] .karlabs-crud-table-wrap,
+html.dark .karlabs-crud-table-wrap,
+[data-theme="dark"] .karlabs-form-panel,
+html.dark .karlabs-form-panel {
+    background: rgba(5, 13, 8, 0.58);
+}
+
+[data-theme="dark"] .karlabs-crud-toolbar,
+html.dark .karlabs-crud-toolbar {
+    background: linear-gradient(180deg, rgba(34, 197, 94, 0.08), rgba(5, 13, 8, 0));
+}
+
+[data-theme="dark"] .karlabs-data-table thead th,
+html.dark .karlabs-data-table thead th,
+[data-theme="dark"] #dashboard-content .ns-table thead th,
+html.dark #dashboard-content .ns-table thead th {
+    background: rgba(255, 255, 255, 0.045);
+}
+
+[data-theme="dark"] .karlabs-table-row:hover td,
+html.dark .karlabs-table-row:hover td {
+    background: rgba(34, 197, 94, 0.07);
+}
+
+@media (max-width: 767px) {
+    .karlabs-crud-toolbar {
+        padding: 0.75rem;
+    }
+
+    .karlabs-crud-search,
+    .karlabs-crud-actions {
+        width: 100%;
+    }
+
+    .karlabs-crud-search-field {
+        flex: 1 1 12rem;
+        min-width: 0;
+    }
+
+    .karlabs-crud-actions > div {
+        flex: 1 1 auto;
+        padding-inline: 0 !important;
+    }
+
+    .karlabs-crud-actions button {
+        width: 100%;
+    }
+
+    .karlabs-crud-table-wrap {
+        margin-inline: 0;
+    }
+
+    .karlabs-data-table {
+        min-width: 44rem;
+    }
+
+    .karlabs-crud-footer {
+        align-items: stretch;
+    }
+
+    .karlabs-crud-footer > div:last-child {
+        flex-direction: column;
+        gap: 0.65rem;
+        align-items: flex-start;
+    }
+
+    .karlabs-crud-footer .items-center.flex.text-fontcolor {
+        margin-inline: 0 !important;
+    }
+
+    .karlabs-form-panel {
+        padding: 0.9rem !important;
+    }
+}
+
+/* KAR Labs POS workspace polish — presentation only. */
+#pos-container.karlabs-pos-workspace {
+    --karlabs-pos-gap: 0.65rem;
+    --karlabs-pos-radius: 0.9rem;
+    --karlabs-pos-border: rgba(15, 23, 42, 0.12);
+    background:
+        radial-gradient(circle at 10% 0%, rgba(34, 197, 94, 0.09), transparent 26rem),
+        var(--color-surface, #f8fafc);
+}
+
+.karlabs-pos-header-actions {
+    min-height: 3.25rem;
+    align-items: center;
+}
+
+.karlabs-pos-header-actions .header-buttons > * {
+    border-radius: 0.72rem;
+    overflow: hidden;
+}
+
+.karlabs-pos-main {
+    padding-top: 0.35rem !important;
+}
+
+.karlabs-pos-split {
+    gap: var(--karlabs-pos-gap);
+    margin: 0 !important;
+}
+
+.karlabs-pos-panel {
+    padding: 0 !important;
+    min-width: 0;
+}
+
+.karlabs-pos-cart-panel {
+    flex-basis: 46%;
+}
+
+.karlabs-pos-grid-panel {
+    flex-basis: 54%;
+}
+
+.karlabs-pos-surface {
+    border: 1px solid var(--karlabs-pos-border) !important;
+    border-radius: var(--karlabs-pos-radius) !important;
+    box-shadow: 0 12px 34px rgba(7, 20, 13, 0.08) !important;
+}
+
+#pos-container #tools .tab,
+#pos-container #tools .switch-cart,
+#pos-container #tools .switch-grid {
+    border-radius: 0.7rem 0.7rem 0 0 !important;
+    min-height: 2.55rem;
+    display: flex;
+    align-items: center;
+}
+
+.karlabs-pos-grid-header {
+    padding: 0.7rem !important;
+    background: linear-gradient(180deg, rgba(34, 197, 94, 0.055), transparent);
+}
+
+.karlabs-pos-grid-header > div {
+    border-radius: 0.7rem !important;
+    min-height: 2.75rem;
+}
+
+.karlabs-pos-grid-header button {
+    width: 2.75rem !important;
+    height: 2.75rem !important;
+    transition: background 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+.karlabs-pos-grid-header button:hover {
+    background: rgba(34, 197, 94, 0.11);
+    color: #15803d;
+}
+
+.karlabs-pos-grid-header button:active {
+    transform: translateY(1px);
+}
+
+.karlabs-pos-grid-header input {
+    min-width: 0;
+    min-height: 2.75rem;
+    padding-inline: 0.8rem !important;
+}
+
+.karlabs-pos-categories {
+    border-bottom: 1px solid var(--karlabs-pos-border);
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.karlabs-pos-categories ul {
+    width: max-content;
+    min-width: 100%;
+    align-items: center;
+}
+
+.karlabs-pos-categories a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    border-radius: 999px;
+    transition: background 140ms ease, color 140ms ease;
+}
+
+.karlabs-pos-categories a:hover {
+    background: rgba(34, 197, 94, 0.11);
+    color: #15803d;
+}
+
+.karlabs-pos-pinned {
+    border-bottom: 1px solid var(--karlabs-pos-border);
+}
+
+.karlabs-pos-grid-items {
+    padding: 0.55rem;
+}
+
+.karlabs-pos-grid-items > .grid,
+.karlabs-pos-pinned .grid {
+    gap: 0.55rem;
+}
+
+.karlabs-pos-product-card,
+.karlabs-pos-pinned .small-pinned-product,
+.karlabs-pos-pinned [class*="cursor-pointer"] {
+    border-radius: 0.75rem;
+    border-color: var(--karlabs-pos-border) !important;
+    box-shadow: 0 4px 14px rgba(7, 20, 13, 0.045);
+    transform: translateZ(0);
+    transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+
+.karlabs-pos-product-card:hover,
+.karlabs-pos-pinned [class*="cursor-pointer"]:hover {
+    transform: translateY(-2px);
+    border-color: rgba(34, 197, 94, 0.55) !important;
+    box-shadow: 0 10px 24px rgba(7, 20, 13, 0.11);
+}
+
+.karlabs-pos-product-card img,
+.karlabs-pos-pinned img {
+    transition: transform 180ms ease;
+}
+
+.karlabs-pos-product-card:hover img,
+.karlabs-pos-pinned [class*="cursor-pointer"]:hover img {
+    transform: scale(1.025);
+}
+
+#pos-container .cell-item-label {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.96)) !important;
+    backdrop-filter: blur(7px);
+}
+
+.karlabs-pos-cart-toolbox {
+    padding: 0.65rem !important;
+    background: linear-gradient(180deg, rgba(34, 197, 94, 0.045), transparent);
+}
+
+.karlabs-pos-cart-toolbox > div {
+    border-radius: 0.7rem !important;
+}
+
+.karlabs-pos-cart-toolbox button {
+    min-height: 2.65rem;
+}
+
+.karlabs-pos-cart-header {
+    background: rgba(15, 23, 42, 0.035);
+    font-size: 0.72rem;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+}
+
+.karlabs-pos-cart-header > div {
+    padding: 0.7rem !important;
+}
+
+.karlabs-pos-cart-products {
+    scrollbar-width: thin;
+}
+
+.karlabs-pos-cart-item {
+    transition: background 140ms ease;
+}
+
+.karlabs-pos-cart-item:hover {
+    background: rgba(34, 197, 94, 0.045);
+}
+
+.karlabs-pos-cart-item > div {
+    padding: 0.75rem !important;
+}
+
+.karlabs-pos-cart-item h3 {
+    line-height: 1.35;
+}
+
+.karlabs-pos-cart-item .product-controls a,
+.karlabs-pos-summary a {
+    text-underline-offset: 3px;
+}
+
+.karlabs-pos-empty-cart > div {
+    min-height: 9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-fontcolor-soft, #64748b);
+}
+
+.karlabs-pos-summary {
+    max-height: 16.5rem;
+    overflow-y: auto;
+    border-top: 1px solid var(--karlabs-pos-border);
+    background: rgba(15, 23, 42, 0.018);
+}
+
+.karlabs-pos-summary td {
+    padding: 0.65rem 0.75rem !important;
+}
+
+.karlabs-pos-summary tr:last-child td,
+.karlabs-pos-summary tr.success td {
+    font-weight: 700;
+    background: rgba(34, 197, 94, 0.1);
+}
+
+#cart-bottom-buttons.karlabs-pos-actions {
+    height: auto !important;
+    min-height: 4.35rem;
+    gap: 1px;
+    background: var(--karlabs-pos-border);
+}
+
+#cart-bottom-buttons.karlabs-pos-actions > * {
+    min-width: 0;
+    border-radius: 0 !important;
+}
+
+#cart-bottom-buttons.karlabs-pos-actions > *:first-child {
+    border-bottom-left-radius: calc(var(--karlabs-pos-radius) - 1px) !important;
+}
+
+#cart-bottom-buttons.karlabs-pos-actions > *:last-child {
+    border-bottom-right-radius: calc(var(--karlabs-pos-radius) - 1px) !important;
+}
+
+#cart-bottom-buttons.karlabs-pos-actions button,
+#cart-bottom-buttons.karlabs-pos-actions > div {
+    min-height: 4.35rem;
+}
+
+/* Customer selector and payment surfaces share the cashier visual language. */
+#ns-pos-customer-select-popup .ns-box,
+#ns-pos-customers .ns-box,
+#ns-payment-popup .ns-box,
+#ns-payment-popup .ns-pos-screen {
+    border-radius: 0.9rem !important;
+    border: 1px solid var(--karlabs-pos-border);
+    box-shadow: 0 16px 38px rgba(7, 20, 13, 0.12);
+}
+
+#ns-pos-customer-select-popup input,
+#ns-pos-customers input,
+#ns-payment-popup input {
+    border-radius: 0.7rem !important;
+}
+
+/* Dashboard receipt preview; printed document remains monochrome and printer-safe. */
+.karlabs-receipt-preview {
+    padding: 1rem;
+    border: 1px solid var(--karlabs-surface-border);
+    border-radius: 0.9rem;
+    background: radial-gradient(circle at 50% 0%, rgba(34, 197, 94, 0.07), transparent 24rem);
+}
+
+.karlabs-receipt-paper {
+    border-radius: 0.75rem;
+    border-top: 4px solid #22c55e;
+    padding: 1rem !important;
+    box-shadow: 0 18px 44px rgba(7, 20, 13, 0.14) !important;
+}
+
+.karlabs-receipt-paper img {
+    max-height: 5rem;
+    width: auto;
+    object-fit: contain;
+}
+
+@media (max-width: 1023px) {
+    #pos-container.karlabs-pos-workspace {
+        --karlabs-pos-gap: 0.45rem;
+    }
+
+    .karlabs-pos-cart-panel,
+    .karlabs-pos-grid-panel {
+        flex-basis: 50%;
+    }
+
+    .karlabs-pos-grid-items {
+        padding: 0.4rem;
+    }
+
+    .karlabs-pos-grid-items > .grid,
+    .karlabs-pos-pinned .grid {
+        gap: 0.4rem;
+    }
+
+    .karlabs-pos-summary {
+        max-height: 13rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .karlabs-pos-header-actions {
+        min-height: 3rem;
+        padding-inline: 0.35rem !important;
+    }
+
+    .karlabs-pos-main {
+        padding: 0.35rem !important;
+    }
+
+    .karlabs-pos-split {
+        display: block !important;
+    }
+
+    .karlabs-pos-panel {
+        width: 100% !important;
+        height: 100%;
+    }
+
+    .karlabs-pos-surface {
+        border-radius: 0.75rem !important;
+    }
+
+    .karlabs-pos-grid-items {
+        padding: 0.35rem;
+    }
+
+    .karlabs-pos-product-card {
+        height: 8.75rem !important;
+    }
+
+    .karlabs-pos-cart-item > div {
+        padding: 0.65rem !important;
+    }
+
+    .karlabs-pos-summary {
+        max-height: 11.5rem;
+    }
+
+    #cart-bottom-buttons.karlabs-pos-actions {
+        min-height: 3.85rem;
+    }
+
+    #cart-bottom-buttons.karlabs-pos-actions button,
+    #cart-bottom-buttons.karlabs-pos-actions > div {
+        min-height: 3.85rem;
+    }
+
+    .karlabs-receipt-preview {
+        padding: 0.5rem;
+    }
+
+    .karlabs-receipt-paper {
+        border-radius: 0.5rem;
+        padding: 0.75rem !important;
+    }
+}
+
+[data-theme="dark"] #pos-container.karlabs-pos-workspace,
+html.dark #pos-container.karlabs-pos-workspace {
+    --karlabs-pos-border: rgba(255, 255, 255, 0.11);
+    background:
+        radial-gradient(circle at 10% 0%, rgba(34, 197, 94, 0.11), transparent 26rem),
+        var(--color-surface, #050d08);
+}
+
+[data-theme="dark"] #pos-container .cell-item-label,
+html.dark #pos-container .cell-item-label {
+    background: linear-gradient(180deg, rgba(5, 13, 8, 0.68), rgba(5, 13, 8, 0.95)) !important;
+}
+
+[data-theme="dark"] .karlabs-pos-cart-header,
+html.dark .karlabs-pos-cart-header,
+[data-theme="dark"] .karlabs-pos-summary,
+html.dark .karlabs-pos-summary {
+    background: rgba(255, 255, 255, 0.035);
+}
+
+[data-theme="dark"] .karlabs-pos-cart-item:hover,
+html.dark .karlabs-pos-cart-item:hover {
+    background: rgba(34, 197, 94, 0.07);
+}
+
+@media print {
+    .karlabs-receipt-preview,
+    .karlabs-receipt-paper {
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: #fff !important;
+        padding: 0 !important;
+    }
+}
+
+
+/* KAR Labs POS payment flow and popup consistency. */
+.karlabs-pos-empty-cart-icon {
+    display: block;
+    margin-bottom: 0.45rem;
+    color: #22c55e;
+    font-size: 2.25rem;
+    line-height: 1;
+}
+
+.karlabs-pos-popup,
+.karlabs-pos-confirm-popup,
+.karlabs-pos-payment-shell {
+    overflow: hidden;
+    border: 1px solid var(--karlabs-pos-border, rgba(148, 163, 184, 0.35));
+    border-radius: 1rem !important;
+    background: var(--color-box-background, #fff);
+    box-shadow: 0 22px 55px rgba(7, 20, 13, 0.2) !important;
+}
+
+.karlabs-pos-popup .ns-box-header,
+.karlabs-pos-popup > .ns-box-header,
+.karlabs-pos-payment-shell > div:first-child,
+.karlabs-pos-confirm-popup .action-buttons {
+    border-color: var(--karlabs-pos-border, rgba(148, 163, 184, 0.35)) !important;
+}
+
+.karlabs-pos-popup .ns-box-header,
+.karlabs-pos-popup > .ns-box-header {
+    min-height: 3.5rem;
+    padding: 0.8rem 1rem !important;
+    background: linear-gradient(180deg, rgba(34, 197, 94, 0.09), rgba(34, 197, 94, 0.025));
+}
+
+.karlabs-pos-popup .ns-box-header h1,
+.karlabs-pos-popup .ns-box-header h2,
+.karlabs-pos-popup .ns-box-header h3 {
+    font-size: 1.05rem !important;
+    line-height: 1.35;
+}
+
+.karlabs-pos-popup .ns-box-body,
+.karlabs-pos-popup > .ns-box-body {
+    scrollbar-width: thin;
+}
+
+.karlabs-pos-popup input,
+.karlabs-pos-popup select,
+.karlabs-pos-popup textarea,
+.karlabs-pos-hold-popup .input-group {
+    border-radius: 0.7rem !important;
+}
+
+.karlabs-pos-popup input:focus,
+.karlabs-pos-popup select:focus,
+.karlabs-pos-popup textarea:focus {
+    border-color: rgba(34, 197, 94, 0.75) !important;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.14);
+}
+
+.karlabs-pos-popup .ns-box-footer {
+    min-height: 3.75rem;
+    padding: 0.65rem 0.85rem !important;
+    background: rgba(15, 23, 42, 0.025);
+}
+
+.karlabs-pos-customer-popup .ns-vertical-menu > li {
+    min-height: 3.5rem;
+    padding: 0.75rem 0.9rem !important;
+    border-color: var(--karlabs-pos-border, rgba(148, 163, 184, 0.35)) !important;
+    transition: background 140ms ease, transform 140ms ease;
+}
+
+.karlabs-pos-customer-popup .ns-vertical-menu > li:hover {
+    background: rgba(34, 197, 94, 0.07);
+}
+
+.karlabs-pos-customer-popup .purchase-amount {
+    font-weight: 700;
+    color: #15803d;
+}
+
+.karlabs-pos-numpad-popup #screen {
+    min-height: 5.5rem;
+    background: linear-gradient(135deg, #15803d, #22c55e) !important;
+}
+
+.karlabs-pos-numpad-popup #switch-mode button {
+    min-height: 2.9rem;
+    font-weight: 700;
+    transition: background 140ms ease, color 140ms ease;
+}
+
+.karlabs-pos-payment-popup {
+    position: relative;
+    background: radial-gradient(circle at 50% 0%, rgba(34, 197, 94, 0.12), transparent 32rem), rgba(7, 20, 13, 0.52);
+    backdrop-filter: blur(8px);
+}
+
+.karlabs-pos-payment-shell {
+    width: min(100%, 78rem);
+    max-height: 100%;
+    margin: auto;
+}
+
+.karlabs-pos-payment-shell > div:first-child {
+    background: linear-gradient(180deg, rgba(7, 20, 13, 0.97), rgba(13, 45, 26, 0.97));
+    color: #fff;
+}
+
+.karlabs-pos-payment-shell .ns-payment-gateway,
+.karlabs-pos-payment-shell .ns-payment-list {
+    margin: 0.2rem 0.55rem;
+    border-radius: 0.65rem;
+    transition: background 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+.karlabs-pos-payment-shell .ns-payment-gateway:hover,
+.karlabs-pos-payment-shell .ns-payment-list:hover,
+.karlabs-pos-payment-shell .ns-payment-gateway.ns-visible,
+.karlabs-pos-payment-shell .ns-payment-list.ns-visible {
+    background: rgba(34, 197, 94, 0.18);
+    color: #dcfce7;
+}
+
+.karlabs-pos-payment-shell .ns-payment-wrapper {
+    background: var(--color-box-background, #fff);
+}
+
+.karlabs-pos-payment-method #details,
+.karlabs-pos-payment-method #discount,
+.karlabs-pos-payment-method #paid,
+.karlabs-pos-payment-method #change {
+    min-height: 4.25rem;
+    height: auto !important;
+    border-radius: 0.75rem;
+    border-color: var(--karlabs-pos-border, rgba(148, 163, 184, 0.35)) !important;
+    box-shadow: 0 5px 16px rgba(7, 20, 13, 0.07);
+}
+
+.karlabs-pos-payment-method .ns-numpad-key,
+.karlabs-pos-payment-method #numpad > div {
+    border-radius: 0.7rem;
+    border-color: var(--karlabs-pos-border, rgba(148, 163, 184, 0.35)) !important;
+    transition: transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
+}
+
+.karlabs-pos-payment-method .ns-numpad-key:hover,
+.karlabs-pos-payment-method #numpad > div:hover {
+    transform: translateY(-1px);
+    border-color: rgba(34, 197, 94, 0.7) !important;
+    box-shadow: 0 7px 16px rgba(7, 20, 13, 0.1);
+}
+
+.karlabs-pos-payment-shell .ns-payment-footer {
+    border-top: 1px solid var(--karlabs-pos-border, rgba(148, 163, 184, 0.35));
+    background: rgba(15, 23, 42, 0.025);
+}
+
+.karlabs-pos-confirm-popup {
+    background: var(--color-box-background, #fff);
+}
+
+.karlabs-pos-confirm-popup h2 {
+    font-weight: 800;
+}
+
+.karlabs-pos-confirm-popup .action-buttons {
+    gap: 0.55rem;
+    background: rgba(15, 23, 42, 0.025);
+}
+
+.karlabs-pos-confirm-popup .action-buttons button {
+    min-width: 5.5rem;
+    padding-inline: 1rem;
+    border-radius: 0.65rem;
+}
+
+.karlabs-pos-shipping-popup #tabs-container .tab {
+    min-height: 2.75rem;
+    border-radius: 0.65rem 0.65rem 0 0;
+}
+
+.karlabs-pos-shipping-popup #tabs-container .tab.active {
+    background: rgba(34, 197, 94, 0.1);
+    color: #15803d;
+    border-color: rgba(34, 197, 94, 0.55);
+}
+
+.karlabs-pos-pending-popup .ns-tab-item,
+.karlabs-pos-pending-popup .ns-tabs {
+    min-height: 0;
+}
+
+@media (max-width: 1023px) {
+    .karlabs-pos-payment-popup {
+        padding: 0.65rem !important;
+    }
+
+    .karlabs-pos-payment-shell {
+        border-radius: 0.85rem !important;
+    }
+
+    .karlabs-pos-payment-method > div:first-child .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 639px) {
+    .karlabs-pos-popup,
+    .karlabs-pos-confirm-popup {
+        max-height: calc(100vh - 1.25rem);
+        border-radius: 0.8rem !important;
+    }
+
+    .karlabs-pos-popup .ns-box-header,
+    .karlabs-pos-popup > .ns-box-header {
+        min-height: 3.15rem;
+        padding: 0.65rem 0.75rem !important;
+    }
+
+    .karlabs-pos-customer-popup .ns-vertical-menu > li {
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .karlabs-pos-payment-method #details,
+    .karlabs-pos-payment-method #discount,
+    .karlabs-pos-payment-method #paid,
+    .karlabs-pos-payment-method #change {
+        min-height: 3.75rem;
+        font-size: 1.15rem !important;
+    }
+
+    .karlabs-pos-payment-method .ns-numpad-key,
+    .karlabs-pos-payment-method #numpad > div {
+        height: 3.5rem !important;
+        font-size: 1.15rem !important;
+    }
+
+    .karlabs-pos-confirm-popup .action-buttons {
+        justify-content: stretch;
+    }
+
+    .karlabs-pos-confirm-popup .action-buttons button {
+        flex: 1;
+    }
+}
+
+/* KAR Labs POS transaction feedback and recovery states. */
+.karlabs-pos-connectivity-banner {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0.5rem 0.75rem 0;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    border-radius: 0.8rem;
+    background: rgba(245, 158, 11, 0.12);
+    color: #92400e;
+    box-shadow: 0 7px 18px rgba(120, 53, 15, 0.08);
+}
+
+.karlabs-pos-connectivity-banner > i {
+    flex: 0 0 auto;
+    font-size: 1.45rem;
+}
+
+.karlabs-pos-connectivity-banner > div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.karlabs-pos-connectivity-banner strong {
+    font-size: 0.88rem;
+}
+
+.karlabs-pos-connectivity-banner span {
+    font-size: 0.76rem;
+    line-height: 1.35;
+}
+
+.karlabs-pos-transaction-feedback {
+    width: min(90vw, 26rem);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.15rem 1.25rem;
+    border: 1px solid rgba(34, 197, 94, 0.32);
+    border-radius: 1rem;
+    background: var(--color-box-background, #fff);
+    box-shadow: 0 24px 60px rgba(7, 20, 13, 0.25);
+}
+
+.karlabs-pos-transaction-feedback-icon {
+    width: 3.25rem;
+    height: 3.25rem;
+    flex: 0 0 3.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: rgba(34, 197, 94, 0.1);
+    color: #16a34a;
+    font-size: 2rem;
+}
+
+.karlabs-pos-transaction-feedback.is-error {
+    border-color: rgba(239, 68, 68, 0.35);
+}
+
+.karlabs-pos-transaction-feedback.is-error .karlabs-pos-transaction-feedback-icon {
+    background: rgba(239, 68, 68, 0.1);
+    color: #dc2626;
+}
+
+.karlabs-pos-transaction-feedback-copy h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.karlabs-pos-transaction-feedback-copy p {
+    margin: 0.2rem 0 0;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    opacity: 0.78;
+}
+
+.karlabs-snackbar-wrapper {
+    position: fixed;
+    z-index: 99999;
+    right: 1rem;
+    bottom: 1rem;
+    width: min(92vw, 29rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    pointer-events: none;
+}
+
+.karlabs-snackbar {
+    width: 100%;
+    min-height: 3.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    border-radius: 0.85rem;
+    box-shadow: 0 16px 38px rgba(7, 20, 13, 0.2);
+    pointer-events: auto;
+    animation: zoom-in-entrance 300ms ease both;
+}
+
+.karlabs-snackbar-content {
+    min-width: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+}
+
+.karlabs-snackbar-content > i {
+    flex: 0 0 auto;
+    margin-top: 0.05rem;
+    font-size: 1.35rem;
+}
+
+.karlabs-snackbar-message {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.karlabs-snackbar .ns-button button {
+    min-width: 3.25rem;
+    border-radius: 0.55rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+}
+
+.karlabs-pos-payment-popup button:disabled,
+.karlabs-pos-payment-popup .ns-button button:disabled {
+    cursor: wait !important;
+    opacity: 0.62;
+}
+
+@media (max-width: 639px) {
+    .karlabs-pos-connectivity-banner {
+        margin-inline: 0.5rem;
+    }
+
+    .karlabs-pos-connectivity-banner span {
+        display: none;
+    }
+
+    .karlabs-snackbar-wrapper {
+        right: 0.5rem;
+        bottom: 0.5rem;
+        width: calc(100vw - 1rem);
+    }
+
+    .karlabs-pos-transaction-feedback {
+        align-items: flex-start;
+        padding: 1rem;
+    }
+}
+
+/* KAR Labs POS — post-transaction and receipt workflow */
+.karlabs-post-transaction-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(7, 20, 13, 0.76);
+    backdrop-filter: blur(10px);
+}
+
+.karlabs-post-transaction-card {
+    width: min(100%, 44rem);
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    border-radius: 1.35rem;
+    padding: clamp(1.1rem, 3vw, 2rem);
+    background: var(--light-input-background, #fff);
+    color: var(--light-fontcolor, #172033);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.34);
+}
+
+.dark .karlabs-post-transaction-card {
+    background: var(--dark-input-background, #121c17);
+    color: var(--dark-fontcolor, #f8fafc);
+}
+
+.karlabs-post-transaction-icon {
+    width: 4.5rem;
+    height: 4.5rem;
+    margin: 0 auto 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1px solid rgba(34, 197, 94, 0.38);
+    background: linear-gradient(145deg, rgba(34, 197, 94, 0.2), rgba(22, 163, 74, 0.08));
+    color: #16a34a;
+    font-size: 2.25rem;
+    box-shadow: 0 12px 30px rgba(22, 163, 74, 0.16);
+}
+
+.karlabs-post-transaction-eyebrow {
+    margin: 0 0 0.35rem;
+    color: #16a34a;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.karlabs-post-transaction-title {
+    margin: 0;
+    font-size: clamp(1.6rem, 4vw, 2.25rem);
+    line-height: 1.1;
+    font-weight: 850;
+}
+
+.karlabs-post-transaction-copy {
+    max-width: 34rem;
+    margin: 0.6rem auto 0;
+    color: var(--light-fontcolor-soft, #64748b);
+    font-size: 0.9rem;
+    line-height: 1.55;
+}
+
+.dark .karlabs-post-transaction-copy {
+    color: var(--dark-fontcolor-soft, #94a3b8);
+}
+
+.karlabs-post-transaction-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+    margin-top: 1.35rem;
+}
+
+.karlabs-post-transaction-summary > div {
+    min-width: 0;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 0.85rem;
+    background: rgba(148, 163, 184, 0.07);
+}
+
+.karlabs-post-transaction-summary span,
+.karlabs-post-transaction-summary strong {
+    display: block;
+}
+
+.karlabs-post-transaction-summary span {
+    margin-bottom: 0.25rem;
+    color: var(--light-fontcolor-soft, #64748b);
+    font-size: 0.7rem;
+    font-weight: 750;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.karlabs-post-transaction-summary strong {
+    overflow: hidden;
+    font-size: 0.9rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.karlabs-post-transaction-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+    margin-top: 1.25rem;
+}
+
+.karlabs-post-action {
+    min-height: 3rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: 0.8rem;
+    font-weight: 800;
+    transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.karlabs-post-action:hover {
+    transform: translateY(-1px);
+}
+
+.karlabs-post-action-secondary {
+    border: 1px solid rgba(148, 163, 184, 0.38);
+    background: rgba(148, 163, 184, 0.08);
+}
+
+.karlabs-post-action-primary {
+    border: 1px solid #16a34a;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(22, 163, 74, 0.24);
+}
+
+.karlabs-post-transaction-hint {
+    margin: 0.8rem 0 0;
+    text-align: center;
+    color: var(--light-fontcolor-soft, #64748b);
+    font-size: 0.72rem;
+}
+
+.karlabs-receipt-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    margin-bottom: 0.85rem;
+    padding: 0.7rem;
+    border: 1px solid rgba(148, 163, 184, 0.26);
+    border-radius: 0.85rem;
+    background: rgba(148, 163, 184, 0.06);
+}
+
+.karlabs-receipt-toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+@media (max-width: 639px) {
+    .karlabs-post-transaction-overlay {
+        align-items: flex-end;
+        padding: 0.5rem;
+    }
+
+    .karlabs-post-transaction-card {
+        max-height: calc(100vh - 1rem);
+        border-radius: 1.1rem;
+    }
+
+    .karlabs-post-transaction-summary,
+    .karlabs-post-transaction-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .karlabs-post-transaction-summary strong {
+        white-space: normal;
+    }
+
+    .karlabs-receipt-toolbar,
+    .karlabs-receipt-toolbar-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+}
+
+
+/* KAR Labs POS — cashier productivity and accessibility */
+.karlabs-pos-productivity-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin: 0.5rem 0.5rem 0;
+    padding: 0.45rem 0.6rem;
+    border: 1px solid rgba(34, 197, 94, 0.22);
+    border-radius: 0.85rem;
+    background: rgba(34, 197, 94, 0.06);
+    color: var(--light-fontcolor, #172033);
+}
+.dark .karlabs-pos-productivity-bar { color: var(--dark-fontcolor, #f8fafc); }
+.karlabs-pos-productivity-copy,
+.karlabs-pos-shortcut-toggle,
+.karlabs-pos-shortcut-chip { display: inline-flex; align-items: center; gap: 0.4rem; }
+.karlabs-pos-productivity-copy { font-size: 0.75rem; font-weight: 800; white-space: nowrap; }
+.karlabs-pos-productivity-copy i { color: #16a34a; font-size: 1.1rem; }
+.karlabs-pos-shortcut-chips { display: flex; flex: 1; gap: 0.4rem; overflow-x: auto; scrollbar-width: thin; }
+.karlabs-pos-shortcut-chip { flex: 0 0 auto; padding: 0.25rem 0.45rem; border-radius: 0.55rem; background: rgba(148, 163, 184, 0.1); font-size: 0.68rem; }
+.karlabs-pos-productivity-bar kbd { padding: 0.12rem 0.32rem; border: 1px solid rgba(148, 163, 184, 0.42); border-bottom-width: 2px; border-radius: 0.3rem; background: rgba(255,255,255,0.72); color: #172033; font-size: 0.63rem; font-weight: 850; line-height: 1.2; }
+.dark .karlabs-pos-productivity-bar kbd { background: rgba(15,23,42,0.72); color: #f8fafc; }
+.karlabs-pos-shortcut-toggle { margin-left: auto; min-height: 2rem; padding: 0.25rem 0.5rem; border-radius: 0.55rem; font-size: 0.7rem; font-weight: 800; }
+.karlabs-pos-shortcut-toggle:hover { background: rgba(34, 197, 94, 0.12); }
+.karlabs-pos-scanner-input { min-width: 7rem; }
+.karlabs-pos-scanner-status { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0 0.6rem; border-left: 1px solid rgba(148,163,184,.28); color: #15803d; font-size: 0.68rem; font-weight: 750; white-space: nowrap; }
+.karlabs-pos-product-card[role="button"]:focus-visible,
+.karlabs-pos-pinned [role="button"]:focus-visible,
+.karlabs-pos-workspace button:focus-visible,
+.karlabs-pos-search-popup button:focus-visible,
+.karlabs-pos-search-popup input:focus-visible {
+    outline: 3px solid rgba(34, 197, 94, 0.55) !important;
+    outline-offset: 2px;
+}
+.karlabs-pos-search-result { transition: background-color 140ms ease, border-color 140ms ease; }
+.karlabs-pos-search-result-active { background: rgba(34, 197, 94, 0.12); border-left: 3px solid #22c55e; }
+@media (max-width: 767px) {
+    .karlabs-pos-productivity-copy { display: none; }
+    .karlabs-pos-productivity-bar { gap: 0.35rem; }
+    .karlabs-pos-shortcut-chips { order: 3; flex-basis: 100%; width: 100%; }
+    .karlabs-pos-productivity-bar:has(.karlabs-pos-shortcut-chips) { flex-wrap: wrap; }
+    .karlabs-pos-scanner-status { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .karlabs-pos-product-card,
+    .karlabs-pos-search-result { transition: none !important; }
+}

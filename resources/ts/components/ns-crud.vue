@@ -1,18 +1,18 @@
 <template>
-    <div id="crud-table" class="w-full rounded-lg" :class="mode !== 'light' ? 'shadow mb-8': ''">
-        <div id="crud-table-header" class="p-2 flex flex-col md:flex-row justify-between flex-wrap" v-if="mode !== 'light'">
-            <div id="crud-search-box" class="w-full md:w-auto -mx-2 mb-2 md:mb-0 flex">
-                <div v-if="createUrl" class="px-2 flex items-center justify-center">
-                    <a :href="createUrl || '#'" class="rounded-full ns-crud-button text-sm h-10 flex items-center justify-center cursor-pointer px-3 outline-hidden border"><i class="las la-plus"></i></a>
+    <div id="crud-table" class="karlabs-crud-shell w-full" :class="mode !== 'light' ? 'mb-8': ''">
+        <div id="crud-table-header" class="karlabs-crud-toolbar flex flex-col md:flex-row justify-between flex-wrap" v-if="mode !== 'light'">
+            <div id="crud-search-box" class="karlabs-crud-search w-full md:w-auto flex flex-wrap">
+                <div v-if="createUrl" class="flex items-center justify-center">
+                    <a :href="createUrl || '#'" class="karlabs-crud-primary ns-crud-button text-sm h-10 flex items-center justify-center cursor-pointer px-3 outline-hidden border" :aria-label="__( 'Create' )"><i class="las la-plus"></i><span class="hidden sm:inline ml-1">{{ __( 'Create' ) }}</span></a>
                 </div>
-                <div class="px-2">
-                    <div class="rounded-full p-1 ns-crud-input flex">
-                        <input @keypress.enter="search()" v-model="searchInput" type="text" class="w-36 md:w-auto bg-transparent outline-hidden px-2">
+                <div>
+                    <div class="karlabs-crud-search-field ns-crud-input flex">
+                        <input @keypress.enter="search()" v-model="searchInput" type="text" class="w-full min-w-0 bg-transparent outline-hidden px-3" :placeholder="__( 'Search records...' )" :aria-label="__( 'Search records' )">
                         <button @click="search()" class="rounded-full w-8 h-8 outline-hidden ns-crud-input-button"><i class="las la-search"></i></button>
                         <button v-if="searchQuery" @click="cancelSearch()" class="ml-1 rounded-full w-8 h-8 outline-hidden ns-crud-input-button error"><i class="las la-times"></i></button>
                     </div>
                 </div>
-                <div class="px-2 flex items-center justify-center">
+                <div class="flex items-center justify-center">
                     <button @click="refresh()" class="rounded-full
                     text-sm
                     h-10
@@ -22,7 +22,7 @@
                     ns-crud-button
                     "><i :class="isRefreshing ? 'animate-spin' : ''" class="las la-sync"></i> </button>
                 </div>
-                <div class="px-2 flex items-center" v-if="showQueryFilters">
+                <div class="flex items-center" v-if="showQueryFilters">
                     <button @click="openQueryFilter()" :class="withFilters ? 'table-filters-enabled' : 'table-filters-disabled'" class="ns-crud-button border rounded-full text-sm h-10 px-3 outline-hidden ">
                         <i v-if="! withFilters" class="las la-filter"></i>
                         <i v-if="withFilters" class="las la-check"></i>
@@ -34,7 +34,7 @@
                     <component @update="handleHeaderButtonUpdate( $event )" :config="crudConfig" @refresh="refresh()" :selectedSubject="selectedEntriesSubject" :result="result" :is="component" :key="index" v-for="(component, index) of headerButtonsComponents"/>
                 </div>
             </div>
-            <div id="crud-buttons" class="-mx-1 flex flex-wrap w-full md:w-auto">
+            <div id="crud-buttons" class="karlabs-crud-actions flex flex-wrap w-full md:w-auto">
                 <div class="px-1 flex items-center" v-if="selectedEntries.length > 0  && showSelectedEntries">
                     <button @click="clearSelectedEntries()" class="flex justify-center items-center rounded-full text-sm h-10 px-3 outline-hidden ns-crud-button border">
                         <i class="lar la-check-square"></i> {{ __( '{entries} entries selected' ).replace( '{entries}', selectedEntries.length ) }}
@@ -45,9 +45,9 @@
                 </div>
             </div>
         </div>
-        <div id="crud-table-body" class="flex">
+        <div id="crud-table-body" class="karlabs-crud-table-wrap flex">
             <div class="overflow-x-auto flex-auto">
-                <table class="table ns-table w-full" v-if="Object.values( columns ).length > 0">
+                <table class="karlabs-data-table table ns-table w-full" v-if="Object.values( columns ).length > 0">
                     <thead>
                         <tr>
                             <th v-if="showCheckboxes" class="text-center p-1 border w-16 align-middle">
@@ -85,13 +85,13 @@
                                 @toggled="handleShowOptions( $event )"></ns-table-row>
                         </template>
                         <tr v-if="! result || result.data.length === 0">
-                            <td :colspan="Object.values( columns ).length + 2" class="text-center border py-3">{{ __( 'There is nothing to display...' ) }}</td>
+                            <td :colspan="Object.values( columns ).length + 2" class="karlabs-empty-state text-center border"><div class="karlabs-empty-icon"><i class="las la-inbox"></i></div><strong>{{ __( 'No records found' ) }}</strong><span>{{ __( 'Try adjusting your search or filters.' ) }}</span></td>
                         </tr>
                     </tbody>
                 </table>
             </div>
         </div>
-        <div class="p-2 flex flex-col md:flex-row justify-between footer">
+        <div class="karlabs-crud-footer flex flex-col md:flex-row justify-between footer">
             <div v-if="bulkActions.length > 0" id="grouped-actions" class="mb-2 md:mb-0 flex justify-between rounded-full ns-crud-input p-1">
                 <select class="outline-hidden bg-transparent" v-model="bulkAction" id="grouped-actions">
                     <option class="bg-input-disabled" selected value=""><slot name="bulk-label">{{ __( 'Bulk Actions' ) }}</slot></option>
@@ -101,7 +101,7 @@
             </div>
             <div class="flex">
                 <div class="items-center flex text-fontcolor mx-4 text-sm">{{ resultInfo }}</div>
-                <div id="pagination" class="flex items-center -mx-1">
+                <div id="pagination" class="karlabs-pagination flex items-center">
                     <template v-if="result.current_page">
                         <a href="javascript:void(0)" @click="page=result.first_page;refresh()" class="mx-1 flex items-center justify-center h-8 w-8 rounded-full ns-crud-button border shadow">
                             <i class="las la-angle-double-left"></i>

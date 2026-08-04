@@ -1165,14 +1165,15 @@ trait WithOrderTest
 
             $subtotal = ns()->currency->define( $products->map( function ( $product ) use ( $currency, $taxService ) {
 
-                if ( isset( $product[ 'discount_type' ] ) ) {
-                    $discount = match ( $product[ 'discount_type' ] ) {
-                        'percentage' => $taxService->getPercentageOf( $product[ 'unit_price' ] * $product[ 'quantity' ], $product[ 'discount_percentage' ] ),
-                        'flat' => $product[ 'discount' ],
+                if ( ! isset( $product[ 'discount' ] ) && isset( $product[ 'discount_type' ] ) ) {
+                    $product[ 'discount' ] = match ( $product[ 'discount_type' ] ) {
+                        'percentage' => $taxService->getPercentageOf(
+                            $product[ 'unit_price' ] * $product[ 'quantity' ],
+                            $product[ 'discount_percentage' ] ?? 0
+                        ),
+                        'flat' => 0,
                         default => 0
                     };
-
-                    $product[ 'discount' ] = $discount;
                 }
 
                 $productSubTotal = $currency

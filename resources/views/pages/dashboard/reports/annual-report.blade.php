@@ -9,7 +9,7 @@
         </div>
         <ns-yearly-report 
             storeName="{{ ns()->option->get( 'ns_store_name' ) }}" 
-            storeLogo="{{ ns()->option->get( 'ns_store_rectangle_logo' ) }}"
+            storeLogo="{{ ns()->option->get( 'ns_store_rectangle_logo' ) ?: asset( 'images/karlabs/karlabs-logo-transparent.png' ) }}"
             v-cloak>
         </ns-yearly-report>
     </div>

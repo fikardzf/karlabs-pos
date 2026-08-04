@@ -1,5 +1,5 @@
 <template>
-    <div class="h-full w-full py-2">
+    <div class="h-full w-full py-2 karlabs-pos-payment-method">
         <div class="px-2 pb-2" v-if="order">
             <div class="grid grid-cols-2 gap-2">
                 <div id="details" class="h-16 flex justify-between items-center border elevation-surface info text-xl md:text-3xl p-2">

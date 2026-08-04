@@ -1,6 +1,7 @@
 <template>
-    <button 
-        
+    <button type="button"
+        :aria-label="wirelessBarcodeConnected ? __( 'Wireless barcode reader connected. Open configuration.' ) : __( 'Wireless barcode reader status' )"
+        :title="wirelessBarcodeConnected ? __( 'Wireless barcode reader connected' ) : __( 'Configure wireless barcode reader' )"
         class="outline-hidden border-r">
         <!-- :class="wirelessBarcodeConnected ? 'text-green-500' : 'text-blue-500'" -->
         <!-- :title="__( 'Connect/Disconnect wireless barcode reader.' )"  -->
@@ -17,12 +18,12 @@
             </div>
         </template>
         <template v-else-if="httpStatus === 'error'">
-            <div aria-label="foobar" @click="retryConnexion()" class="px-2 h-10 flex text-error-tertiary bg-error-primary/10 items-center justify-center ">                                
+            <div :aria-label="__( 'Retry wireless barcode connection' )" @click="retryConnexion()" class="px-2 h-10 flex text-error-tertiary bg-error-primary/10 items-center justify-center ">                                
                 <i class="las la-exclamation-triangle"></i>
             </div>
         </template>
         <template v-else-if="httpStatus === 'stopped'">
-            <div aria-label="foobar" @click="retryConnexion()" class="px-2 h-10 flex text-info-tertiary bg-info-primary/10 items-center justify-center ">                                
+            <div :aria-label="__( 'Retry wireless barcode connection' )" @click="retryConnexion()" class="px-2 h-10 flex text-info-tertiary bg-info-primary/10 items-center justify-center ">                                
                 <i class="las la-stop"></i>
             </div>
         </template>

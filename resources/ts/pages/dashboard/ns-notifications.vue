@@ -1,50 +1,62 @@
 <template>
-    <div id="notificaton-wrapper">
-        <div id="notification-button" @click="visible = !visible" :class="visible ? 'panel-visible border-0 shadow-lg' : 'border panel-hidden'" class="hover:shadow-lg hover:border-opacity-0 rounded-full h-12 w-12 cursor-pointer font-bold text-2xl justify-center items-center flex">
-            <div class="relative float-right" v-if="notifications.length > 0">
-                <div class="absolute -ml-6 -mt-8">
-                    <div class="counter w-8 h-8 rounded-full text-xs flex items-center justify-center">{{ nsNumberAbbreviate( notifications.length, 'abbreviate' ) }}</div>
-                </div>
-            </div>
+    <div id="notificaton-wrapper" class="karlabs-notification-wrapper">
+        <button
+            id="notification-button"
+            type="button"
+            @click="visible = !visible"
+            :class="visible ? 'panel-visible is-open' : 'panel-hidden'"
+            class="karlabs-header-action karlabs-notification-button relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border text-xl"
+            :aria-expanded="visible ? 'true' : 'false'"
+            :aria-label="__( 'Open notifications' )">
             <i class="las la-bell"></i>
-        </div>
+            <span v-if="notifications.length > 0" class="karlabs-notification-counter">
+                {{ nsNumberAbbreviate( notifications.length, 'abbreviate' ) }}
+            </span>
+        </button>
         <div class="h-0 w-0" v-if="visible" id="notification-center">
-            <div class="absolute left-0 top-0 sm:relative w-screen zoom-out-entrance anim-duration-300 h-[80vh] sm:w-[17.5em] sm:h-108 flex flex-row-reverse">
-                <div class="z-50 sm:rounded-lg shadow-lg h-full w-full md:mt-2 overflow-y-hidden flex flex-col">
-                    <div @click="visible = false" class="sm:hidden p-2 cursor-pointer flex items-center justify-center border-b border-gray-200">
-                        <h3 class="font-semibold hover:text-info-primary">Close</h3>
-                    </div>
+            <div class="karlabs-notification-positioner fixed inset-x-0 top-0 z-50 flex h-full w-full items-start justify-end sm:absolute sm:inset-auto sm:right-0 sm:top-full sm:h-auto sm:w-auto">
+                <section class="karlabs-notification-panel zoom-out-entrance anim-duration-300 flex h-full w-full flex-col overflow-hidden border shadow-2xl sm:mt-2 sm:h-[32rem] sm:w-[23rem] sm:rounded-2xl">
+                    <header class="karlabs-notification-heading flex items-center justify-between">
+                        <div>
+                            <span class="block text-xs uppercase tracking-wider">{{ __( 'Updates' ) }}</span>
+                            <h3 class="font-bold">{{ __( 'Notifications' ) }}</h3>
+                        </div>
+                        <button type="button" @click="visible = false" class="karlabs-notification-close flex h-9 w-9 items-center justify-center rounded-lg" :aria-label="__( 'Close notifications' )">
+                            <i class="las la-times"></i>
+                        </button>
+                    </header>
                     <div class="overflow-y-auto flex flex-col flex-auto">
-                        <div :key="notification.id" v-for="notification of notifications" class="notification-card notice border-b">
-                            <div class="p-2" :class="notification.actions === null ? 'cursor-pointer' : ''" @click="triggerLink( notification )">
-                                <div class="flex items-center justify-between">
-                                    <h1 class="font-semibold">{{ notification.title }}</h1>
+                        <article :key="notification.id" v-for="notification of notifications" class="notification-card karlabs-notification-card notice border-b">
+                            <div class="p-3" :class="notification.actions === null ? 'cursor-pointer' : ''" @click="triggerLink( notification )">
+                                <div class="flex items-start justify-between gap-3">
+                                    <h4 class="font-semibold leading-snug">{{ notification.title }}</h4>
                                     <ns-close-button @click="closeNotice( $event, notification )"></ns-close-button>
                                 </div>
-                                <p class="py-1 text-sm">{{ notification.description }}</p>
-                                <div class="flex justify-between">
-                                    <div class="-mx-1 flex">
+                                <p class="py-2 text-sm leading-relaxed">{{ notification.description }}</p>
+                                <div class="flex items-end justify-between gap-3">
+                                    <div class="-mx-1 flex flex-wrap gap-y-2">
                                         <div class="ns-button info px-1" v-for="action of notification.actions">
                                             <button @click="executeAsync( action, notification )" class="text-xs cursor-pointer px-2 py-1">{{ action.label }}</button>
                                         </div>
                                     </div>
-                                    <div>
-                                        <span class="text-xs date">{{ timespan( notification.updated_at ) }}</span>
-                                    </div>
+                                    <span class="date flex-shrink-0 text-xs">{{ timespan( notification.updated_at ) }}</span>
                                 </div>
                             </div>
-                        </div>
-                        <div v-if="notifications.length === 0" class="h-full w-full flex items-center justify-center">
+                        </article>
+                        <div v-if="notifications.length === 0" class="karlabs-notification-empty flex h-full w-full items-center justify-center p-8 text-center">
                             <div class="flex flex-col items-center">
-                                <i class="las la-laugh-wink text-5xl text-font"></i>
-                                <p class="text-fontcolor-soft text-sm">{{ __( 'Nothing to care about !' ) }}</p>
+                                <span class="karlabs-notification-empty-icon flex items-center justify-center rounded-full">
+                                    <i class="las la-check text-3xl"></i>
+                                </span>
+                                <h4 class="mt-4 font-semibold">{{ __( 'You are all caught up' ) }}</h4>
+                                <p class="mt-1 text-sm text-fontcolor-soft">{{ __( 'There are no notifications requiring your attention.' ) }}</p>
                             </div>
                         </div>
                     </div>
-                    <div class="cursor-pointer clear-all">
-                        <h3 @click="deleteAll()" class="text-sm p-2 flex items-center justify-center w-full font-semibold ">{{ __( 'Clear All' ) }}</h3>
-                    </div>
-                </div>
+                    <footer v-if="notifications.length > 0" class="karlabs-notification-footer">
+                        <button type="button" @click="deleteAll()" class="w-full p-3 text-sm font-semibold">{{ __( 'Clear All' ) }}</button>
+                    </footer>
+                </section>
             </div>
         </div>
     </div>

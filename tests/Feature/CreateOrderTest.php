@@ -17,6 +17,13 @@ class CreateOrderTest extends TestCase
         $this->count = 1;
         $this->totalDaysInterval = 1;
 
+        /**
+         * Keep this baseline order-creation test deterministic. Quick products
+         * follow a separate normalization path and should be covered by a
+         * dedicated test instead of being selected randomly here.
+         */
+        $this->allowQuickProducts = false;
+
         if ( $this->defaultProcessing ) {
             $this->attemptAuthenticate();
 

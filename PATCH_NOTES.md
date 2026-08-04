@@ -1,20 +1,27 @@
-# Patch 1 — PHP Syntax Blocker Fix
+# KAR Labs POS Patch v1.9.0
 
-## Changed file
+## POS Keyboard Shortcut, Accessibility & Cashier Productivity Polish
 
-`app/Mcp/Tools/BulkUpdateProductsTool.php`
+Patch-only berbasis baseline kumulatif sampai v1.8.0.
 
-## Fixes
+### Changed
+- resources/css/_shared/_karlabs-brand.css
+- resources/ts/pages/dashboard/pos/ns-pos.vue
+- resources/ts/pages/dashboard/pos/ns-pos-grid.vue
+- resources/ts/pages/dashboard/pos/ns-pos-cart.vue
+- resources/ts/pages/dashboard/pos/ns-pos-grid-wireless-barcode.vue
+- resources/ts/popups/ns-pos-search-product.vue
 
-```php
-$fillable = ['status', 'category_id'];
-$updateData = [];
-```
+### Scope
+- Panduan shortcut kasir yang dapat dibuka/tutup dan mengambil konfigurasi shortcut existing.
+- Tombol `?` untuk membuka panduan shortcut saat fokus tidak berada di input.
+- Focus-visible yang lebih jelas pada tombol, product card, kategori, dan hasil pencarian.
+- Product dan category card dapat dioperasikan dengan Enter atau Space.
+- Tab Cart/Products menggunakan elemen button dan ARIA state yang benar.
+- Barcode/SKU input memiliki label, placeholder, Enter-to-submit, dan status Scanner Ready/Manual Input.
+- Quick search mendukung Arrow Up/Down, Enter, Escape, active result, listbox/option semantics.
+- Wireless barcode status mengganti aria-label placeholder menjadi label yang bermakna.
+- Reduced-motion support untuk pengguna yang menonaktifkan animasi.
 
-Two accidental closing parentheses were removed. No business logic, UI, styling, schema, route, package, or dependency was changed.
-
-## Validation
-
-- PHP syntax lint passed for 1,201 PHP files.
-- The changed file passed `php -l`.
-- No `vendor` or `node_modules` directory is bundled.
+### Safety
+Tidak mengubah order calculation, tax, discount, payment, inventory, route, permission, migration, database, package, marketplace integration, atau identifier internal.

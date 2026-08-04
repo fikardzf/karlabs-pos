@@ -67,6 +67,8 @@ export class SnackBar {
     __createSnack({ message, label, type = 'info' }) {
         const snackWrapper          =   document.getElementById( 'snack-wrapper' ) || document.createElement( 'div' );
         const sampleSnack           =   document.createElement( 'div' );
+        const iconNode              =   document.createElement( 'i' );
+        const contentWrapper         =   document.createElement( 'div' );
         const textNode              =   document.createElement( 'p' );
         const buttonsWrapper        =   document.createElement( 'div' );
         const buttonNode            =   document.createElement( 'button' );
@@ -78,19 +80,26 @@ export class SnackBar {
             case 'info': 
                 buttonThemeClass    =   '';
                 snackThemeClass     =   'info';
+                iconNode.setAttribute( 'class', 'las la-info-circle' );
             break;
             case 'error': 
                 buttonThemeClass    =   '';
                 snackThemeClass     =   'error';
+                iconNode.setAttribute( 'class', 'las la-exclamation-circle' );
             break;
             case 'success': 
                 buttonThemeClass    =   '';
                 snackThemeClass     =   'success';
+                iconNode.setAttribute( 'class', 'las la-check-circle' );
             break;
         }
         
-        textNode.textContent        =   message;
-        textNode.setAttribute( 'class', 'pr-2' );
+        textNode.textContent        =   typeof message === 'string' ? message : ( message?.message || String( message || '' ) );
+        textNode.setAttribute( 'class', 'karlabs-snackbar-message' );
+        iconNode.setAttribute( 'aria-hidden', 'true' );
+        contentWrapper.setAttribute( 'class', 'karlabs-snackbar-content' );
+        contentWrapper.appendChild( iconNode );
+        contentWrapper.appendChild( textNode );
 
         /**
          * if there is not label
@@ -103,15 +112,17 @@ export class SnackBar {
             buttonsWrapper.appendChild( buttonNode );
         }
 
-        sampleSnack.appendChild( textNode );
+        sampleSnack.appendChild( contentWrapper );
         sampleSnack.appendChild( buttonsWrapper );
-        sampleSnack.setAttribute( 'class', `md:rounded py-2 px-3 md:w-2/5 w-full z-10 md:my-2 shadow-lg flex justify-between items-center zoom-in-entrance anim-duration-300 ns-notice ${snackThemeClass}` );
+        sampleSnack.setAttribute( 'class', `karlabs-snackbar md:rounded ns-notice ${snackThemeClass}` );
+        sampleSnack.setAttribute( 'role', type === 'error' ? 'alert' : 'status' );
+        sampleSnack.setAttribute( 'aria-live', type === 'error' ? 'assertive' : 'polite' );
         
         snackWrapper.appendChild( sampleSnack );
 
         if ( document.getElementById( 'snack-wrapper' ) === null ) {
             snackWrapper.setAttribute( 'id', 'snack-wrapper' );
-            snackWrapper.setAttribute( 'class', 'absolute bottom-0 w-full flex justify-between items-center flex-col')
+            snackWrapper.setAttribute( 'class', 'karlabs-snackbar-wrapper')
 
             document.body.appendChild( snackWrapper );
         }

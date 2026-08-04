@@ -31,8 +31,8 @@ class WelcomeMail extends Mailable
     public function build()
     {
         return $this
-            ->subject( ns()->option->get( 'ns_notifications_registrations_user_email_title', __( '[NexoPOS] Your Account Has Been Created' ) ) )
-            ->from( ns()->option->get( 'ns_store_email', 'notifications@nexopos.com' ) )
+            ->subject( ns()->option->get( 'ns_notifications_registrations_user_email_title', __( '[KAR Labs POS] Your Account Has Been Created' ) ) )
+            ->from( ns()->option->get( 'ns_store_email', config( 'mail.from.address' ) ) )
             ->markdown( 'mails/welcome-mail' );
     }
 }

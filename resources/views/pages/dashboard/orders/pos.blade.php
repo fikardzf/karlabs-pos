@@ -13,9 +13,9 @@ use Illuminate\Support\Facades\Gate;
 <div id="pos-app" class="h-full w-full relative">
     <div id="loader" class="top-0 anim-duration-500 fade-in-entrance left-0 absolute w-full z-50 h-full flex flex-col items-center justify-center">
         @if ( ns()->option->get( 'ns_store_square_logo', false ) )
-        <img src="{{ ns()->option->get( 'ns_store_square_logo' ) }}" alt="POS">
+        <img src="{{ ns()->option->get( 'ns_store_square_logo' ) }}" class="karlabs-pos-loader-logo" alt="{{ ns()->option->get( 'ns_store_name', 'KAR Labs POS' ) }}">
         @else
-        <img src="{{ asset( 'svg/nexopos-variant-1.svg' ) }}" class="w-32" alt="POS">
+        <img src="{{ asset( 'images/karlabs/karlabs-logo-transparent.png' ) }}" class="karlabs-pos-loader-logo" alt="KAR Labs POS">
         @endif
         <p class="font-semibold py-2">{{ __( 'Loading...' ) }}</p>
     </div>

@@ -248,11 +248,11 @@ export default {
 }
 </script>
 <template>
-    <div class="form flex-auto" v-if="Object.values( form ).length > 0" :class="popup ? 'ns-box w-[95vw] md:w-[66vw] max-h-[80vh] overflow-hidden flex flex-col' : ''" id="crud-form" >
+    <div class="karlabs-crud-form form flex-auto" v-if="Object.values( form ).length > 0" :class="popup ? 'ns-box w-[95vw] md:w-[66vw] max-h-[80vh] overflow-hidden flex flex-col' : ''" id="crud-form" >
         <div v-if="Object.values( form ).length === 0" class="flex items-center justify-center h-full">
             <ns-spinner />
         </div>
-        <div class="box-header border-b border-box-edge box-border p-2 flex justify-between items-center" v-if="popup">
+        <div class="karlabs-form-modal-header box-header border-b border-box-edge box-border flex justify-between items-center" v-if="popup">
             <h2 class="text-fontcolor font-bold text-lg">{{ popup.params.title }}</h2>
             <div>
                 <ns-close-button @click="handleClose()"></ns-close-button>
@@ -260,7 +260,7 @@ export default {
         </div>
         <div v-if="Object.values( form ).length > 0" :class="popup ? 'p-2 overflow-y-auto' : ''">
             <div class="flex flex-col">
-                <div class="flex justify-between items-center" v-if="form.main">
+                <div class="karlabs-form-heading flex justify-between items-center" v-if="form.main">
                     <label for="title" class="font-bold my-2">
                         <span v-if="form.main.name">{{ form.main.label }}</span>
                     </label>
@@ -269,7 +269,7 @@ export default {
                     </div>
                 </div>
                 <template v-if="form.main.name">
-                    <div :class="form.main.disabled ? 'disabled' : form.main.errors.length > 0 ? 'error' : 'primary'" class="input-group flex border rounded overflow-hidden">
+                    <div :class="form.main.disabled ? 'disabled' : form.main.errors.length > 0 ? 'error' : 'primary'" class="karlabs-main-input input-group flex border overflow-hidden">
                         <input v-model="form.main.value" 
                             @keydown.enter="submit()"
                             @keypress="formValidation.checkField( form.main, extractedForm, extractedFormLabels )"
@@ -287,15 +287,15 @@ export default {
                     </p>
                 </template>
             </div>
-            <div id="tabs-container" :class="popup ? 'mt-5' : 'my-5'" class="ns-tab" v-if="disableTabs !== 'true'">
-                <div class="header flex ml-4" style="margin-bottom: -1px;">
+            <div id="tabs-container" :class="popup ? 'mt-5' : 'my-5'" class="karlabs-form-tabs ns-tab" v-if="disableTabs !== 'true'">
+                <div class="karlabs-tabs-header header flex" style="margin-bottom: -1px;">
                     <div :key="identifier" v-for="( tab , identifier ) of form.tabs" 
                         @click="toggle( identifier )" 
                         :class="tab.active ? 'active border' : 'inactive border'" 
-                        class="tab rounded-tl rounded-tr border px-3 py-2 cursor-pointer" style="margin-right: -1px">{{ tab.label }}</div>
+                        class="karlabs-form-tab tab border px-3 py-2 cursor-pointer" style="margin-right: -1px">{{ tab.label }}</div>
                 </div>
                 <div class="ns-tab-item">
-                    <div class="border p-4 rounded">
+                    <div class="karlabs-form-panel border p-4">
                         <!-- We can't display both fields and component at the same time. The component has the priority over fields -->
                         <div class="-mx-4 flex flex-wrap" v-if="( activeTabFields && activeTabFields.length ) > 0 && ! activeTab.component">
                             <div :key="`${activeTabIdentifier}-${key}`" :class="fieldClass || 'px-4 w-full md:w-1/2 lg:w-1/3'" v-for="(field,key) of activeTabFields">

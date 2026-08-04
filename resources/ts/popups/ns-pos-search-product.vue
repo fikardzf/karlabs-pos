@@ -1,7 +1,10 @@
 <template>
-    <div id="product-search" class="ns-box shadow-lg w-95vw h-95vh md:h-[60vh] md:w-half flex flex-col overflow-hidden">
+    <div id="product-search" class="ns-box shadow-lg w-95vw h-95vh md:h-[60vh] md:w-half flex flex-col overflow-hidden karlabs-pos-search-popup" role="dialog" aria-modal="true" :aria-label="__( 'Search product' )">
         <div class="p-2 border-b ns-box-header flex justify-between items-center">
-            <h3 class="text-fontcolor">{{ __( 'Search Product' ) }}</h3>
+            <div>
+                <h3 class="text-fontcolor font-semibold">{{ __( 'Search Product' ) }}</h3>
+                <p class="text-xs text-soft-secondary">{{ __( 'Type a name or SKU. Use arrow keys to select, then press Enter.' ) }}</p>
+            </div>
             <div>
                 <ns-close-button @click="popup.close()"></ns-close-button>
             </div>
@@ -9,13 +12,13 @@
         <div class="flex-auto overflow-hidden flex flex-col">
             <div class="p-2 border-b ns-box-body">
                 <div class="flex input-group info border-2 rounded overflow-hidden">
-                    <input @keyup.enter="search()" v-model="searchValue" ref="searchField" type="text" class="p-2  outline-hidden flex-auto text-font">
-                    <button @click="search()" class="px-2">{{ __( 'Search' ) }}</button>
+                    <input @keydown="handleSearchKeydown" v-model="searchValue" ref="searchField" type="text" autocomplete="off" :aria-label="__( 'Product name or SKU' )" :aria-controls="'karlabs-product-search-results'" :aria-activedescendant="activeProduct ? 'karlabs-search-product-' + activeProduct.id : undefined" class="p-2 outline-hidden flex-auto text-font">
+                    <button type="button" @click="search()" class="px-3" :aria-label="__( 'Search products' )"><i class="las la-search" aria-hidden="true"></i><span class="ml-1">{{ __( 'Search' ) }}</span></button>
                 </div>
             </div>
             <div class="overflow-y-auto ns-scrollbar flex-auto relative">
-                <ul class="ns-vertical-menu">
-                    <li v-for="product of products" :key="product.id" @click="addToCart( product )" class="cursor-pointer p-2 flex justify-between border-b">
+                <ul id="karlabs-product-search-results" class="ns-vertical-menu" role="listbox" :aria-label="__( 'Product search results' )">
+                    <li v-for="( product, index ) of products" :id="'karlabs-search-product-' + product.id" :key="product.id" @click="addToCart( product )" @mouseenter="activeIndex = index" role="option" :aria-selected="activeIndex === index" :class="activeIndex === index ? 'karlabs-pos-search-result-active' : ''" class="cursor-pointer p-2 flex justify-between border-b karlabs-pos-search-result">
                         <div class="">
                             <h2 class="text-fontcolor">{{ product.name }}</h2>
                             <small class="text-soft-secondary text-xs">{{ product.category.name }}</small>
@@ -48,10 +51,17 @@ export default {
             products: [],
             isLoading: false,
             debounce: null,
+            activeIndex: -1,
+        }
+    },
+    computed: {
+        activeProduct() {
+            return this.products[ this.activeIndex ] || null;
         }
     },
     watch:{
         searchValue() {
+            this.activeIndex = -1;
             clearTimeout( this.debounce );
             this.debounce   =   setTimeout( () => {
                 this.search();
@@ -65,12 +75,6 @@ export default {
          * hotkey can't catch esc if
          * the focus is on the field.
          */
-        this.$refs.searchField.addEventListener( 'keydown', ( e ) => {
-            if ( e.keyCode === 27 ) {
-                this.popupResolver( false );
-            }
-        });
-
         this.popupCloser();
     },
     methods: {
@@ -79,6 +83,26 @@ export default {
         popupCloser,
         popupResolver,
 
+        handleSearchKeydown( event ) {
+            if ( event.key === 'Escape' ) {
+                event.preventDefault();
+                return this.popupResolver( false );
+            }
+            if ( event.key === 'ArrowDown' ) {
+                event.preventDefault();
+                this.activeIndex = Math.min( this.activeIndex + 1, this.products.length - 1 );
+                return;
+            }
+            if ( event.key === 'ArrowUp' ) {
+                event.preventDefault();
+                this.activeIndex = Math.max( this.activeIndex - 1, 0 );
+                return;
+            }
+            if ( event.key === 'Enter' ) {
+                event.preventDefault();
+                return this.activeProduct ? this.addToCart( this.activeProduct ) : this.search();
+            }
+        },
         addToCart( product ) {
             this.popup.close();
 
@@ -104,6 +128,7 @@ export default {
                     next: result => {
                         this.isLoading  =   false;
                         this.products   =   result;
+                        this.activeIndex = this.products.length > 0 ? 0 : -1;
 
                         if ( this.products.length === 1 ) {
                             this.addToCart( this.products[0] );

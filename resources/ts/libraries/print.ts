@@ -21,33 +21,51 @@ export default class Print {
         this.printingURL[ documentType ] = url;
     }
 
-    processRegularPrinting( reference_id, documentType ) {
+    processRegularPrinting( reference_id, documentType, mode = 'aloud' ) {
         const item  =   document.querySelector( '#printing-section' );
 
         if ( item ) {
             item.remove();
         }
 
-        console.log({ documentType })
+        const printingUrl = this.urls[ this.printingURL[ documentType ] ];
 
-        const url               =   this.urls[ this.printingURL[ documentType ] ].replace( '{reference_id}', reference_id );
+        if ( ! printingUrl ) {
+            nsSnackBar.error( __( 'The printing URL is unavailable for this document.' ) );
+            return false;
+        }
+
+        const url               =   printingUrl.replace( '{reference_id}', reference_id );
         const printSection      =   document.createElement( 'iframe' );
 
         printSection.id         =   'printing-section';
         printSection.className  =   'hidden';
-        printSection.src        =   url; // should be different regarding the document
+        printSection.src        =   url;
+        printSection.title      =   __( 'Receipt printing' );
+
+        printSection.addEventListener( 'load', () => {
+            if ( mode !== 'silent' ) {
+                nsSnackBar.success( __( 'The print dialog has been opened.' ) );
+            }
+        }, { once: true } );
+
+        printSection.addEventListener( 'error', () => {
+            nsSnackBar.error( __( 'The receipt could not be loaded for printing. You can retry from the completed order screen.' ) );
+        }, { once: true } );
 
         document.body.appendChild( printSection );
         
         setTimeout( () => {
-            document.querySelector( '#printing-section' ).remove();
-        }, 5000 );
+            document.querySelector( '#printing-section' )?.remove();
+        }, 10000 );
+
+        return true;
     }
 
     process( reference_id, document, mode = 'aloud' ) {
         switch( this.options.ns_pos_printing_gateway ) {
-            case 'default' : this.processRegularPrinting( reference_id, document ); break;
-            default: this.processCustomPrinting( reference_id, this.options.ns_pos_printing_gateway, document, mode ); break;
+            case 'default' : return this.processRegularPrinting( reference_id, document, mode );
+            default: return this.processCustomPrinting( reference_id, this.options.ns_pos_printing_gateway, document, mode );
         }
     }
 
@@ -66,7 +84,9 @@ export default class Print {
         result.promise().then( result => {
             nsSnackBar.success( result.message );
         }).catch( exception => {
-            nsSnackBar.error( exception.message || __( `An error unexpected occurred while printing.` ) );
-        })    
+            nsSnackBar.error( exception.message || __( `An unexpected error occurred while printing.` ) );
+        });
+
+        return true;
     }
 }

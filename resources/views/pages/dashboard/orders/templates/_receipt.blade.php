@@ -6,8 +6,8 @@ use Illuminate\Support\Facades\View;
 $prefered_price     =   $order->settings?->where( 'key', 'ns_pos_prefered_price' )->first()?->value;
 $pos_vat          =   $order->settings?->where( 'key', 'ns_pos_vat' )->first()?->value;
 ?>
-<div class="w-full h-full">
-    <div class="w-full md:w-1/2 lg:w-1/3 shadow-lg bg-white p-2 mx-auto">
+<div class="w-full h-full karlabs-receipt-document">
+    <div class="w-full md:w-1/2 lg:w-1/3 shadow-lg bg-white p-2 mx-auto karlabs-receipt-paper">
         <div class="flex items-center justify-center">
             @if ( empty( ns()->option->get( 'ns_invoice_receipt_logo' ) ) )
             <h3 class="text-3xl font-bold">{{ ns()->option->get( 'ns_store_name' ) }}</h3>
