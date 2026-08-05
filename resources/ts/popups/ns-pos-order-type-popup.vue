@@ -19,8 +19,8 @@
                 </div>
             </div>
         </div>
-        <div class="ns-box-body grid grid-flow-row grid-cols-2 grid-rows-2" v-if="Object.values( types ).length > 0">
-            <div @click="select( type.identifier )" :key="type.identifier" v-for="type of types" :class="type.selected ? 'active' : ''" class="ns-numpad-key h-56 flex items-center justify-center flex-col cursor-pointer border">
+        <div class="ns-box-body grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-0" v-if="Object.values( types ).length > 0">
+            <div @click="select( type.identifier )" :key="type.identifier" v-for="type of types" :class="type.selected ? 'active' : ''" class="ns-numpad-key h-56 flex items-center justify-center flex-col cursor-pointer border text-center">
                 <img :src="type.icon" alt="" class="w-32 h-32">
                 <span class="font-semibold text-xl my-2">{{ type.label }}</span>
             </div>

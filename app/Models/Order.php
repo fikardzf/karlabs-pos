@@ -74,6 +74,8 @@ class Order extends NsModel
 
     const TYPE_TAKEAWAY = 'takeaway';
 
+    const TYPE_DINEIN = 'dinein';
+
     const PAYMENT_PAID = 'paid';
 
     const PAYMENT_PARTIALLY = 'partially_paid';
@@ -97,6 +99,8 @@ class Order extends NsModel
     const PROCESSING_ONGOING = 'ongoing';
 
     const PROCESSING_READY = 'ready';
+
+    const PROCESSING_COMPLETED = 'completed';
 
     const PROCESSING_FAILED = 'error';
 

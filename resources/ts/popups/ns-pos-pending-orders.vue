@@ -27,6 +27,7 @@
                         <div class="flex rounded-lg overflow-hidden ns-buttons">
                             <button @click="proceedOpenOrder( order )" class="info outline-hidden px-2 py-1"><i class="las la-lock-open"></i> {{ __( 'Open' ) }}</button>
                             <button @click="previewOrder( order )" class="success outline-hidden px-2 py-1"><i class="las la-eye"></i> {{ __( 'Products' ) }}</button>
+                            <button v-if="canCompleteOrder( order )" @click="completeOrder( order )" class="success outline-hidden px-2 py-1"><i class="las la-check-circle"></i> {{ __( 'Complete' ) }}</button>
                             <button @click="printOrder( order )" class="warning outline-hidden px-2 py-1"><i class="las la-print"></i> {{ __( 'Print' ) }}</button>
                         </div>
                     </div>
@@ -41,7 +42,6 @@
 <script lang="ts">
 import { __ } from '~/libraries/lang';
 import popupCloser from '~/libraries/popup-closer';
-import { nsCurrency } from "~/filters/currency";
 
 declare const nsHooks;
 
@@ -80,23 +80,26 @@ export default {
                 value: ( order ) => order.user_username
             }, {
                 label: __( 'Total' ),
-                value: ( order ) => nsCurrency(order.total)
+                value: ( order ) => order.total
             }, {
                 label: __( 'Tendered' ),
-                value: ( order ) => nsCurrency(order.tendered)
+                value: ( order ) => order.tendered
             },
         ]);
 
         this.columns.rightColumn    =   nsHooks.applyFilters( 'ns-pending-orders-right-column', [
             {
                 label: __( 'Customer' ),
-                value: ( order ) => `${order.customer_first_name} ${order.customer_last_name}`
+                value: ( order ) => [ order.customer_first_name, order.customer_last_name ].filter( Boolean ).join( ' ' ) || order.customer_username || __( 'Walk-in customer' )
             }, {
                 label: __( 'Date' ),
                 value: ( order ) => order.created_at
             }, {
                 label: __( 'Type' ),
                 value: ( order ) => order.type
+            }, {
+                label: __( 'Process Status' ),
+                value: ( order ) => ( order.process_status || __( 'Not defined' ) ).replace( /_/g, ' ' )
             }, 
         ]);
 
@@ -115,6 +118,14 @@ export default {
         },
         searchOrder() {
             this.$emit( 'searchOrder', this.searchField );
+        },
+        canCompleteOrder( order ) {
+            return order.process_status === 'pending' || order.process_status === 'ongoing' || order.process_status === 'ready'
+                ? order.payment_status === 'paid'
+                : false;
+        },
+        completeOrder( order ) {
+            this.$emit( 'completeOrder', order );
         },
         printOrder( order ) {
             this.$emit( 'printOrder', order );

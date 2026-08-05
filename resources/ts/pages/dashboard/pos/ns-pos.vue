@@ -38,12 +38,23 @@
                 </div>
             </div>
         </div>
+        <nav v-if="visibleSection !== 'both'" class="karlabs-pos-touch-dock" :aria-label="__( 'POS workspace sections' )">
+            <button type="button" @click="switchWorkspace( 'cart' )" :aria-current="visibleSection === 'cart' ? 'page' : undefined" :class="visibleSection === 'cart' ? 'is-active' : ''">
+                <i class="las la-shopping-basket" aria-hidden="true"></i>
+                <span>{{ __( 'Cart' ) }}</span>
+            </button>
+            <button type="button" @click="switchWorkspace( 'grid' )" :aria-current="visibleSection === 'grid' ? 'page' : undefined" :class="visibleSection === 'grid' ? 'is-active' : ''">
+                <i class="las la-th-large" aria-hidden="true"></i>
+                <span>{{ __( 'Products' ) }}</span>
+            </button>
+        </nav>
     </div>
 </template>
 <script>
 import nsPosCart from './ns-pos-cart.vue';
 import nsPosGrid from './ns-pos-grid.vue';
 import { __ } from '~/libraries/lang';
+import switchTo from '~/libraries/pos-section-switch';
 
 export default {
     name: 'ns-pos',
@@ -109,6 +120,9 @@ export default {
                 event.preventDefault();
                 this.showShortcutGuide = ! this.showShortcutGuide;
             }
+        },
+        switchWorkspace( section ) {
+            switchTo( section );
         },
         handleConnectivityChange() {
             const wasOnline = this.isOnline;

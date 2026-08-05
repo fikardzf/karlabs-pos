@@ -23,6 +23,7 @@ use App\Services\UsersService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use TorMorten\Eventy\Facades\Events as Hook;
@@ -151,6 +152,25 @@ class UserCrud extends CrudService
 
         $this->userService = app()->make( UsersService::class );
         $this->options = app()->make( Options::class );
+    }
+
+
+    /**
+     * Keep customer-only accounts in Customers > List and out of Users List.
+     * A user with at least one non-customer role remains visible here.
+     */
+    public function hook( $query ): void
+    {
+        $query->whereExists( function ( $rolesQuery ) {
+            $rolesQuery
+                ->select( DB::raw( 1 ) )
+                ->from( 'nexopos_users_roles_relations as user_role_relation' )
+                ->join( 'nexopos_roles as assigned_role', 'assigned_role.id', '=', 'user_role_relation.role_id' )
+                ->whereColumn( 'user_role_relation.user_id', 'nexopos_users.id' )
+                ->where( 'assigned_role.namespace', '!=', Role::STORECUSTOMER );
+        } );
+
+        $query->orderBy( 'nexopos_users.id', 'desc' );
     }
 
     /**

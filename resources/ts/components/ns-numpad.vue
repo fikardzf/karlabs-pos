@@ -1,6 +1,6 @@
 <template>
     <div id="numpad" class="grid grid-flow-row divide-x-1 divide-y-1 border-t border-l border-numpad-edge grid-cols-3 grid-rows-3">
-        <div 
+        <button type="button"
             @click="inputValue( key )"
             :key="index"
             v-for="(key,index) of keys" 
@@ -8,7 +8,7 @@
             class="select-none ns-numpad-key h-24 font-bold flex items-center justify-center cursor-pointer">
             <span v-if="key.value !== undefined">{{ key.value }}</span>
             <i v-if="key.icon" class="las" :class="key.icon"></i>
-        </div>
+        </button>
         <slot name="numpad-footer"></slot>
     </div>
     <!-- :class="index === 0 ? 'border-l border-t' : ''" -->

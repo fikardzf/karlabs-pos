@@ -549,10 +549,22 @@ export default {
             })
         },
 
-        handleSavedCustomer( response ) {
+        async handleSavedCustomer( response ) {
             nsSnackBar.success( response.message );
-            POS.selectCustomer( response.data.entry );
-            this.popup.close();
+
+            try {
+                await POS.selectCustomer( response.data.entry );
+
+                if ( this.popup.params.autoApplyCustomer === true
+                    && this.popup.params.resolve !== undefined
+                    && this.popup.params.reject !== undefined ) {
+                    return this.popupResolver( response.data.entry );
+                }
+
+                this.popup.close();
+            } catch ( error ) {
+                nsSnackBar.error( error?.message || __( 'The customer was created but could not be assigned to the current order.' ) );
+            }
         }
     }
 }

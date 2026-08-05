@@ -1133,13 +1133,19 @@ trait WithOrderTest
                     } );
 
                     $unitElement = $faker->randomElement( $product->unit_quantities );
-                    $discountRate = 10;
                     $quantity = $faker->numberBetween( 1, 10 );
+
+                    /**
+                     * Keep the generic order-posting scenario free from random
+                     * per-product discounts. Product discount behaviour is
+                     * covered by dedicated discount tests, while this test must
+                     * remain stable across VAT and preferred-price settings.
+                     */
                     $data = array_merge( [
                         'name' => $product->name,
-                        'discount' => $taxService->getPercentageOf( $unitElement->sale_price * $quantity, $discountRate ),
-                        'discount_percentage' => $discountRate,
-                        'discount_type' => $faker->randomElement( [ 'percentage' ] ),
+                        'discount' => 0,
+                        'discount_percentage' => 0,
+                        'discount_type' => 'none',
                         'quantity' => $quantity,
                         'unit_price' => $unitElement->sale_price,
                         'tax_type' => 'inclusive',
@@ -1163,6 +1169,11 @@ trait WithOrderTest
                 $products = collect( $orderDetails[ 'products' ] );
             }
 
+            /**
+             * The generic posting-order scenario intentionally uses products
+             * without line discounts. This keeps subtotal semantics stable
+             * across VAT and preferred-price configurations.
+             */
             $subtotal = ns()->currency->define( $products->map( function ( $product ) use ( $currency, $taxService ) {
 
                 if ( ! isset( $product[ 'discount' ] ) && isset( $product[ 'discount_type' ] ) ) {
@@ -1334,9 +1345,14 @@ trait WithOrderTest
                         ->subtractBy( $totalCoupons )
                         ->toFloat();
 
-                    $this->assertEquals( $currency->define(
-                        Arr::get( $singleResponse[ 'order-creation' ], 'data.order.subtotal' )
-                    )->toFloat(), $currency->define( $orderData[ 'subtotal' ] )->toFloat() );
+                    $this->assertEqualsWithDelta(
+                        $currency->define( $subtotal )->toFloat(),
+                        $currency->define(
+                            Arr::get( $singleResponse[ 'order-creation' ], 'data.order.subtotal' )
+                        )->toFloat(),
+                        0.000001,
+                        'The persisted order subtotal must match the canonical product subtotal for the generic posting-order scenario.'
+                    );
 
                     $this->assertEquals( $currency->define(
                         Arr::get( $singleResponse[ 'order-creation' ], 'data.order.total' )

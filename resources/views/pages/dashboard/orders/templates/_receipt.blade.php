@@ -4,168 +4,145 @@ use App\Classes\Hook;
 use Illuminate\Support\Facades\View;
 
 $prefered_price     =   $order->settings?->where( 'key', 'ns_pos_prefered_price' )->first()?->value;
-$pos_vat          =   $order->settings?->where( 'key', 'ns_pos_vat' )->first()?->value;
+$pos_vat            =   $order->settings?->where( 'key', 'ns_pos_vat' )->first()?->value;
+$storeName          =   ns()->option->get( 'ns_store_name' );
+$storeLogo          =   ns()->option->get( 'ns_invoice_receipt_logo' );
+$cashierName        =   trim( collect([ $order->author?->first_name ?? null, $order->author?->last_name ?? null ])->filter()->implode(' ') ) ?: ( $order->author?->username ?? '—' );
+$customerName       =   trim( collect([ $order->customer?->first_name ?? null, $order->customer?->last_name ?? null ])->filter()->implode(' ') ) ?: ( $order->customer?->name ?? $order->customer?->username ?? __( 'Walk-in customer' ) );
+$receiptDate        =   $order->created_at instanceof \Carbon\CarbonInterface ? $order->created_at->format('d/m/Y H:i') : $order->created_at;
 ?>
 <div class="w-full h-full karlabs-receipt-document">
-    <div class="w-full md:w-1/2 lg:w-1/3 shadow-lg bg-white p-2 mx-auto karlabs-receipt-paper">
-        <div class="flex items-center justify-center">
-            @if ( empty( ns()->option->get( 'ns_invoice_receipt_logo' ) ) )
-            <h3 class="text-3xl font-bold">{{ ns()->option->get( 'ns_store_name' ) }}</h3>
-            @else
-            <img src="{{ ns()->option->get( 'ns_invoice_receipt_logo' ) }}" alt="{{ ns()->option->get( 'ns_store_name' ) }}">
-            @endif
-        </div>
-        <div class="p-2 border-b border-gray-700">
-            <div class="flex flex-wrap -mx-2 text-sm">
-                <div class="px-2 w-1/2">
-                    {!! nl2br( $ordersService->orderTemplateMapping( 'ns_invoice_receipt_column_a', $order ) ) !!}
-                </div>
-                <div class="px-2 w-1/2">
-                    {!! nl2br( $ordersService->orderTemplateMapping( 'ns_invoice_receipt_column_b', $order ) ) !!}
-                </div>
+    <div class="shadow-lg bg-white p-3 mx-auto karlabs-receipt-paper">
+        <div class="karlabs-thermal-receipt">
+            <div class="karlabs-thermal-header">
+                @if ( empty( $storeLogo ) )
+                    <h3 class="karlabs-thermal-title">{{ $storeName }}</h3>
+                @else
+                    <img class="karlabs-thermal-logo" src="{{ $storeLogo }}" alt="{{ $storeName }}">
+                    <h3 class="karlabs-thermal-title">{{ $storeName }}</h3>
+                @endif
             </div>
-        </div>
-        <div class="table w-full">
-            <table class="w-full">
-                <thead>
-                    <tr class="font-semibold">
-                        <td colspan="2" class="p-2 border-b border-gray-800">{{ __( 'Product' ) }}</td>
-                        <td class="p-2 border-b border-gray-800 text-right">{{ __( 'Total' ) }}</td>
-                    </tr>
-                </thead>
-                <tbody class="text-sm">
-                    @foreach( Hook::filter( 'ns-receipt-products', $order->combinedProducts ) as $product )
-                    <tr>
-                        <td colspan="2" class="p-2 border-b border-gray-700">
-                            <?php $productName  =   View::make( 'pages.dashboard.orders.templates._product-name', compact( 'product' ) );?>
-                            <?php echo Hook::filter( 'ns-receipt-product-name', $productName->render(), $product );?>
-                        </td>
-                        <td class="p-2 border-b border-gray-800 text-right">{{ ns()->currency->define( $product->total_price ) }}</td>
-                    </tr>
-                    @endforeach
-                </tbody>
-                <tbody>
-                    @if( $pos_vat === 'products_vat' )
-                        @if( $prefered_price === 'net_prices' )
+
+            <div class="karlabs-thermal-meta">
+                <div class="karlabs-thermal-meta-row"><span>{{ __( 'Order' ) }}</span><strong>{{ $order->code }}</strong></div>
+                <div class="karlabs-thermal-meta-row"><span>{{ __( 'Date' ) }}</span><strong>{{ $receiptDate }}</strong></div>
+                <div class="karlabs-thermal-meta-row"><span>{{ __( 'Order Type' ) }}</span><strong>{{ config( 'nexopos.orders.types-labels' )[ $order->type ] ?? ucfirst( $order->type ) }}</strong></div>
+                @if ( filled( $order->title ) )
+                    <div class="karlabs-thermal-meta-row"><span>{{ $order->type === 'dinein' ? __( 'Table' ) : __( 'Reference' ) }}</span><strong>{{ $order->title }}</strong></div>
+                @endif
+                <div class="karlabs-thermal-meta-row"><span>{{ __( 'Cashier' ) }}</span><strong>{{ $cashierName }}</strong></div>
+                <div class="karlabs-thermal-meta-row"><span>{{ __( 'Customer' ) }}</span><strong>{{ $customerName }}</strong></div>
+            </div>
+
+            <div class="karlabs-thermal-items">
+                <table>
+                    <thead>
                         <tr>
-                            <td colspan="2" class="p-2 border-b border-gray-800 text-sm font-semibold">{{ __( 'Product Taxes' ) }}</td>
-                            <td class="p-2 border-b border-gray-800 text-sm text-right">{{ ns()->currency->define( $order->products_tax_value ) }}</td>
+                            <td>{{ __( 'Item' ) }}</td>
+                            <td class="text-right">{{ __( 'Total' ) }}</td>
                         </tr>
-                        @else
+                    </thead>
+                    <tbody>
+                        @foreach( Hook::filter( 'ns-receipt-products', $order->combinedProducts ) as $product )
                         <tr>
-                            <td colspan="2" class="p-2 border-b border-gray-800 text-sm font-semibold">{{ __( 'Product Taxes (Included)' ) }}</td>
-                            <td class="p-2 border-b border-gray-800 text-sm text-right">{{ ns()->currency->define( $order->products_tax_value ) }}</td>
+                            <td>
+                                <span class="karlabs-thermal-item-name">{{ $product->name }} (x{{ $product->quantity }})</span>
+                                @if ( ns()->option->get( 'ns_invoice_show_product_unit', 'yes' ) !== 'no' )
+                                    <span class="karlabs-thermal-item-unit">{{ $product->unit->name }}</span>
+                                @endif
+                            </td>
+                            <td class="text-right whitespace-nowrap">{{ ns()->currency->define( $product->total_price ) }}</td>
                         </tr>
-                        @endif
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="karlabs-thermal-section">
+                @if( $pos_vat === 'products_vat' )
+                    @if( $prefered_price === 'net_prices' )
+                        <div class="karlabs-thermal-summary-row"><span>{{ __( 'Product Taxes' ) }}</span><strong>{{ ns()->currency->define( $order->products_tax_value ) }}</strong></div>
+                    @else
+                        <div class="karlabs-thermal-summary-row"><span>{{ __( 'Product Taxes (Included)' ) }}</span><strong>{{ ns()->currency->define( $order->products_tax_value ) }}</strong></div>
                     @endif
-                    @if ( ns()->option->get( 'ns_invoice_show_subtotal', 'yes' ) === 'yes' )
-                    <tr>
-                        <td colspan="2" class="p-2 border-b border-gray-800 text-sm font-semibold">{{ __( 'Sub Total' ) }}</td>
-                        <td class="p-2 border-b border-gray-800 text-sm text-right">{{ ns()->currency->define( $order->subtotal ) }}</td>
-                    </tr>
-                    @endif
-                    @if ( $order->discount > 0 )
-                    <tr>
-                        <td colspan="2" class="p-2 border-b border-gray-800 text-sm font-semibold">
-                            <span>{{ __( 'Discount' ) }}</span>
+                @endif
+
+                @if ( ns()->option->get( 'ns_invoice_show_subtotal', 'yes' ) === 'yes' )
+                    <div class="karlabs-thermal-summary-row"><span>{{ __( 'Sub Total' ) }}</span><strong>{{ ns()->currency->define( $order->subtotal ) }}</strong></div>
+                @endif
+
+                @if ( $order->discount > 0 )
+                    <div class="karlabs-thermal-summary-row">
+                        <span>
+                            {{ __( 'Discount' ) }}
                             @if ( $order->discount_type === 'percentage' )
-                            <span>({{ $order->discount_percentage }}%)</span>
+                                ({{ $order->discount_percentage }}%)
                             @endif
-                        </td>
-                        <td class="p-2 border-b border-gray-800 text-sm text-right">{{ ns()->currency->define( $order->discount ) }}</td>
-                    </tr>
-                    @endif
-                    @if ( $order->total_coupons > 0 )
-                    <tr>
-                        <td colspan="2" class="p-2 border-b border-gray-800 text-sm font-semibold">
-                            <span>{{ __( 'Coupons' ) }}</span>
-                        </td>
-                        <td class="p-2 border-b border-gray-800 text-sm text-right">{{ ns()->currency->define( $order->total_coupons ) }}</td>
-                    </tr>
-                    @endif
-                    @if ( ns()->option->get( 'ns_invoice_display_tax_breakdown' ) === 'yes' ) 
-                        @foreach( $order->taxes as $tax )
-                        <tr>
-                            <td colspan="2" class="p-2 border-b border-gray-800 text-sm font-semibold">
-                                <span>{{ $tax->tax_name }} — {{ $order->tax_type === 'inclusive' ? __( 'Inclusive' ) : __( 'Exclusive' ) }}</span>
-                            </td>
-                            <td class="p-2 border-b border-gray-800 text-sm text-right">{{ ns()->currency->define( $tax->tax_value ) }}</td>
-                        </tr>
-                        @endforeach
-                        @if ( $order->products_tax_value > 0 )
-                        <tr>
-                            <td colspan="2" class="p-2 border-b border-gray-800 text-sm font-semibold">
-                                <span>{{ $order->tax_type === 'inclusive' ? __( 'Inclusive Product Taxes' ) : __( 'Exclusive Product Taxes' ) }}</span>
-                            </td>
-                            <td class="p-2 border-b border-gray-800 text-sm text-right">{{ ns()->currency->define( $order->products_tax_value ) }}</td>
-                        </tr>
-                        @endif
-                    @else                     
-                        @if ( $order->tax_value > 0 )
-                        <tr>
-                            <td colspan="2" class="p-2 border-b border-gray-800 text-sm font-semibold">
-                                <span>{{ $order->tax_group?->name ?? __( 'Unassigned Tax Group' ) }} ({{ $order->tax_type === 'inclusive' ? __( 'Inclusive' ) : '' }})</span>
-                            </td>
-                            <td class="p-2 border-b border-gray-800 text-sm text-right">{{ ns()->currency->define( $order->tax_value ) }}</td>
-                        </tr>
-                        @endif
-                    @endif
-                    @if ( $order->shipping > 0 )
-                    <tr>
-                        <td colspan="2" class="p-2 border-b border-gray-800 text-sm font-semibold">{{ __( 'Shipping' ) }}</td>
-                        <td class="p-2 border-b border-gray-800 text-sm text-right">{{ ns()->currency->define( $order->shipping ) }}</td>
-                    </tr>
-                    @endif
-                    <tr>
-                        <td colspan="2" class="p-2 border-b border-gray-800 text-sm font-semibold">{{ __( 'Total' ) }}</td>
-                        <td class="p-2 border-b border-gray-800 text-sm text-right">{{ ns()->currency->define( $order->total ) }}</td>
-                    </tr>
-                    @if ( ns()->option->get( 'ns_invoice_show_payment_rows', 'yes' ) === 'yes' )
-                    @foreach( $order->payments as $payment )
-                    <tr>
-                        <td class="p-2 border-b border-gray-800 text-sm font-semibold" colspan="2">{{ $paymentTypes[ $payment[ 'identifier' ] ] ?? __( 'Unknown Payment' ) }}</td>
-                        <td class="p-2 border-b border-gray-800 text-sm text-right">{{ ns()->currency->define( $payment[ 'value' ] ) }}</td>
-                    </tr>
+                        </span>
+                        <strong>{{ ns()->currency->define( $order->discount ) }}</strong>
+                    </div>
+                @endif
+
+                @if ( $order->total_coupons > 0 )
+                    <div class="karlabs-thermal-summary-row"><span>{{ __( 'Coupons' ) }}</span><strong>{{ ns()->currency->define( $order->total_coupons ) }}</strong></div>
+                @endif
+
+                @if ( ns()->option->get( 'ns_invoice_display_tax_breakdown' ) === 'yes' )
+                    @foreach( $order->taxes as $tax )
+                        <div class="karlabs-thermal-summary-row"><span>{{ $tax->tax_name }} — {{ $order->tax_type === 'inclusive' ? __( 'Inclusive' ) : __( 'Exclusive' ) }}</span><strong>{{ ns()->currency->define( $tax->tax_value ) }}</strong></div>
                     @endforeach
+                    @if ( $order->products_tax_value > 0 )
+                        <div class="karlabs-thermal-summary-row"><span>{{ $order->tax_type === 'inclusive' ? __( 'Inclusive Product Taxes' ) : __( 'Exclusive Product Taxes' ) }}</span><strong>{{ ns()->currency->define( $order->products_tax_value ) }}</strong></div>
                     @endif
-                    <tr>
-                        <td colspan="2" class="p-2 border-b border-gray-800 text-sm font-semibold">{{ __( 'Paid' ) }}</td>
-                        <td class="p-2 border-b border-gray-800 text-sm text-right">{{ ns()->currency->define( $order->tendered ) }}</td>
-                    </tr>
-                    @if ( in_array( $order->payment_status, [ 'refunded', 'partially_refunded' ]) )
-                        @foreach( $order->refund as $refund )
-                        <tr>
-                            <td colspan="2" class="p-2 border-b border-gray-800 text-sm font-semibold">{{ __( 'Refunded' ) }}</td>
-                            <td class="p-2 border-b border-gray-800 text-sm text-right">{{ ns()->currency->define( - $refund->total ) }}</td>
-                        </tr>
-                        @endforeach
+                @else
+                    @if ( $order->tax_value > 0 )
+                        <div class="karlabs-thermal-summary-row"><span>{{ $order->tax_group?->name ?? __( 'Unassigned Tax Group' ) }}{{ $order->tax_type === 'inclusive' ? ' (' . __( 'Inclusive' ) . ')' : '' }}</span><strong>{{ ns()->currency->define( $order->tax_value ) }}</strong></div>
                     @endif
-                    @if ( ns()->option->get( 'ns_invoice_show_change_due', 'yes' ) !== 'no' )
+                @endif
+
+                @if ( $order->shipping > 0 )
+                    <div class="karlabs-thermal-summary-row"><span>{{ __( 'Shipping' ) }}</span><strong>{{ ns()->currency->define( $order->shipping ) }}</strong></div>
+                @endif
+
+                <div class="karlabs-thermal-summary-row karlabs-thermal-total"><span>{{ __( 'Total' ) }}</span><strong>{{ ns()->currency->define( $order->total ) }}</strong></div>
+            </div>
+
+            @if ( ns()->option->get( 'ns_invoice_show_payment_rows', 'yes' ) === 'yes' || in_array( $order->payment_status, [ 'refunded', 'partially_refunded', 'paid', 'partially_paid' ] ) || ns()->option->get( 'ns_invoice_show_change_due', 'yes' ) !== 'no' )
+            <div class="karlabs-thermal-section karlabs-thermal-section-tight">
+                @if ( ns()->option->get( 'ns_invoice_show_payment_rows', 'yes' ) === 'yes' )
+                    @foreach( $order->payments as $payment )
+                        <div class="karlabs-thermal-payment-row"><span>{{ $paymentTypes[ $payment[ 'identifier' ] ] ?? __( 'Unknown Payment' ) }}</span><strong>{{ ns()->currency->define( $payment[ 'value' ] ) }}</strong></div>
+                    @endforeach
+                @endif
+
+                <div class="karlabs-thermal-payment-row"><span>{{ __( 'Paid' ) }}</span><strong>{{ ns()->currency->define( $order->tendered ) }}</strong></div>
+
+                @if ( in_array( $order->payment_status, [ 'refunded', 'partially_refunded' ]) )
+                    @foreach( $order->refund as $refund )
+                        <div class="karlabs-thermal-payment-row"><span>{{ __( 'Refunded' ) }}</span><strong>{{ ns()->currency->define( - $refund->total ) }}</strong></div>
+                    @endforeach
+                @endif
+
+                @if ( ns()->option->get( 'ns_invoice_show_change_due', 'yes' ) !== 'no' )
                     @switch( $order->payment_status )
                         @case( Order::PAYMENT_PAID )
-                        <tr>
-                            <td colspan="2" class="p-2 border-b border-gray-800 text-sm font-semibold">{{ __( 'Change' ) }}</td>
-                            <td class="p-2 border-b border-gray-800 text-sm text-right">{{ ns()->currency->define( $order->change ) }}</td>
-                        </tr>
-                        @break
+                            <div class="karlabs-thermal-payment-row"><span>{{ __( 'Change' ) }}</span><strong>{{ ns()->currency->define( $order->change ) }}</strong></div>
+                            @break
                         @case( Order::PAYMENT_PARTIALLY )
-                        <tr>
-                            <td colspan="2" class="p-2 border-b border-gray-800 text-sm font-semibold">{{ __( 'Due' ) }}</td>
-                            <td class="p-2 border-b border-gray-800 text-sm text-right">{{ ns()->currency->define( abs( $order->change ) ) }}</td>
-                        </tr>
-                        @break
+                            <div class="karlabs-thermal-payment-row"><span>{{ __( 'Due' ) }}</span><strong>{{ ns()->currency->define( abs( $order->change ) ) }}</strong></div>
+                            @break
                     @endswitch
-                    @endif
-                </tbody>
-            </table>
-            @if( $order->note_visibility === 'visible' )
-            <div class="pt-6 pb-4 text-center text-gray-800 text-sm">
-                <strong>{{ __( 'Note: ' ) }}</strong> {{ $order->note }}
+                @endif
             </div>
             @endif
-            <div class="pt-6 pb-4 text-center text-gray-800 text-sm">
-                {{ ns()->option->get( 'ns_invoice_receipt_footer' ) }}
-            </div>
+
+            @if( $order->note_visibility === 'visible' && filled( $order->note ) )
+                <div class="karlabs-thermal-note"><strong>{{ __( 'Note' ) }}:</strong> {{ $order->note }}</div>
+            @endif
+
+            @if ( filled( ns()->option->get( 'ns_invoice_receipt_footer' ) ) )
+                <div class="karlabs-thermal-footer">{{ ns()->option->get( 'ns_invoice_receipt_footer' ) }}</div>
+            @endif
         </div>
     </div>
 </div>

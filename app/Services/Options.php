@@ -39,7 +39,11 @@ class Options
             'ns_currency_precision' => 2,
             'ns_pos_hide_empty_categories' => 'yes',
             'ns_pos_unit_price_ediable' => 'yes',
-            'ns_pos_order_types' => [ 'takeaway', 'delivery' ],
+            'ns_pos_order_types' => [ 'takeaway', 'delivery', 'dinein' ],
+            'ns_pos_dinein_tables' => "Table 01\nTable 02\nTable 03\nTable 04\nTable 05\nVIP 1",
+            'ns_dashboard_widgets_store_cashier' => [ 'nsProfileWidget', 'nsSaleCardWidget', 'nsIncompleteSaleCardWidget', 'nsOrdersSummary' ],
+            'ns_dashboard_widgets_user' => [ 'nsProfileWidget' ],
+            'ns_dashboard_widgets_admin' => [ 'nsSaleCardWidget', 'nsOrdersSummary', 'nsOrdersChart', 'nsBestCustomers', 'nsBestCashiers' ],
             'ns_pos_registers_default_change_payment_type' => PaymentType::where( 'identifier', 'cash-payment' )->first()?->id ?? 1,
         ];
 

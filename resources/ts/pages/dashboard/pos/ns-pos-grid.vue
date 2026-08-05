@@ -60,7 +60,7 @@
             
             <div v-if="options.ns_pos_enable_pinned_products && pinnedProducts.length > 0" id="pinned-products" class="karlabs-pos-pinned">
                 <div class="overflow-x-hidden pinned-wrapper">
-                    <div class="shadow-sm grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 divide-x-1 divide-y-1 divide-solid divide-pos-button-edge flex-nowrap flex items-center">
+                    <div class="shadow-sm grid grid-cols-4 sm:grid-cols-4 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5 divide-x-1 divide-y-1 divide-solid divide-pos-button-edge flex-nowrap flex items-center">
                         <div @click="addToTheCart( product )" @keydown.enter.prevent="addToTheCart( product )" @keydown.space.prevent="addToTheCart( product )" role="button" tabindex="0" :aria-label="__( 'Add pinned product to cart' ) + ': ' + product.name" v-for="product of pinnedProducts" :key="product.id" 
                             :class="options.ns_pos_show_preview_pinned_products ? 'h-36' : 'h-20 small-pinned-product'"
                             class="cursor-pointer flex flex-col items-center relativ justify-center overflow-hidden relative flex-shrink-0">
@@ -74,16 +74,16 @@
                                     <h3 class="text-sm text-center w-full">{{ product.name }}</h3>
                                     <template v-if="product.unit_quantities && product.unit_quantities.length === 1">
                                         <template v-if="options.ns_pos_vat === 'disabled'">
-                                            <span class="text-sm" v-if="product.unit_quantities && product.unit_quantities.length === 1">
-                                                {{ nsCurrency( product.unit_quantities[0].sale_price ) }}
+                                            <span class="text-[11px] sm:text-sm" v-if="product.unit_quantities && product.unit_quantities.length === 1">
+                                                {{ nsAmount( product.unit_quantities[0].sale_price ) }}
                                             </span>
                                         </template>
                                         <template v-else>
-                                            <span v-if="options.ns_pos_prefered_price === 'gross_prices'" class="text-sm">
-                                                {{ nsCurrency( product.unit_quantities[0].sale_price_gross ) }}
+                                            <span v-if="options.ns_pos_prefered_price === 'gross_prices'" class="text-[11px] sm:text-sm">
+                                                {{ nsAmount( product.unit_quantities[0].sale_price_gross ) }}
                                             </span>
-                                            <span v-else class="text-sm">
-                                                {{ nsCurrency( product.unit_quantities[0].sale_price_net ) }}
+                                            <span v-else class="text-[11px] sm:text-sm">
+                                                {{ nsAmount( product.unit_quantities[0].sale_price_net ) }}
                                             </span>
                                         </template>
                                     </template>
@@ -94,17 +94,15 @@
                 </div>
             </div>
             <div id="grid-items" class="overflow-y-auto h-full flex-col flex karlabs-pos-grid-items">
-                <div v-if="hasCategories" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+                <div v-if="hasCategories" class="grid grid-cols-4 sm:grid-cols-4 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5">
                     <div @click="loadCategories( category )" @keydown.enter.prevent="loadCategories( category )" @keydown.space.prevent="loadCategories( category )" role="button" tabindex="0" :aria-label="__( 'Open category' ) + ': ' + category.name" v-for="category of categories" :key="category.id" 
-                        class="cell-item karlabs-pos-product-card w-full h-36 cursor-pointer border flex flex-col items-center justify-center overflow-hidden relative">
-                        <div class="h-full w-full flex items-center justify-center">
-                            <img v-if="category.preview_url" :src="category.preview_url" class="object-cover h-full w-full" :alt="category.name">
+                        class="cell-item karlabs-pos-product-card w-full h-32 sm:h-36 cursor-pointer border flex flex-col items-center overflow-hidden">
+                        <div class="w-full flex-1 flex items-center justify-center overflow-hidden p-2 sm:p-3">
+                            <img v-if="category.preview_url" :src="category.preview_url" class="object-contain h-full w-full" :alt="category.name">
                             <i class="las la-image text-6xl" v-if="! category.preview_url"></i>
                         </div>
-                        <div class="w-full absolute z-10 -bottom-10">
-                            <div class="cell-item-label relative w-full flex items-center justify-center -top-10 h-20 py-2">
-                                <h3 class="text-sm font-bold py-2 text-center">{{ category.name }}</h3>
-                            </div>
+                        <div class="cell-item-label w-full min-h-10 sm:min-h-12 px-1.5 sm:px-2 py-1.5 sm:py-2 flex items-center justify-center">
+                            <h3 class="text-xs sm:text-sm font-bold leading-tight text-center">{{ category.name }}</h3>
                         </div>
                     </div>
                 </div>
@@ -118,33 +116,31 @@
                     <ns-link target="blank" type="info" :href="createCategoryUrl">{{ __( 'Create Categories' ) }}</ns-link>
                 </div>
 
-                <div  v-if="! hasCategories" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+                <div  v-if="! hasCategories" class="grid grid-cols-4 sm:grid-cols-4 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5">
                     <div @click="addToTheCart( product )" @keydown.enter.prevent="addToTheCart( product )" @keydown.space.prevent="addToTheCart( product )" role="button" tabindex="0" :aria-label="__( 'Add product to cart' ) + ': ' + product.name" v-for="product of products" :key="product.id" 
-                        class="cell-item karlabs-pos-product-card w-full h-36 cursor-pointer border flex flex-col items-center justify-center overflow-hidden relative">
-                        <div class="h-full w-full flex items-center justify-center overflow-hidden">
-                            <img v-if="product.galleries && product.galleries.filter( i => i.featured ).length > 0" :src="product.galleries.filter( i => i.featured )[0].url" class="object-cover h-full w-full" :alt="product.name"/>
-                            <img v-else-if="hasNoFeatured( product )" :src="product.galleries[0].url" class="object-cover h-full w-full" :alt="product.name"/>
+                        class="cell-item karlabs-pos-product-card w-full h-36 sm:h-40 cursor-pointer border flex flex-col items-center overflow-hidden">
+                        <div class="w-full flex-1 flex items-center justify-center overflow-hidden p-2 sm:p-3">
+                            <img v-if="product.galleries && product.galleries.filter( i => i.featured ).length > 0" :src="product.galleries.filter( i => i.featured )[0].url" class="object-contain h-full w-full" :alt="product.name"/>
+                            <img v-else-if="hasNoFeatured( product )" :src="product.galleries[0].url" class="object-contain h-full w-full" :alt="product.name"/>
                             <i v-else="! product.galleries || product.galleries.filter( i => i.featured ).length === 0" class="las la-image text-6xl"></i>
                         </div>
-                        <div class="w-full absolute z-10 -bottom-10">
-                            <div class="cell-item-label relative w-full flex flex-col items-center justify-center -top-10 h-20 p-2">
-                                <h3 class="text-sm text-center w-full">{{ product.name }}</h3>
-                                <template v-if="product.unit_quantities && product.unit_quantities.length === 1">
-                                    <template v-if="options.ns_pos_vat === 'disabled'">
-                                        <span class="text-sm" v-if="product.unit_quantities && product.unit_quantities.length === 1">
-                                            {{ nsCurrency( product.unit_quantities[0].sale_price ) }}
-                                        </span>
-                                    </template>
-                                    <template v-else>
-                                        <span v-if="options.ns_pos_prefered_price === 'gross_prices'" class="text-sm">
-                                            {{ nsCurrency( product.unit_quantities[0].sale_price_gross ) }}
-                                        </span>
-                                        <span v-else class="text-sm">
-                                            {{ nsCurrency( product.unit_quantities[0].sale_price_net ) }}
-                                        </span>
-                                    </template>
+                        <div class="cell-item-label w-full min-h-12 sm:min-h-16 px-1.5 sm:px-2 pt-1 pb-1.5 sm:pb-2 flex flex-col items-center justify-center">
+                            <h3 class="text-[11px] sm:text-sm leading-tight text-center w-full">{{ product.name }}</h3>
+                            <template v-if="product.unit_quantities && product.unit_quantities.length === 1">
+                                <template v-if="options.ns_pos_vat === 'disabled'">
+                                    <span class="text-[11px] sm:text-sm" v-if="product.unit_quantities && product.unit_quantities.length === 1">
+                                        {{ nsAmount( product.unit_quantities[0].sale_price ) }}
+                                    </span>
                                 </template>
-                            </div>
+                                <template v-else>
+                                    <span v-if="options.ns_pos_prefered_price === 'gross_prices'" class="text-[11px] sm:text-sm">
+                                        {{ nsAmount( product.unit_quantities[0].sale_price_gross ) }}
+                                    </span>
+                                    <span v-else class="text-[11px] sm:text-sm">
+                                        {{ nsAmount( product.unit_quantities[0].sale_price_net ) }}
+                                    </span>
+                                </template>
+                            </template>
                         </div>
                     </div>
                 </div>
@@ -157,7 +153,7 @@ import { nsHttpClient, nsSnackBar } from '../../../bootstrap'
 import switchTo from "~/libraries/pos-section-switch";
 import nsPosSearchProductVue from '~/popups/ns-pos-search-product.vue';
 import { __ } from '~/libraries/lang';
-import { nsCurrency, nsRawCurrency } from '~/filters/currency';
+import { nsAmount, nsRawCurrency } from '~/filters/currency';
 import NsPosGridWirelessBarcode from './ns-pos-grid-wireless-barcode.vue';
 import { ProductUnitPromise } from './queues/products/product-unit';
 
@@ -335,7 +331,7 @@ export default {
     },
     methods: {
         __, 
-        nsCurrency,
+        nsAmount,
 
         switchTo,
 
@@ -478,7 +474,7 @@ export default {
                                     // Show notification
                                     nsSnackBar.info( 
                                         __( 'Scale barcode detected: {price}' )
-                                            .replace( '{price}', this.nsCurrency( scaleData.value ) )
+                                            .replace( '{price}', this.nsAmount( scaleData.value ) )
                                     );
                                 }
                             }

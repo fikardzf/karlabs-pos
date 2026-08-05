@@ -142,8 +142,11 @@ class AuthController extends Controller
     {
         BeforeSignInEvent::dispatch( $request );
 
+        $login = trim( (string) $request->input( 'username' ) );
+        $credentialField = filter_var( $login, FILTER_VALIDATE_EMAIL ) ? 'email' : 'username';
+
         $attempt = Auth::attempt( [
-            'username' => $request->input( 'username' ),
+            $credentialField => $login,
             'password' => $request->input( 'password' ),
         ] );
 

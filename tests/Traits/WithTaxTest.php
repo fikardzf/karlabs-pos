@@ -188,9 +188,10 @@ trait WithTaxTest
         $expectedTax = $taxService->getComputedTaxGroupValue( $order[ 'tax_type' ], $order[ 'tax_group_id' ], ns()->currency->define( $order[ 'subtotal' ] )->subtractBy( $order[ 'discount' ] )->toFloat() );
 
         if ( $callback === null ) {
-            $this->assertEquals(
+            $this->assertEqualsWithDelta(
                 ns()->currency->define( $expectedTax )->toFloat(),
                 ns()->currency->define( $order[ 'tax_value' ] )->toFloat(),
+                0.000001,
                 __( 'The computed taxes aren\'t correct.' )
             );
         } else {

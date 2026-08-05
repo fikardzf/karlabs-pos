@@ -24,8 +24,8 @@ class AuthLoginFields extends FieldsService
         $fields = Hook::filter( 'ns-login-fields',
             Form::fields(
                 FormInput::text(
-                    label: __( 'Username' ),
-                    description: __( 'Provide your username.' ),
+                    label: __( 'Username or Email' ),
+                    description: __( 'Use your username or registered email address.' ),
                     validation: 'required|min:5',
                     name: 'username',
                 ),

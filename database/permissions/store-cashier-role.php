@@ -23,9 +23,16 @@ $storeCashier->addPermissions( Permission::whereIn( 'namespace', [
     'nexopos.update.orders-instaments',
     'nexopos.read.orders-instaments',
     'nexopos.customers.manage-account-history',
+    'nexopos.read.customers',
+    'nexopos.create.customers',
+    'nexopos.update.customers',
+    'nexopos.read.products',
+    'nexopos.read.products-units',
+    'nexopos.read.categories',
 ] )->get()->map( fn( $permission ) => $permission->namespace ) );
 
 $storeCashier->addPermissions( Permission::includes( '.pos' )->get()->map( fn( $permission ) => $permission->namespace ) );
+$storeCashier->addPermissions( Permission::includes( 'nexopos.cart.' )->get()->map( fn( $permission ) => $permission->namespace ) );
 $storeCashier->addPermissions( Permission::whereIn( 'namespace', [
     ( new ProfileWidget )->getPermission(),
 ] )->get()->map( fn( $permission ) => $permission->namespace ) );

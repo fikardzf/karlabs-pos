@@ -352,6 +352,12 @@ class AppServiceProvider extends ServiceProvider
                 'icon' => '/images/delivery.png',
                 'selected' => false,
             ],
+            'dinein' => [
+                'identifier' => 'dinein',
+                'label' => __( 'Dine In' ),
+                'icon' => '/images/warung-atap/dine-in-v2.jpg',
+                'selected' => false,
+            ],
         ] )] );
 
         config( [

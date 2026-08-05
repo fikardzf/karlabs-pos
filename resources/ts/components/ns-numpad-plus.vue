@@ -2,7 +2,7 @@
     <div id="numpad-holder" class="border-t border-numpad-edge">
         <div v-for="(keys,index) of keyRows" :key="index">
             <div id="numpad" class="grid grid-flow-row grid-cols-3 grid-rows-1 text-lg border-r border-numpad-edge">
-                    <div 
+                    <button type="button"
                     @click="inputValue( key )"
                     :key="index" 
                     :class="keys.length === 1 ? 'col-span-3' : ''"
@@ -10,7 +10,7 @@
                     class="select-none ns-numpad-key border-l border-b h-24 font-bold flex items-center justify-center cursor-pointer">
                         <span v-if="key.value !== undefined">{{ key.value }}</span>
                         <i v-if="key.icon" class="las" :class="key.icon"></i>
-                    </div>
+                    </button>
                 <slot name="numpad-footer"></slot>
             </div>
         </div>

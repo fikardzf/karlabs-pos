@@ -2,6 +2,7 @@
 
 namespace App\Crud;
 
+use App\Casts\CurrencyCast;
 use App\Exceptions\NotAllowedException;
 use App\Models\Order;
 use App\Services\CrudEntry;
@@ -105,6 +106,11 @@ class HoldOrderCrud extends CrudService
     public $fillable = [];
 
     protected $bulkActions = [];
+
+    protected $casts = [
+        'total' => CurrencyCast::class,
+        'tendered' => CurrencyCast::class,
+    ];
 
     /**
      * Define Constructor

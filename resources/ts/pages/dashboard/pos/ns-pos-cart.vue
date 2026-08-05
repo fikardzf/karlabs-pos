@@ -62,16 +62,16 @@
                                             @click="changeProductPrice( product )"
                                             :class="product.mode === 'wholesale' ? 'text-success-secondary hover:text-success-secondary border-success-secondary' : 'border-secondary'"
                                             class="cursor-pointer outline-hidden border-dashed py-1 border-b  text-sm"
-                                        >{{ __( 'Price' ) }} : {{ nsCurrency( product.unit_price ) }}</a>
+                                        >{{ __( 'Price' ) }} : {{ nsAmount( product.unit_price ) }}</a>
                                     </div>
                                     <div class="px-1 w-1/2 md:w-auto mb-1"> 
-                                        <a v-if="allowQuantityModification( product )" @click="openDiscountPopup( product, 'product', index )" class="cursor-pointer outline-hidden border-dashed py-1 border-b border-secondary text-sm">{{ __( 'Discount' ) }} <span v-if="product.discount_type === 'percentage'">{{ product.discount_percentage }}%</span> : {{ nsCurrency( product.discount ) }}</a>
+                                        <a v-if="allowQuantityModification( product )" @click="openDiscountPopup( product, 'product', index )" class="cursor-pointer outline-hidden border-dashed py-1 border-b border-secondary text-sm">{{ __( 'Discount' ) }} <span v-if="product.discount_type === 'percentage'">{{ product.discount_percentage }}%</span> : {{ nsAmount( product.discount ) }}</a>
                                     </div>
                                     <div class="px-1 w-1/2 md:w-auto mb-1 lg:hidden"> 
                                         <a v-if="allowQuantityModification( product )" @click="changeQuantity( product, index )" class="cursor-pointer outline-hidden border-dashed py-1 border-b border-secondary text-sm">{{ __( 'Quantity' ) }}: {{ displayProductQuantity( product ) }}</a>
                                     </div>
                                     <div class="px-1 w-1/2 md:w-auto mb-1 lg:hidden"> 
-                                        <span class="cursor-pointer outline-hidden border-dashed py-1 border-b border-secondary text-sm">{{ __( 'Total :' ) }} {{ nsCurrency( product.total_price ) }}</span>
+                                        <span class="cursor-pointer outline-hidden border-dashed py-1 border-b border-secondary text-sm">{{ __( 'Total :' ) }} {{ nsAmount( product.total_price ) }}</span>
                                     </div>
                                 </div>
                             </div>
@@ -79,7 +79,7 @@
                         <div @click="changeQuantity( product, index )" :class="allowQuantityModification( product ) ? 'cursor-pointer ns-numpad-key' : ''" class="hidden lg:flex w-1/6 p-2 border-b items-center justify-center">
                             <span v-if="allowQuantityModification( product )" class="border-b border-dashed border-secondary p-2">{{ displayProductQuantity( product ) }}</span>
                         </div>
-                        <div class="hidden lg:flex w-1/6 p-2 border border-r-0 border-t-0 items-center justify-center">{{ nsCurrency( product.total_price ) }}</div>
+                        <div class="hidden lg:flex w-1/6 p-2 border border-r-0 border-t-0 items-center justify-center">{{ nsAmount( product.total_price ) }}</div>
                     </div>
                     
                     <!-- End Loop -->
@@ -94,7 +94,7 @@
                                         <span v-if="options.ns_pos_prefered_price === 'gross_prices'" class="py-1">{{  __( 'Product Taxes (included)' ) }}</span>
                                         <span v-else class="py-1">{{  __( 'Product Taxes' ) }}</span>
                                     </td>
-                                    <td width="200" class="border p-2 text-right">{{ nsCurrency( order.products_tax_value ) }}</td>
+                                    <td width="200" class="border p-2 text-right">{{ nsAmount( order.products_tax_value ) }}</td>
                                 </tr>
                             </template>
                             <tr>
@@ -102,14 +102,14 @@
                                     <a @click="selectCustomer()" class="cursor-pointer outline-hidden border-dashed py-1 border-b border-secondary text-sm">{{ __( 'Customer' ) }}: {{ customerName }}</a>
                                 </td>
                                 <td width="200" class="border p-2">{{ __( 'Sub Total' ) }}</td>
-                                <td width="200" class="border p-2 text-right">{{ nsCurrency( order.subtotal ) }}</td>
+                                <td width="200" class="border p-2 text-right">{{ nsAmount( order.subtotal ) }}</td>
                             </tr>
                             <tr v-if="order.coupons.length > 0">
                                 <td width="200" class="border p-2"></td>
                                 <td width="200" class="border p-2">
                                     <a @click="selectCoupon()" class="cursor-pointer outline-hidden border-dashed py-1 border-b border-secondary text-sm">{{ __( 'Coupons' ) }}</a>
                                 </td>
-                                <td width="200" class="border p-2 text-right">{{ nsCurrency( summarizeCoupons() ) }}</td>
+                                <td width="200" class="border p-2 text-right">{{ nsAmount( summarizeCoupons() ) }}</td>
                             </tr>
                             <tr>
                                 <td width="200" class="border p-2">
@@ -121,7 +121,7 @@
                                     <span v-if="order.discount_type === 'flat'">({{ __( 'Flat' ) }})</span>
                                 </td>
                                 <td width="200" class="border p-2 text-right">
-                                    <a @click="openDiscountPopup( order, 'cart' )" class="cursor-pointer outline-hidden border-dashed py-1 border-b border-secondary text-sm">{{ nsCurrency( order.discount ) }}</a>
+                                    <a @click="openDiscountPopup( order, 'cart' )" class="cursor-pointer outline-hidden border-dashed py-1 border-b border-secondary text-sm">{{ nsAmount( order.discount ) }}</a>
                                 </td>
                             </tr>
                             <tr v-if="order.type && order.type.identifier === 'delivery'">
@@ -131,12 +131,12 @@
                                 <td width="200" class="border p-2">
                                     <a @click="openShippingPopup()" class="cursor-pointer outline-hidden border-dashed py-1 border-b border-secondary text-sm">{{ __( 'Shipping' ) }}</a>
                                 </td>
-                                <td width="200" class="border p-2 text-right">{{ nsCurrency( order.shipping ) }}</td>
+                                <td width="200" class="border p-2 text-right">{{ nsAmount( order.shipping ) }}</td>
                             </tr>
                             <tr class="success">
                                 <template v-if="[ 'flat_vat', 'variable_vat' ].includes( options.ns_pos_vat )">
                                     <td width="200" class="border p-2">
-                                        <a @click="openTaxSummary()" class="cursor-pointer outline-hidden border-dashed py-1 border-b border-secondary text-sm">{{ order.tax_group.name ? order.tax_group.name : __( 'Tax' ) }}: {{ nsCurrency( order.tax_value ) }}</a>
+                                        <a @click="openTaxSummary()" class="cursor-pointer outline-hidden border-dashed py-1 border-b border-secondary text-sm">{{ order.tax_group.name ? order.tax_group.name : __( 'Tax' ) }}: {{ nsAmount( order.tax_value ) }}</a>
                                     </td>
                                 </template>
                                 <template v-else>
@@ -155,7 +155,7 @@
                                         <span v-if="options.ns_pos_prefered_price === 'gross_prices'" class="py-1">{{  __( 'Product Taxes (included)' ) }}</span>
                                         <span v-else class="py-1">{{  __( 'Product Taxes' ) }}</span>
                                     </td>
-                                    <td width="200" class="border p-2 text-right">{{ nsCurrency( order.products_tax_value ) }}</td>
+                                    <td width="200" class="border p-2 text-right">{{ nsAmount( order.products_tax_value ) }}</td>
                                 </tr>
                             </template>
                             <tr>
@@ -165,7 +165,7 @@
                                 <td width="200" class="border p-2">
                                     <div class="flex justify-between">
                                         <span>{{ __( 'Sub Total' ) }}</span>
-                                        <span>{{ nsCurrency( order.subtotal ) }}</span>
+                                        <span>{{ nsAmount( order.subtotal ) }}</span>
                                     </div>
                                 </td>
                             </tr>
@@ -174,7 +174,7 @@
                                 <td width="200" class="border p-2">
                                     <a @click="selectCoupon()" class="cursor-pointer outline-hidden border-dashed py-1 border-b border-secondary text-sm">{{ __( 'Coupons' ) }}</a>
                                 </td>
-                                <td width="200" class="border p-2 text-right">{{ nsCurrency( summarizeCoupons() ) }}</td>
+                                <td width="200" class="border p-2 text-right">{{ nsAmount( summarizeCoupons() ) }}</td>
                             </tr>
                             <tr>
                                 <td width="200" class="border p-2">
@@ -187,7 +187,7 @@
                                             <span v-if="order.discount_type === 'percentage'">({{ order.discount_percentage }}%)</span>
                                             <span v-if="order.discount_type === 'flat'">({{ __( 'Flat' ) }})</span>
                                         </p>
-                                        <a @click="openDiscountPopup( order, 'cart' )" class="cursor-pointer outline-hidden border-dashed py-1 border-b border-secondary text-sm">{{ nsCurrency( order.discount ) }}</a>
+                                        <a @click="openDiscountPopup( order, 'cart' )" class="cursor-pointer outline-hidden border-dashed py-1 border-b border-secondary text-sm">{{ nsAmount( order.discount ) }}</a>
                                     </div>
                                 </td>
                             </tr>
@@ -204,12 +204,12 @@
                                 <td width="200" class="border p-2">
                                     <template v-if="options.ns_pos_vat !== 'disabled'">
                                         <template v-if="order && options.ns_pos_tax_type === 'exclusive'">
-                                            <a v-if="options.ns_pos_prefered_price === 'gross_prices'" @click="openTaxSummary()" class="cursor-pointer outline-hidden border-dashed py-1 border-b border-secondary text-sm">{{ __( 'Tax' ) }}: {{ nsCurrency( order.tax_value ) }}</a>
-                                            <a v-else-if="options.ns_pos_prefered_price === 'net_prices'" @click="openTaxSummary()" class="cursor-pointer outline-hidden border-dashed py-1 border-b border-secondary text-sm">{{ __( 'Tax Inclusive' ) }}: {{ nsCurrency( order.tax_value ) }}</a>
+                                            <a v-if="options.ns_pos_prefered_price === 'gross_prices'" @click="openTaxSummary()" class="cursor-pointer outline-hidden border-dashed py-1 border-b border-secondary text-sm">{{ __( 'Tax' ) }}: {{ nsAmount( order.tax_value ) }}</a>
+                                            <a v-else-if="options.ns_pos_prefered_price === 'net_prices'" @click="openTaxSummary()" class="cursor-pointer outline-hidden border-dashed py-1 border-b border-secondary text-sm">{{ __( 'Tax Inclusive' ) }}: {{ nsAmount( order.tax_value ) }}</a>
                                         </template>
                                         <template v-else-if="order && options.ns_pos_tax_type === 'inclusive'">
-                                            <a v-if="options.ns_pos_prefered_price === 'gross_prices'" @click="openTaxSummary()" class="cursor-pointer outline-hidden border-dashed py-1 border-b border-secondary text-sm">{{ __( 'Tax Included' ) }}: {{ nsCurrency( order.tax_value ) }}</a>
-                                            <a v-else-if="options.ns_pos_prefered_price === 'net_prices'" @click="openTaxSummary()" class="cursor-pointer outline-hidden border-dashed py-1 border-b border-secondary text-sm">{{ __( 'Tax Included' ) }}: {{ nsCurrency( order.tax_value ) }}</a>
+                                            <a v-if="options.ns_pos_prefered_price === 'gross_prices'" @click="openTaxSummary()" class="cursor-pointer outline-hidden border-dashed py-1 border-b border-secondary text-sm">{{ __( 'Tax Included' ) }}: {{ nsAmount( order.tax_value ) }}</a>
+                                            <a v-else-if="options.ns_pos_prefered_price === 'net_prices'" @click="openTaxSummary()" class="cursor-pointer outline-hidden border-dashed py-1 border-b border-secondary text-sm">{{ __( 'Tax Included' ) }}: {{ nsAmount( order.tax_value ) }}</a>
                                         </template>
                                     </template>
                                 </td>
@@ -243,7 +243,7 @@
 <script lang="ts">
 import { nsSnackBar } from '~/bootstrap';
 import { Popup } from '~/libraries/popup';
-import { nsCurrency } from '~/filters/currency';
+import { nsAmount, nsCurrency } from '~/filters/currency';
 import { __ } from '~/libraries/lang';
 import switchTo from "~/libraries/pos-section-switch";
 
@@ -413,6 +413,7 @@ export default {
     },
     methods: {
         __,
+        nsAmount,
         nsCurrency,
 
         switchTo,

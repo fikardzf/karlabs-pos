@@ -176,20 +176,28 @@ class OrdersController extends DashboardController
             $event->output->addView( 'pages.dashboard.orders.footer' );
         } );
 
+        $enabledOrderTypes = collect( ns()->option->get( 'ns_pos_order_types', [] ) )
+            ->push( 'dinein' )
+            ->filter()
+            ->unique()
+            ->values()
+            ->toArray();
+
         return View::make( 'pages.dashboard.orders.pos', [
             'title' => sprintf(
                 __( 'POS' ),
                 ns()->option->get( 'ns_store_name', 'NexoPOS' )
             ),
             'orderTypes' => collect( $this->ordersService->getTypeOptions() )
-                ->filter( function ( $type, $label ) {
-                    return in_array( $label, ns()->option->get( 'ns_pos_order_types' ) ?: [] );
+                ->filter( function ( $type, $label ) use ( $enabledOrderTypes ) {
+                    return in_array( $label, $enabledOrderTypes, true );
                 } ),
             'options' => Hook::filter( 'ns-pos-options', [
                 'ns_pos_printing_document' => ns()->option->get( 'ns_pos_printing_document', 'receipt' ),
                 'ns_orders_allow_partial' => ns()->option->get( 'ns_orders_allow_partial', 'no' ),
                 'ns_orders_allow_unpaid' => ns()->option->get( 'ns_orders_allow_unpaid', 'no' ),
-                'ns_pos_order_types' => ns()->option->get( 'ns_pos_order_types', [] ),
+                'ns_pos_order_types' => $enabledOrderTypes,
+                'ns_pos_dinein_tables' => ns()->option->get( 'ns_pos_dinein_tables', "Table 01\nTable 02\nTable 03\nTable 04\nTable 05\nVIP 1" ),
                 'ns_pos_order_sms' => ns()->option->get( 'ns_pos_order_sms', 'no' ),
                 'ns_pos_sound_enabled' => ns()->option->get( 'ns_pos_sound_enabled', 'yes' ),
                 'ns_pos_quick_product' => ns()->option->get( 'ns_pos_quick_product', 'no' ),

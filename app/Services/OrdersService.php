@@ -1632,12 +1632,8 @@ class OrdersService
      */
     public function updateProcessStatus( Order $order ): void
     {
-        if ( in_array( $order->type, [ 'delivery', 'takeaway' ] ) ) {
-            if ( $order->type === 'delivery' ) {
-                $order->process_status = 'pending';
-            } else {
-                $order->process_status = 'not-available';
-            }
+        if ( in_array( $order->type, [ 'delivery', 'takeaway', 'dinein' ], true ) ) {
+            $order->process_status = Order::PROCESSING_PENDING;
         }
     }
 
@@ -1646,7 +1642,7 @@ class OrdersService
      */
     public function updateDeliveryStatus( Order $order ): void
     {
-        if ( in_array( $order->type, [ 'delivery', 'takeaway' ] ) ) {
+        if ( in_array( $order->type, [ 'delivery', 'takeaway', 'dinein' ] ) ) {
             if ( $order->type === 'delivery' ) {
                 $order->delivery_status = 'pending';
             } else {
@@ -2507,6 +2503,12 @@ class OrdersService
                 'icon' => '/images/delivery.png',
                 'selected' => false,
             ],
+            'dinein' => [
+                'identifier' => 'dinein',
+                'label' => __( 'Dine In' ),
+                'icon' => '/images/warung-atap/dine-in-v2.jpg',
+                'selected' => false,
+            ],
         ] );
     }
 
@@ -2521,6 +2523,7 @@ class OrdersService
             'pending' => __( 'Pending' ),
             'ongoing' => __( 'Ongoing' ),
             'ready' => __( 'Ready' ),
+            'completed' => __( 'Completed' ),
             'not-available' => __( 'Not Available' ),
         ];
     }
@@ -2947,6 +2950,7 @@ class OrdersService
             Order::PROCESSING_PENDING,
             Order::PROCESSING_ONGOING,
             Order::PROCESSING_READY,
+            Order::PROCESSING_COMPLETED,
             Order::PROCESSING_FAILED,
         ] ) ) {
             throw new NotAllowedException( __( 'The provided status is not supported.' ) );

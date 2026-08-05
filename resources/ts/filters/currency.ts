@@ -45,6 +45,27 @@ const nsCurrency    =   ( value, format = 'full', locale = 'en' ) => {
 
 }
 
+/**
+ * Format an amount using the configured separators and precision without
+ * repeating the currency ISO code or symbol. Useful for dense POS lists.
+ *
+ * @param value amount to format
+ * @param format amount format
+ * @returns string
+ */
+const nsAmount = ( value, format = 'full' ) => {
+    if ( format === 'full' ) {
+        return currency( value, {
+            decimal: ns.currency.ns_currency_decimal_separator,
+            separator: ns.currency.ns_currency_thousand_separator,
+            precision: parseInt( ns.currency.ns_currency_precision ),
+            symbol: ''
+        } ).format();
+    }
+
+    return NumeralJS( value ).format( '0.0a' );
+}
+
 const nsRawCurrency     =   ( value ) => {
     const numeralFormat = `0.000000000`;
     return parseFloat( NumeralJS( value ).format( numeralFormat ) );
@@ -59,4 +80,4 @@ const nsNumberAbbreviate    =   ( value ) => {
     return NumeralJS( value ).format( '0a' );
 }
 
-export { nsCurrency, nsRawCurrency, nsNumberAbbreviate };
+export { nsCurrency, nsAmount, nsRawCurrency, nsNumberAbbreviate };

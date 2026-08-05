@@ -13,7 +13,7 @@
                     </button>
                 </div>
             </div>
-            <div class="p-2 border-b ns-box-body flex justify-between text-font">
+            <div class="p-2 border-b ns-box-body flex flex-col sm:flex-row gap-2 sm:items-center sm:justify-between text-font">
                 <div class="input-group flex-auto border-2 rounded">
                     <input
                         ref="searchField" 
@@ -23,6 +23,12 @@
                         type="text" 
                         class="outline-hidden w-full p-2">
                 </div>
+                <button
+                    @click="openCreateCustomer()"
+                    class="shrink-0 px-4 py-2 rounded-lg border ns-inset-button success flex items-center justify-center font-semibold">
+                    <i class="las la-user-plus mr-2"></i>
+                    <span>{{ __( 'Add Customer' ) }}</span>
+                </button>
             </div>
             <div class="h-[60vh] xl:h-[60vh] overflow-y-auto ns-scrollbar">
                 <ul class="ns-vertical-menu">
@@ -156,8 +162,25 @@ export default {
         },
 
         createCustomerWithMatch( value ) {
-            this.resolveIfQueued(false)
-            Popup.show( nsPosCustomersVue, { name: value })
+            this.openCustomerCreation( value );
+        },
+
+        openCreateCustomer() {
+            this.openCustomerCreation( this.searchCustomerValue );
+        },
+
+        openCustomerCreation( name = '' ) {
+            const resolve = this.popup.params.resolve;
+            const reject = this.popup.params.reject;
+
+            this.popup.close( () => {
+                Popup.show( nsPosCustomersVue, {
+                    name,
+                    resolve,
+                    reject,
+                    autoApplyCustomer: true,
+                });
+            });
         },
 
         getRecentCustomers() {

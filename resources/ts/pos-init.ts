@@ -29,6 +29,7 @@ import { nsAlertPopup, nsConfirmPopup, nsPromptPopup } from "./components/compon
 import nsPosShippingPopup from "./popups/ns-pos-shipping-popup.vue";
 import nsLayawayPopup from "./popups/ns-pos-layaway-popup.vue";
 import delivery from "./pages/dashboard/pos/queues/order-type/delivery";
+import dinein from "./pages/dashboard/pos/queues/order-type/dinein";
 import axios from "axios";
 import { io, Socket } from "socket.io-client";
 import { ReactiveObject } from "./libraries/reactive-objects";
@@ -250,6 +251,7 @@ export class POS {
         this._cartHeaderButtons = new BehaviorSubject<{ [key: string]: any }>({});
         this._orderTypeProcessQueue = [
             delivery,
+            dinein,
         ];
 
         this._wirelessBarcodeState = new ReactiveObject({

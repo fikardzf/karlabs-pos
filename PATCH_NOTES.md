@@ -1,27 +1,37 @@
-# KAR Labs POS Patch v1.9.0
+# KAR Labs POS Patch v1.13.1 — Warung Atap Item Artwork Injection by Category
 
-## POS Keyboard Shortcut, Accessibility & Cashier Productivity Polish
+## Scope
+Patch ini menyisipkan artwork hasil generate ke **menu item POS** Warung Atap agar setiap produk pada category berikut memiliki gambar masing-masing:
 
-Patch-only berbasis baseline kumulatif sampai v1.8.0.
+- Tea Selection
+- Cemilan
+- Ngopi Serius
+- Milk Based
+- Mengenyangkan
 
-### Changed
-- resources/css/_shared/_karlabs-brand.css
-- resources/ts/pages/dashboard/pos/ns-pos.vue
-- resources/ts/pages/dashboard/pos/ns-pos-grid.vue
-- resources/ts/pages/dashboard/pos/ns-pos-cart.vue
-- resources/ts/pages/dashboard/pos/ns-pos-grid-wireless-barcode.vue
-- resources/ts/popups/ns-pos-search-product.vue
+## Included
+1. **35 artwork item baru** pada `public/images/warung-atap/...`
+2. **Update dataset** `database/data/warung-atap-menu.json`
+   - setiap item sekarang memiliki field `image` yang sesuai
+3. **Migration baru**
+   - `2026_08_06_180000_apply_generated_warung_atap_item_artwork.php`
+   - meng-apply featured gallery image per SKU untuk produk existing di database
 
-### Scope
-- Panduan shortcut kasir yang dapat dibuka/tutup dan mengambil konfigurasi shortcut existing.
-- Tombol `?` untuk membuka panduan shortcut saat fokus tidak berada di input.
-- Focus-visible yang lebih jelas pada tombol, product card, kategori, dan hasil pencarian.
-- Product dan category card dapat dioperasikan dengan Enter atau Space.
-- Tab Cart/Products menggunakan elemen button dan ARIA state yang benar.
-- Barcode/SKU input memiliki label, placeholder, Enter-to-submit, dan status Scanner Ready/Manual Input.
-- Quick search mendukung Arrow Up/Down, Enter, Escape, active result, listbox/option semantics.
-- Wireless barcode status mengganti aria-label placeholder menjadi label yang bermakna.
-- Reduced-motion support untuk pengguna yang menonaktifkan animasi.
+## Result
+- POS product grid akan menampilkan gambar item yang sesuai dengan category dan nama menu masing-masing.
+- Fresh seed ke depan juga akan otomatis menggunakan image path yang sudah benar karena dataset JSON ikut diperbarui.
 
-### Safety
-Tidak mengubah order calculation, tax, discount, payment, inventory, route, permission, migration, database, package, marketplace integration, atau identifier internal.
+## Deploy
+1. Extract patch ini ke root project `karlabs-pos` dan replace files.
+2. Jalankan:
+   ```bash
+   php artisan migrate
+   ```
+3. Jika diperlukan refresh asset/browser cache, jalankan:
+   ```bash
+   php artisan optimize:clear
+   ```
+
+## Notes
+- Tidak ada perubahan logic checkout / payment flow.
+- Patch fokus pada **mapping artwork item per menu** di POS.

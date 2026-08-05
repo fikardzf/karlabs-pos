@@ -1,0 +1,270 @@
+{
+  "dataset": "Warung Atap Menu",
+  "currency": "IDR",
+  "price_unit": "rupiah",
+  "source_note": "Prices transcribed from the supplied Warung Atap menu image. A displayed value of 6 is stored as 6000 IDR.",
+  "categories": [
+    {
+      "code": "WRK",
+      "name": "Warkopan",
+      "items": [
+        {
+          "name": "Es Teh",
+          "price": 6000,
+          "image": "/images/warung-atap/warkopan/es-teh.png"
+        },
+        {
+          "name": "Varian Nutrisari",
+          "price": 8000,
+          "image": "/images/warung-atap/warkopan/varian-nutrisari.png"
+        },
+        {
+          "name": "Susu Soda",
+          "price": 15000,
+          "image": "/images/warung-atap/warkopan/susu-soda.png"
+        },
+        {
+          "name": "Goodday Freeze",
+          "price": 12000,
+          "image": "/images/warung-atap/warkopan/goodday-freeze.png"
+        },
+        {
+          "name": "Goodday Cappuccino",
+          "price": 10000,
+          "image": "/images/warung-atap/warkopan/goodday-cappuccino.png"
+        },
+        {
+          "name": "Teh Tarik",
+          "price": 12000,
+          "image": "/images/warung-atap/warkopan/teh-tarik.png"
+        },
+        {
+          "name": "Ovaltine",
+          "price": 10000,
+          "image": "/images/warung-atap/warkopan/ovaltine.png"
+        },
+        {
+          "name": "Soda Badak",
+          "price": 18000,
+          "image": "/images/warung-atap/warkopan/soda-badak.png"
+        },
+        {
+          "name": "Mineral",
+          "price": 5000,
+          "image": "/images/warung-atap/warkopan/mineral.png"
+        }
+      ],
+      "image": "/images/warung-atap/warkopan.jpg"
+    },
+    {
+      "code": "TEA",
+      "name": "Tea Selection",
+      "items": [
+        {
+          "name": "Lemon Tea",
+          "price": 16000,
+          "image": "/images/warung-atap/tea-selection/lemon-tea.png"
+        },
+        {
+          "name": "Lychee Tea",
+          "price": 16000,
+          "image": "/images/warung-atap/tea-selection/lychee-tea.png"
+        },
+        {
+          "name": "Manggo Tea",
+          "price": 16000,
+          "image": "/images/warung-atap/tea-selection/manggo-tea.png"
+        },
+        {
+          "name": "Mix Berries Tea",
+          "price": 16000,
+          "image": "/images/warung-atap/tea-selection/mix-berries-tea.png"
+        }
+      ],
+      "image": "/images/warung-atap/tea-selection.jpg"
+    },
+    {
+      "code": "CML",
+      "name": "Cemilan",
+      "items": [
+        {
+          "name": "Kentang Goreng",
+          "price": 15000,
+          "image": "/images/warung-atap/cemilan/kentang-goreng.png"
+        },
+        {
+          "name": "Fishroll",
+          "price": 15000,
+          "image": "/images/warung-atap/cemilan/fishroll.png"
+        },
+        {
+          "name": "Cireng",
+          "price": 15000,
+          "image": "/images/warung-atap/cemilan/cireng.png"
+        },
+        {
+          "name": "Sosis",
+          "price": 15000,
+          "image": "/images/warung-atap/cemilan/sosis.png"
+        },
+        {
+          "name": "Mix Platter",
+          "price": 20000,
+          "image": "/images/warung-atap/cemilan/mix-platter.png"
+        },
+        {
+          "name": "Dimsum",
+          "price": 18000,
+          "image": "/images/warung-atap/cemilan/dimsum.png"
+        },
+        {
+          "name": "Roti Bakar",
+          "price": 15000,
+          "image": "/images/warung-atap/cemilan/roti-bakar.png"
+        },
+        {
+          "name": "Crispy Enoki",
+          "price": 15000,
+          "image": "/images/warung-atap/cemilan/crispy-enoki.png"
+        },
+        {
+          "name": "Pisang Goreng",
+          "price": 15000,
+          "image": "/images/warung-atap/cemilan/pisang-goreng.png"
+        },
+        {
+          "name": "Union Ring",
+          "price": 15000,
+          "image": "/images/warung-atap/cemilan/union-ring.png"
+        }
+      ],
+      "image": "/images/warung-atap/cemilan.jpg"
+    },
+    {
+      "code": "KOP",
+      "name": "Ngopi Serius",
+      "items": [
+        {
+          "name": "Americano",
+          "price": 14000,
+          "image": "/images/warung-atap/ngopi-serius/americano.png"
+        },
+        {
+          "name": "Caffee Latte",
+          "price": 18000,
+          "image": "/images/warung-atap/ngopi-serius/caffee-latte.png"
+        },
+        {
+          "name": "Cappuccino",
+          "price": 18000,
+          "image": "/images/warung-atap/ngopi-serius/cappuccino.png"
+        },
+        {
+          "name": "Caramel Latte",
+          "price": 20000,
+          "image": "/images/warung-atap/ngopi-serius/caramel-latte.png"
+        },
+        {
+          "name": "Vanilla Latte",
+          "price": 20000,
+          "image": "/images/warung-atap/ngopi-serius/vanilla-latte.png"
+        },
+        {
+          "name": "BTS Lattte",
+          "price": 20000,
+          "image": "/images/warung-atap/ngopi-serius/bts-lattte.png"
+        },
+        {
+          "name": "Hazelnut Latte",
+          "price": 20000,
+          "image": "/images/warung-atap/ngopi-serius/hazelnut-latte.png"
+        },
+        {
+          "name": "Kopi Pemuda",
+          "price": 20000,
+          "image": "/images/warung-atap/ngopi-serius/kopi-pemuda.png"
+        },
+        {
+          "name": "V60",
+          "price": 20000,
+          "image": "/images/warung-atap/ngopi-serius/v60.png"
+        },
+        {
+          "name": "Vietnam Drip",
+          "price": 16000,
+          "image": "/images/warung-atap/ngopi-serius/vietnam-drip.png"
+        }
+      ],
+      "image": "/images/warung-atap/ngopi-serius.jpg"
+    },
+    {
+      "code": "MLK",
+      "name": "Milk Based",
+      "items": [
+        {
+          "name": "Redvelvet",
+          "price": 18000,
+          "image": "/images/warung-atap/milk-based/redvelvet.png"
+        },
+        {
+          "name": "Matcha",
+          "price": 20000,
+          "image": "/images/warung-atap/milk-based/matcha.png"
+        },
+        {
+          "name": "Chocolate",
+          "price": 18000,
+          "image": "/images/warung-atap/milk-based/chocolate.png"
+        },
+        {
+          "name": "Lemon Yakult",
+          "price": 20000,
+          "image": "/images/warung-atap/milk-based/lemon-yakult.png"
+        },
+        {
+          "name": "Lychee Yakult",
+          "price": 20000,
+          "image": "/images/warung-atap/milk-based/lychee-yakult.png"
+        },
+        {
+          "name": "Manggo Yakult",
+          "price": 20000,
+          "image": "/images/warung-atap/milk-based/manggo-yakult.png"
+        },
+        {
+          "name": "Mixberries Yakult",
+          "price": 20000,
+          "image": "/images/warung-atap/milk-based/mixberries-yakult.png"
+        }
+      ],
+      "image": "/images/warung-atap/milk-based.jpg"
+    },
+    {
+      "code": "MKN",
+      "name": "Mengenyangkan",
+      "items": [
+        {
+          "name": "Indomie",
+          "price": 12000,
+          "image": "/images/warung-atap/mengenyangkan/indomie.png"
+        },
+        {
+          "name": "Indomie Telur",
+          "price": 15000,
+          "image": "/images/warung-atap/mengenyangkan/indomie-telur.png"
+        },
+        {
+          "name": "Nasi Ayam Pop",
+          "price": 22000,
+          "image": "/images/warung-atap/mengenyangkan/nasi-ayam-pop.png"
+        },
+        {
+          "name": "Nasi Goreng",
+          "price": 18000,
+          "image": "/images/warung-atap/mengenyangkan/nasi-goreng.png"
+        }
+      ],
+      "image": "/images/warung-atap/mengenyangkan.jpg"
+    }
+  ]
+}

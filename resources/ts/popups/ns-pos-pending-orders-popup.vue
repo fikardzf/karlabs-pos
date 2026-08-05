@@ -8,11 +8,21 @@
         </div>
         <div class="p-2 flex overflow-hidden flex-auto ns-box-body">
             <ns-tabs :active="active" @changeTab="setActiveTab( $event )">
+                <ns-tabs-item identifier="ns.running-orders" :label="__( 'In Progress' )" padding="p-0" class="flex flex-col overflow-hidden">
+                    <ns-pos-pending-orders :orders="orders"
+                        @searchOrder="searchOrder( $event )"
+                        @previewOrder="previewOrder( $event )"
+                        @printOrder="printOrder( $event )"
+                        @completeOrder="completeOrder( $event )"
+                        @proceedOpenOrder="proceedOpenOrder( $event )">
+                    </ns-pos-pending-orders>
+                </ns-tabs-item>
                 <ns-tabs-item identifier="ns.hold-orders" :label="__( 'On Hold' )" padding="p-0" class="flex flex-col overflow-hidden">
                     <ns-pos-pending-orders :orders="orders" 
                         @searchOrder="searchOrder( $event )"
                         @previewOrder="previewOrder( $event )"
                         @printOrder="printOrder( $event )"
+                        @completeOrder="completeOrder( $event )"
                         @proceedOpenOrder="proceedOpenOrder( $event )">
                     </ns-pos-pending-orders>
                 </ns-tabs-item>
@@ -21,6 +31,7 @@
                         @searchOrder="searchOrder( $event )"
                         @previewOrder="previewOrder( $event )"
                         @printOrder="printOrder( $event )"
+                        @completeOrder="completeOrder( $event )"
                         @proceedOpenOrder="proceedOpenOrder( $event )">
                     </ns-pos-pending-orders>
                 </ns-tabs-item>
@@ -29,6 +40,16 @@
                         @searchOrder="searchOrder( $event )"
                         @previewOrder="previewOrder( $event )"
                         @printOrder="printOrder( $event )"
+                        @completeOrder="completeOrder( $event )"
+                        @proceedOpenOrder="proceedOpenOrder( $event )">
+                    </ns-pos-pending-orders>
+                </ns-tabs-item>
+                <ns-tabs-item identifier="ns.completed-orders" :label="__( 'Completed' )" padding="p-0" class="flex flex-col overflow-hidden">
+                    <ns-pos-pending-orders :orders="orders"
+                        @searchOrder="searchOrder( $event )"
+                        @previewOrder="previewOrder( $event )"
+                        @printOrder="printOrder( $event )"
+                        @completeOrder="completeOrder( $event )"
                         @proceedOpenOrder="proceedOpenOrder( $event )">
                     </ns-pos-pending-orders>
                 </ns-tabs-item>
@@ -94,6 +115,30 @@ export default {
                 this.proceedOpenOrder( order );
             }, ( error ) => error );
         },
+        completeOrder( order ) {
+            if ( order.payment_status !== 'paid' ) {
+                return Popup.show( nsPosConfirmPopupVue, {
+                    title: __( 'Payment Required' ),
+                    message: __( 'Only fully paid orders can be marked as completed.' ),
+                    onAction: () => {}
+                });
+            }
+
+            Popup.show( nsPosConfirmPopupVue, {
+                title: __( 'Complete Order' ),
+                message: __( 'Confirm that this order has been received by the customer and can be marked as completed.' ),
+                onAction: action => {
+                    if ( action ) {
+                        nsHttpClient.post( `/api/orders/${order.id}/processing`, {
+                            process_status: 'completed'
+                        }).subscribe({
+                            next: () => this.loadOrderFromType( this.active ),
+                            error: () => {}
+                        });
+                    }
+                }
+            });
+        },
         printOrder( order ) {
             POS.print.process( order.id, 'sale' );
         },
@@ -117,7 +162,7 @@ export default {
     },
     data() {
         return {
-            active: 'ns.hold-orders',
+            active: 'ns.running-orders',
             searchField: '',
             orders: [],
         }
