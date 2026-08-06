@@ -39,16 +39,29 @@
                     <div :product-index="index" :key="product.barcode" class="product-item flex karlabs-pos-cart-item" v-for="(product, index) of products">
                         <div class="w-full lg:w-4/6 p-2 border border-l-0 border-t-0">
                             <div class="flex justify-between product-details mb-1">
-                                <h3 class="font-semibold">
-                                    {{ product.name }} &mdash; {{ product.unit_name }}
-                                </h3>
+                                <div class="min-w-0 pr-2">
+                                    <h3 class="font-semibold">
+                                        {{ product.name }} &mdash; {{ product.unit_name }}
+                                    </h3>
+                                    <div v-if="modifierSummary( product ).length > 0" class="karlabs-cart-modifier-summary">
+                                        <span v-for="label of modifierSummary( product )" :key="label">{{ label }}</span>
+                                    </div>
+                                    <p v-if="product.kitchen_note" class="karlabs-cart-kitchen-note">
+                                        <i class="las la-sticky-note"></i> {{ product.kitchen_note }}
+                                    </p>
+                                </div>
                                 <div class="-mx-1 flex product-options">
+                                    <div class="px-1" v-if="hasProductModifiers( product )">
+                                        <a @click="editProductModifiers( product, index )" :title="__( 'Customize item' )" class="hover:text-info-secondary cursor-pointer outline-hidden border-dashed py-1 border-b border-info-secondary text-sm">
+                                            <i class="las la-sliders-h text-xl"></i>
+                                        </a>
+                                    </div>
                                     <div class="px-1"> 
                                         <a @click="removeUsingIndex( index )" class="hover:text-error-secondary cursor-pointer outline-hidden border-dashed py-1 border-b border-error-secondary text-sm">
                                             <i class="las la-trash text-xl"></i>
                                         </a>
                                     </div>
-                                    <div class="px-1" v-if="options.ns_pos_allow_wholesale_price && allowQuantityModification( product )"> 
+                                    <div class="px-1" v-if="options.ns_pos_allow_wholesale_price && allowQuantityModification( product ) && ! hasProductModifiers( product )"> 
                                         <a :class="product.mode === 'wholesale' ? 'text-success-secondary border-success-secondary' : 'border-secondary'" @click="toggleMode( product, index )" class="cursor-pointer outline-hidden border-dashed py-1 border-b  text-sm">
                                             <i class="las la-award text-xl"></i>
                                         </a>
@@ -248,6 +261,7 @@ import { __ } from '~/libraries/lang';
 import switchTo from "~/libraries/pos-section-switch";
 
 import { ProductQuantityPromise } from "./queues/products/product-quantity";
+import { productSupportsModifiers, requestProductModifiers } from "./queues/products/product-modifier";
 
 import nsPosPayButton from '~/pages/dashboard/pos/cart-buttons/ns-pos-pay-button.vue';
 import nsPosHoldButton from '~/pages/dashboard/pos/cart-buttons/ns-pos-hold-button.vue';
@@ -428,6 +442,46 @@ export default {
 
         takeRandomClass() {
             return 'border-gray-500 bg-gray-400 text-white hover:bg-gray-500';
+        },
+
+        hasProductModifiers( product ) {
+            return productSupportsModifiers( product );
+        },
+
+        modifierSummary( product ) {
+            const modifiers = Array.isArray( product.modifiers ) ? product.modifiers : [];
+            const grouped = modifiers.reduce( ( result, modifier ) => {
+                const label = modifier.group_label || modifier.group_identifier;
+                result[ label ] = result[ label ] || [];
+                result[ label ].push( modifier.option_label || modifier.option_identifier );
+                return result;
+            }, {} );
+
+            return Object.entries( grouped ).map( ([ group, options ]) => `${ group }: ${( options as string[] ).join( ', ' )}` );
+        },
+
+        async editProductModifiers( product, index ) {
+            try {
+                const result = await requestProductModifiers(
+                    product,
+                    {
+                        $quantities: product.$quantities,
+                        base_unit_price: product.base_unit_price,
+                    },
+                    true
+                );
+
+                const products = POS.products.getValue();
+                products[ index ] = { ...product, ...result };
+                POS.recomputeProducts( products );
+                POS.products.next( [ ...products ] );
+                POS.refreshCart();
+                nsSnackBar.success( __( 'The item customization has been updated.' ) );
+            } catch ( exception ) {
+                if ( exception !== false ) {
+                    nsSnackBar.error( exception?.message || __( 'Unable to update the item customization.' ) );
+                }
+            }
         },
 
         displayProductQuantity( product ) {

@@ -1,3 +1,4 @@
+import { ProductModifierGroup } from "./product-modifier";
 export interface Product {
     id?: number;
     name?: string;
@@ -11,5 +12,7 @@ export interface Product {
     mode: 'normal' | 'wholesale' | 'custom';
     $original?: any;
     unit_quantity_id?: number;
-    unit_quantities?: any
+    unit_quantities?: any;
+    sku?: string;
+    modifier_groups?: ProductModifierGroup[] | string | null;
 }

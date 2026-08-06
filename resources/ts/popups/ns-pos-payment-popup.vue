@@ -14,6 +14,7 @@ import { nsCurrency, nsRawCurrency } from '~/filters/currency';
 import { ref } from 'vue';
 import { nsConfirmPopup } from '~/components/components';
 import { HttpStatusResponse } from '~/interfaces/http-status-response';
+import { buildReceiptPreviewUrl, cloneCompletedOrder } from '~/libraries/receipt-preview';
 
 declare const POS, nsHooks, nsCloseButton, nsButton, shallowRef;
 
@@ -32,6 +33,8 @@ export default {
             activePaymentSubscription: null,
             isSubmitting: false,
             completedOrder: null,
+            completedOrderId: null,
+            receiptPreviewUrl: null,
             receiptPrintStarted: false,
         } 
     },
@@ -39,6 +42,17 @@ export default {
         expectedPayment() {
             const minimalPaymentPercent     =   this.order.customer.group.minimal_credit_payment;
             return ( this.order.total * minimalPaymentPercent ) / 100;
+        },
+        usesCompactInlineSubmit() {
+            const identifier = this.activePayment?.identifier;
+
+            return Boolean( identifier )
+                && ! [ 'account-payment', 'creditcard-payment' ].includes( identifier );
+        },
+        isCompactInlineSubmitReady() {
+            return this.usesCompactInlineSubmit
+                && this.order
+                && this.order.tendered >= this.order.total;
         }
     },
     mounted() {
@@ -154,8 +168,8 @@ export default {
                                     POS.proceedSubmitting( order, resolve, reject );
                                 });
 
-                                const printStarted = POS.printOrderReceipt( submitPromise.data.order, 'silent' );
-                                this.completedOrder = submitPromise.data.order;
+                                const completedOrder = this.captureCompletedOrder( submitPromise.data.order );
+                                const printStarted = POS.printOrderReceipt( completedOrder, 'silent' );
                                 this.receiptPrintStarted = printStarted;
 
                                 nsSnackBar.success(
@@ -189,22 +203,27 @@ export default {
 
             return fullName || customer.name || customer.username || __( 'Walk-in customer' );
         },
-        getReceiptPreviewUrl( order ) {
-            const printingUrl = window[ 'systemUrls' ]?.sale_printing_url;
+        captureCompletedOrder( order ) {
+            const snapshot = cloneCompletedOrder( order );
+            const referenceId = snapshot?.id ?? order?.id ?? null;
 
-            if ( ! printingUrl || ! order?.id ) {
-                return null;
-            }
+            this.completedOrder = snapshot;
+            this.completedOrderId = referenceId;
+            this.receiptPreviewUrl = buildReceiptPreviewUrl(
+                window[ 'systemUrls' ]?.sale_printing_url,
+                referenceId
+            );
 
-            return printingUrl
-                .replace( '{reference_id}', order.id )
-                .replace( /[?&]autoprint=true/g, '' )
-                .replace( /[?&]dash-visibility=disabled/g, '' )
-                .replace( /\?&/, '?' )
-                .replace( /[?&]$/, '' );
+            return snapshot;
+        },
+        getReceiptPreviewUrl( order = this.completedOrder ) {
+            return this.receiptPreviewUrl || buildReceiptPreviewUrl(
+                window[ 'systemUrls' ]?.sale_printing_url,
+                order?.id ?? this.completedOrderId
+            );
         },
         openReceiptPreview() {
-            const url = this.getReceiptPreviewUrl( this.completedOrder );
+            const url = this.getReceiptPreviewUrl();
 
             if ( ! url ) {
                 return nsSnackBar.error( __( 'The receipt preview URL is unavailable.' ) );
@@ -217,16 +236,20 @@ export default {
             }
         },
         reprintReceipt() {
-            if ( ! this.completedOrder?.id ) {
+            const referenceId = this.completedOrderId ?? this.completedOrder?.id;
+
+            if ( ! referenceId ) {
                 return nsSnackBar.error( __( 'The completed order could not be found for reprinting.' ) );
             }
 
-            POS.print.process( this.completedOrder.id, 'sale', 'aloud' );
+            POS.print.process( referenceId, 'sale', 'aloud' );
             this.receiptPrintStarted = true;
             nsSnackBar.success( __( 'Receipt reprint has been started.' ) );
         },
         startNewOrder() {
             this.completedOrder = null;
+            this.completedOrderId = null;
+            this.receiptPreviewUrl = null;
             this.receiptPrintStarted = false;
             this.closePopup();
             nsSnackBar.info( __( 'A new order is ready.' ), null, { duration: 3000 } );
@@ -284,8 +307,8 @@ export default {
                 popup.params.title = __( 'Order completed' );
                 popup.params.message = result.message || __( 'The order was saved successfully.' );
 
-                const printStarted = POS.printOrderReceipt( result.data.order, 'silent' );
-                this.completedOrder = result.data.order;
+                const completedOrder = this.captureCompletedOrder( result.data.order );
+                const printStarted = POS.printOrderReceipt( completedOrder, 'silent' );
                 this.receiptPrintStarted = printStarted;
 
                 nsSnackBar.success(
@@ -359,7 +382,12 @@ export default {
                 <p class="karlabs-post-transaction-hint">{{ __( 'Choose New order to return to the product workspace.' ) }}</p>
             </section>
         </div>
-        <div class="flex flex-col flex-auto lg:flex-row shadow-xl karlabs-pos-payment-shell">
+        <div
+            class="flex flex-col flex-auto lg:flex-row shadow-xl karlabs-pos-payment-shell"
+            :class="{
+                'karlabs-inline-payment-layout': usesCompactInlineSubmit,
+                'karlabs-inline-payment-ready': isCompactInlineSubmitReady,
+            }">
             <div class="w-full lg:w-56 lg:h-full flex justify-between px-2 lg:px-0 lg:block items-center lg:items-start">
                 <h3 class="lg:hidden text-xl text-center my-4 font-bold lg:my-8">{{ __( 'Gateway' ) }} <span v-if="activePayment">: {{ activePayment.label }}</span></h3>
                 <div class="h-16 hidden lg:block"></div>

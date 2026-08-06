@@ -1,0 +1,3522 @@
+{
+  "version": "1.14.0",
+  "products": {
+    "WA-WRK-001": {
+      "name": "Es Teh",
+      "groups": [
+        {
+          "identifier": "size",
+          "label": "Size",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sugar",
+          "label": "Sugar Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "less",
+              "label": "Less Sugar",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "none",
+              "label": "No Sugar",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "extras",
+          "label": "Extras",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "jelly",
+              "label": "Jelly",
+              "price": 3000,
+              "default": false
+            },
+            {
+              "identifier": "lemon-slice",
+              "label": "Extra Lemon",
+              "price": 2000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-WRK-002": {
+      "name": "Varian Nutrisari",
+      "groups": [
+        {
+          "identifier": "size",
+          "label": "Size",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sugar",
+          "label": "Sugar Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "less",
+              "label": "Less Sugar",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "none",
+              "label": "No Sugar",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "extras",
+          "label": "Extras",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "jelly",
+              "label": "Jelly",
+              "price": 3000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-WRK-004": {
+      "name": "Goodday Freeze",
+      "groups": [
+        {
+          "identifier": "size",
+          "label": "Size",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sugar",
+          "label": "Sugar Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "less",
+              "label": "Less Sugar",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "none",
+              "label": "No Sugar",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "extras",
+          "label": "Extras",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "whipped-cream",
+              "label": "Whipped Cream",
+              "price": 3000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-WRK-005": {
+      "name": "Goodday Cappuccino",
+      "groups": [
+        {
+          "identifier": "serving",
+          "label": "Serving",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "hot",
+              "label": "Hot",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "iced",
+              "label": "Iced",
+              "price": 0,
+              "default": true
+            }
+          ]
+        },
+        {
+          "identifier": "size",
+          "label": "Size",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sugar",
+          "label": "Sugar Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "less",
+              "label": "Less Sugar",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "none",
+              "label": "No Sugar",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "extras",
+          "label": "Extras",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "whipped-cream",
+              "label": "Whipped Cream",
+              "price": 3000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-WRK-006": {
+      "name": "Teh Tarik",
+      "groups": [
+        {
+          "identifier": "serving",
+          "label": "Serving",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "hot",
+              "label": "Hot",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "iced",
+              "label": "Iced",
+              "price": 0,
+              "default": true
+            }
+          ]
+        },
+        {
+          "identifier": "size",
+          "label": "Size",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sugar",
+          "label": "Sugar Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "less",
+              "label": "Less Sugar",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "none",
+              "label": "No Sugar",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "extras",
+          "label": "Extras",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "whipped-cream",
+              "label": "Whipped Cream",
+              "price": 3000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-WRK-007": {
+      "name": "Ovaltine",
+      "groups": [
+        {
+          "identifier": "serving",
+          "label": "Serving",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "hot",
+              "label": "Hot",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "iced",
+              "label": "Iced",
+              "price": 0,
+              "default": true
+            }
+          ]
+        },
+        {
+          "identifier": "size",
+          "label": "Size",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sugar",
+          "label": "Sugar Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "less",
+              "label": "Less Sugar",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "none",
+              "label": "No Sugar",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "extras",
+          "label": "Extras",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "whipped-cream",
+              "label": "Whipped Cream",
+              "price": 3000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-TEA-001": {
+      "name": "Lemon Tea",
+      "groups": [
+        {
+          "identifier": "serving",
+          "label": "Serving",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "hot",
+              "label": "Hot",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "iced",
+              "label": "Iced",
+              "price": 0,
+              "default": true
+            }
+          ]
+        },
+        {
+          "identifier": "size",
+          "label": "Size",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sugar",
+          "label": "Sugar Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "less",
+              "label": "Less Sugar",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "none",
+              "label": "No Sugar",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "extras",
+          "label": "Extras",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "jelly",
+              "label": "Jelly",
+              "price": 3000,
+              "default": false
+            },
+            {
+              "identifier": "lemon-slice",
+              "label": "Extra Lemon",
+              "price": 2000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-TEA-002": {
+      "name": "Lychee Tea",
+      "groups": [
+        {
+          "identifier": "serving",
+          "label": "Serving",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "hot",
+              "label": "Hot",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "iced",
+              "label": "Iced",
+              "price": 0,
+              "default": true
+            }
+          ]
+        },
+        {
+          "identifier": "size",
+          "label": "Size",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sugar",
+          "label": "Sugar Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "less",
+              "label": "Less Sugar",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "none",
+              "label": "No Sugar",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "extras",
+          "label": "Extras",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "jelly",
+              "label": "Jelly",
+              "price": 3000,
+              "default": false
+            },
+            {
+              "identifier": "lemon-slice",
+              "label": "Extra Lemon",
+              "price": 2000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-TEA-003": {
+      "name": "Manggo Tea",
+      "groups": [
+        {
+          "identifier": "serving",
+          "label": "Serving",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "hot",
+              "label": "Hot",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "iced",
+              "label": "Iced",
+              "price": 0,
+              "default": true
+            }
+          ]
+        },
+        {
+          "identifier": "size",
+          "label": "Size",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sugar",
+          "label": "Sugar Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "less",
+              "label": "Less Sugar",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "none",
+              "label": "No Sugar",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "extras",
+          "label": "Extras",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "jelly",
+              "label": "Jelly",
+              "price": 3000,
+              "default": false
+            },
+            {
+              "identifier": "lemon-slice",
+              "label": "Extra Lemon",
+              "price": 2000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-TEA-004": {
+      "name": "Mix Berries Tea",
+      "groups": [
+        {
+          "identifier": "serving",
+          "label": "Serving",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "hot",
+              "label": "Hot",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "iced",
+              "label": "Iced",
+              "price": 0,
+              "default": true
+            }
+          ]
+        },
+        {
+          "identifier": "size",
+          "label": "Size",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sugar",
+          "label": "Sugar Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "less",
+              "label": "Less Sugar",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "none",
+              "label": "No Sugar",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "extras",
+          "label": "Extras",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "jelly",
+              "label": "Jelly",
+              "price": 3000,
+              "default": false
+            },
+            {
+              "identifier": "lemon-slice",
+              "label": "Extra Lemon",
+              "price": 2000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-CML-001": {
+      "name": "Kentang Goreng",
+      "groups": [
+        {
+          "identifier": "spice",
+          "label": "Spice Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "medium",
+              "label": "Medium",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "spicy",
+              "label": "Spicy",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "portion",
+          "label": "Portion",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sauce",
+          "label": "Sauce",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "chili",
+              "label": "Chili Sauce",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "ketchup",
+              "label": "Ketchup",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "mayonnaise",
+              "label": "Mayonnaise",
+              "price": 2000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-CML-002": {
+      "name": "Fishroll",
+      "groups": [
+        {
+          "identifier": "spice",
+          "label": "Spice Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "medium",
+              "label": "Medium",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "spicy",
+              "label": "Spicy",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "portion",
+          "label": "Portion",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sauce",
+          "label": "Sauce",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "chili",
+              "label": "Chili Sauce",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "ketchup",
+              "label": "Ketchup",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "mayonnaise",
+              "label": "Mayonnaise",
+              "price": 2000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-CML-003": {
+      "name": "Cireng",
+      "groups": [
+        {
+          "identifier": "spice",
+          "label": "Spice Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "medium",
+              "label": "Medium",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "spicy",
+              "label": "Spicy",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "portion",
+          "label": "Portion",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sauce",
+          "label": "Sauce",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "chili",
+              "label": "Chili Sauce",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "ketchup",
+              "label": "Ketchup",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "mayonnaise",
+              "label": "Mayonnaise",
+              "price": 2000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-CML-004": {
+      "name": "Sosis",
+      "groups": [
+        {
+          "identifier": "spice",
+          "label": "Spice Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "medium",
+              "label": "Medium",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "spicy",
+              "label": "Spicy",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "portion",
+          "label": "Portion",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sauce",
+          "label": "Sauce",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "chili",
+              "label": "Chili Sauce",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "ketchup",
+              "label": "Ketchup",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "mayonnaise",
+              "label": "Mayonnaise",
+              "price": 2000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-CML-005": {
+      "name": "Mix Platter",
+      "groups": [
+        {
+          "identifier": "spice",
+          "label": "Spice Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "medium",
+              "label": "Medium",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "spicy",
+              "label": "Spicy",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "portion",
+          "label": "Portion",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sauce",
+          "label": "Sauce",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "chili",
+              "label": "Chili Sauce",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "ketchup",
+              "label": "Ketchup",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "mayonnaise",
+              "label": "Mayonnaise",
+              "price": 2000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-CML-006": {
+      "name": "Dimsum",
+      "groups": [
+        {
+          "identifier": "spice",
+          "label": "Spice Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "medium",
+              "label": "Medium",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "spicy",
+              "label": "Spicy",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "portion",
+          "label": "Portion",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sauce",
+          "label": "Sauce",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "chili",
+              "label": "Chili Sauce",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "ketchup",
+              "label": "Ketchup",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "mayonnaise",
+              "label": "Mayonnaise",
+              "price": 2000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-CML-007": {
+      "name": "Roti Bakar",
+      "groups": [
+        {
+          "identifier": "spice",
+          "label": "Spice Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "medium",
+              "label": "Medium",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "spicy",
+              "label": "Spicy",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "portion",
+          "label": "Portion",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sauce",
+          "label": "Sauce",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "chili",
+              "label": "Chili Sauce",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "ketchup",
+              "label": "Ketchup",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "mayonnaise",
+              "label": "Mayonnaise",
+              "price": 2000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-CML-008": {
+      "name": "Crispy Enoki",
+      "groups": [
+        {
+          "identifier": "spice",
+          "label": "Spice Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "medium",
+              "label": "Medium",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "spicy",
+              "label": "Spicy",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "portion",
+          "label": "Portion",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sauce",
+          "label": "Sauce",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "chili",
+              "label": "Chili Sauce",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "ketchup",
+              "label": "Ketchup",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "mayonnaise",
+              "label": "Mayonnaise",
+              "price": 2000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-CML-009": {
+      "name": "Pisang Goreng",
+      "groups": [
+        {
+          "identifier": "spice",
+          "label": "Spice Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "medium",
+              "label": "Medium",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "spicy",
+              "label": "Spicy",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "portion",
+          "label": "Portion",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sauce",
+          "label": "Sauce",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "chili",
+              "label": "Chili Sauce",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "ketchup",
+              "label": "Ketchup",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "mayonnaise",
+              "label": "Mayonnaise",
+              "price": 2000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-CML-010": {
+      "name": "Union Ring",
+      "groups": [
+        {
+          "identifier": "spice",
+          "label": "Spice Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "medium",
+              "label": "Medium",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "spicy",
+              "label": "Spicy",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "portion",
+          "label": "Portion",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sauce",
+          "label": "Sauce",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "chili",
+              "label": "Chili Sauce",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "ketchup",
+              "label": "Ketchup",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "mayonnaise",
+              "label": "Mayonnaise",
+              "price": 2000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-KOP-001": {
+      "name": "Americano",
+      "groups": [
+        {
+          "identifier": "serving",
+          "label": "Serving",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "hot",
+              "label": "Hot",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "iced",
+              "label": "Iced",
+              "price": 0,
+              "default": true
+            }
+          ]
+        },
+        {
+          "identifier": "size",
+          "label": "Size",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sugar",
+          "label": "Sugar Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "less",
+              "label": "Less Sugar",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "none",
+              "label": "No Sugar",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "extras",
+          "label": "Extras",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "extra-shot",
+              "label": "Extra Shot",
+              "price": 5000,
+              "default": false
+            },
+            {
+              "identifier": "whipped-cream",
+              "label": "Whipped Cream",
+              "price": 3000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-KOP-002": {
+      "name": "Caffee Latte",
+      "groups": [
+        {
+          "identifier": "serving",
+          "label": "Serving",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "hot",
+              "label": "Hot",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "iced",
+              "label": "Iced",
+              "price": 0,
+              "default": true
+            }
+          ]
+        },
+        {
+          "identifier": "size",
+          "label": "Size",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sugar",
+          "label": "Sugar Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "less",
+              "label": "Less Sugar",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "none",
+              "label": "No Sugar",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "extras",
+          "label": "Extras",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "extra-shot",
+              "label": "Extra Shot",
+              "price": 5000,
+              "default": false
+            },
+            {
+              "identifier": "whipped-cream",
+              "label": "Whipped Cream",
+              "price": 3000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-KOP-003": {
+      "name": "Cappuccino",
+      "groups": [
+        {
+          "identifier": "serving",
+          "label": "Serving",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "hot",
+              "label": "Hot",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "iced",
+              "label": "Iced",
+              "price": 0,
+              "default": true
+            }
+          ]
+        },
+        {
+          "identifier": "size",
+          "label": "Size",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sugar",
+          "label": "Sugar Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "less",
+              "label": "Less Sugar",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "none",
+              "label": "No Sugar",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "extras",
+          "label": "Extras",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "extra-shot",
+              "label": "Extra Shot",
+              "price": 5000,
+              "default": false
+            },
+            {
+              "identifier": "whipped-cream",
+              "label": "Whipped Cream",
+              "price": 3000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-KOP-004": {
+      "name": "Caramel Latte",
+      "groups": [
+        {
+          "identifier": "serving",
+          "label": "Serving",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "hot",
+              "label": "Hot",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "iced",
+              "label": "Iced",
+              "price": 0,
+              "default": true
+            }
+          ]
+        },
+        {
+          "identifier": "size",
+          "label": "Size",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sugar",
+          "label": "Sugar Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "less",
+              "label": "Less Sugar",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "none",
+              "label": "No Sugar",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "extras",
+          "label": "Extras",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "extra-shot",
+              "label": "Extra Shot",
+              "price": 5000,
+              "default": false
+            },
+            {
+              "identifier": "whipped-cream",
+              "label": "Whipped Cream",
+              "price": 3000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-KOP-005": {
+      "name": "Vanilla Latte",
+      "groups": [
+        {
+          "identifier": "serving",
+          "label": "Serving",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "hot",
+              "label": "Hot",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "iced",
+              "label": "Iced",
+              "price": 0,
+              "default": true
+            }
+          ]
+        },
+        {
+          "identifier": "size",
+          "label": "Size",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sugar",
+          "label": "Sugar Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "less",
+              "label": "Less Sugar",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "none",
+              "label": "No Sugar",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "extras",
+          "label": "Extras",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "extra-shot",
+              "label": "Extra Shot",
+              "price": 5000,
+              "default": false
+            },
+            {
+              "identifier": "whipped-cream",
+              "label": "Whipped Cream",
+              "price": 3000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-KOP-006": {
+      "name": "BTS Lattte",
+      "groups": [
+        {
+          "identifier": "serving",
+          "label": "Serving",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "hot",
+              "label": "Hot",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "iced",
+              "label": "Iced",
+              "price": 0,
+              "default": true
+            }
+          ]
+        },
+        {
+          "identifier": "size",
+          "label": "Size",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sugar",
+          "label": "Sugar Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "less",
+              "label": "Less Sugar",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "none",
+              "label": "No Sugar",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "extras",
+          "label": "Extras",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "extra-shot",
+              "label": "Extra Shot",
+              "price": 5000,
+              "default": false
+            },
+            {
+              "identifier": "whipped-cream",
+              "label": "Whipped Cream",
+              "price": 3000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-KOP-007": {
+      "name": "Hazelnut Latte",
+      "groups": [
+        {
+          "identifier": "serving",
+          "label": "Serving",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "hot",
+              "label": "Hot",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "iced",
+              "label": "Iced",
+              "price": 0,
+              "default": true
+            }
+          ]
+        },
+        {
+          "identifier": "size",
+          "label": "Size",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sugar",
+          "label": "Sugar Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "less",
+              "label": "Less Sugar",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "none",
+              "label": "No Sugar",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "extras",
+          "label": "Extras",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "extra-shot",
+              "label": "Extra Shot",
+              "price": 5000,
+              "default": false
+            },
+            {
+              "identifier": "whipped-cream",
+              "label": "Whipped Cream",
+              "price": 3000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-KOP-008": {
+      "name": "Kopi Pemuda",
+      "groups": [
+        {
+          "identifier": "serving",
+          "label": "Serving",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "hot",
+              "label": "Hot",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "iced",
+              "label": "Iced",
+              "price": 0,
+              "default": true
+            }
+          ]
+        },
+        {
+          "identifier": "size",
+          "label": "Size",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sugar",
+          "label": "Sugar Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "less",
+              "label": "Less Sugar",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "none",
+              "label": "No Sugar",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "extras",
+          "label": "Extras",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "extra-shot",
+              "label": "Extra Shot",
+              "price": 5000,
+              "default": false
+            },
+            {
+              "identifier": "whipped-cream",
+              "label": "Whipped Cream",
+              "price": 3000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-KOP-009": {
+      "name": "V60",
+      "groups": [
+        {
+          "identifier": "size",
+          "label": "Size",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sugar",
+          "label": "Sugar Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "less",
+              "label": "Less Sugar",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "none",
+              "label": "No Sugar",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "extras",
+          "label": "Extras",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "extra-shot",
+              "label": "Extra Shot",
+              "price": 5000,
+              "default": false
+            },
+            {
+              "identifier": "whipped-cream",
+              "label": "Whipped Cream",
+              "price": 3000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-KOP-010": {
+      "name": "Vietnam Drip",
+      "groups": [
+        {
+          "identifier": "size",
+          "label": "Size",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sugar",
+          "label": "Sugar Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "less",
+              "label": "Less Sugar",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "none",
+              "label": "No Sugar",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "extras",
+          "label": "Extras",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "extra-shot",
+              "label": "Extra Shot",
+              "price": 5000,
+              "default": false
+            },
+            {
+              "identifier": "whipped-cream",
+              "label": "Whipped Cream",
+              "price": 3000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-MLK-001": {
+      "name": "Redvelvet",
+      "groups": [
+        {
+          "identifier": "size",
+          "label": "Size",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sugar",
+          "label": "Sugar Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "less",
+              "label": "Less Sugar",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "none",
+              "label": "No Sugar",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "extras",
+          "label": "Extras",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "whipped-cream",
+              "label": "Whipped Cream",
+              "price": 3000,
+              "default": false
+            },
+            {
+              "identifier": "jelly",
+              "label": "Jelly",
+              "price": 3000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-MLK-002": {
+      "name": "Matcha",
+      "groups": [
+        {
+          "identifier": "size",
+          "label": "Size",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sugar",
+          "label": "Sugar Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "less",
+              "label": "Less Sugar",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "none",
+              "label": "No Sugar",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "extras",
+          "label": "Extras",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "whipped-cream",
+              "label": "Whipped Cream",
+              "price": 3000,
+              "default": false
+            },
+            {
+              "identifier": "jelly",
+              "label": "Jelly",
+              "price": 3000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-MLK-003": {
+      "name": "Chocolate",
+      "groups": [
+        {
+          "identifier": "size",
+          "label": "Size",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sugar",
+          "label": "Sugar Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "less",
+              "label": "Less Sugar",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "none",
+              "label": "No Sugar",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "extras",
+          "label": "Extras",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "whipped-cream",
+              "label": "Whipped Cream",
+              "price": 3000,
+              "default": false
+            },
+            {
+              "identifier": "jelly",
+              "label": "Jelly",
+              "price": 3000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-MLK-004": {
+      "name": "Lemon Yakult",
+      "groups": [
+        {
+          "identifier": "size",
+          "label": "Size",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sugar",
+          "label": "Sugar Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "less",
+              "label": "Less Sugar",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "none",
+              "label": "No Sugar",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "extras",
+          "label": "Extras",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "whipped-cream",
+              "label": "Whipped Cream",
+              "price": 3000,
+              "default": false
+            },
+            {
+              "identifier": "jelly",
+              "label": "Jelly",
+              "price": 3000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-MLK-005": {
+      "name": "Lychee Yakult",
+      "groups": [
+        {
+          "identifier": "size",
+          "label": "Size",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sugar",
+          "label": "Sugar Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "less",
+              "label": "Less Sugar",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "none",
+              "label": "No Sugar",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "extras",
+          "label": "Extras",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "whipped-cream",
+              "label": "Whipped Cream",
+              "price": 3000,
+              "default": false
+            },
+            {
+              "identifier": "jelly",
+              "label": "Jelly",
+              "price": 3000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-MLK-006": {
+      "name": "Manggo Yakult",
+      "groups": [
+        {
+          "identifier": "size",
+          "label": "Size",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sugar",
+          "label": "Sugar Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "less",
+              "label": "Less Sugar",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "none",
+              "label": "No Sugar",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "extras",
+          "label": "Extras",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "whipped-cream",
+              "label": "Whipped Cream",
+              "price": 3000,
+              "default": false
+            },
+            {
+              "identifier": "jelly",
+              "label": "Jelly",
+              "price": 3000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-MLK-007": {
+      "name": "Mixberries Yakult",
+      "groups": [
+        {
+          "identifier": "size",
+          "label": "Size",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "sugar",
+          "label": "Sugar Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "less",
+              "label": "Less Sugar",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "none",
+              "label": "No Sugar",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "extras",
+          "label": "Extras",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "whipped-cream",
+              "label": "Whipped Cream",
+              "price": 3000,
+              "default": false
+            },
+            {
+              "identifier": "jelly",
+              "label": "Jelly",
+              "price": 3000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-MKN-001": {
+      "name": "Indomie",
+      "groups": [
+        {
+          "identifier": "spice",
+          "label": "Spice Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "medium",
+              "label": "Medium",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "spicy",
+              "label": "Spicy",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "portion",
+          "label": "Portion",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "extras",
+          "label": "Extras",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "extra-egg",
+              "label": "Extra Egg",
+              "price": 5000,
+              "default": false
+            },
+            {
+              "identifier": "cheese",
+              "label": "Cheese",
+              "price": 4000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-MKN-002": {
+      "name": "Indomie Telur",
+      "groups": [
+        {
+          "identifier": "spice",
+          "label": "Spice Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "medium",
+              "label": "Medium",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "spicy",
+              "label": "Spicy",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "portion",
+          "label": "Portion",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "extras",
+          "label": "Extras",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "extra-egg",
+              "label": "Extra Egg",
+              "price": 5000,
+              "default": false
+            },
+            {
+              "identifier": "cheese",
+              "label": "Cheese",
+              "price": 4000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-MKN-003": {
+      "name": "Nasi Ayam Pop",
+      "groups": [
+        {
+          "identifier": "spice",
+          "label": "Spice Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "medium",
+              "label": "Medium",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "spicy",
+              "label": "Spicy",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "portion",
+          "label": "Portion",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "extras",
+          "label": "Extras",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "extra-egg",
+              "label": "Extra Egg",
+              "price": 5000,
+              "default": false
+            },
+            {
+              "identifier": "cheese",
+              "label": "Cheese",
+              "price": 4000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    },
+    "WA-MKN-004": {
+      "name": "Nasi Goreng",
+      "groups": [
+        {
+          "identifier": "spice",
+          "label": "Spice Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "normal",
+              "label": "Normal",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "medium",
+              "label": "Medium",
+              "price": 0,
+              "default": false
+            },
+            {
+              "identifier": "spicy",
+              "label": "Spicy",
+              "price": 0,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "portion",
+          "label": "Portion",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            {
+              "identifier": "regular",
+              "label": "Regular",
+              "price": 0,
+              "default": true
+            },
+            {
+              "identifier": "large",
+              "label": "Large",
+              "price": 5000,
+              "default": false
+            }
+          ]
+        },
+        {
+          "identifier": "extras",
+          "label": "Extras",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "identifier": "extra-egg",
+              "label": "Extra Egg",
+              "price": 5000,
+              "default": false
+            },
+            {
+              "identifier": "cheese",
+              "label": "Cheese",
+              "price": 4000,
+              "default": false
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

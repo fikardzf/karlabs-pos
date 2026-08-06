@@ -2632,3 +2632,2402 @@ html.dark .karlabs-pos-cart-item:hover {
 .karlabs-dinein-table-popup .ns-inset-button {
     min-height: 2.65rem;
 }
+
+/* KAR Labs POS v1.13.4 — compact tablet landscape workspace and payment flow. */
+@media (min-width: 768px) and (max-width: 1366px) and (max-height: 900px),
+       (min-width: 768px) and (max-width: 1180px) and (orientation: landscape) and (pointer: coarse) {
+    #pos-container.karlabs-pos-workspace {
+        --karlabs-pos-gap: 0.35rem;
+    }
+
+    .karlabs-pos-productivity-bar {
+        display: none !important;
+    }
+
+    .karlabs-pos-header-actions {
+        min-height: 2.65rem;
+        padding: 0.3rem 0.35rem 0 !important;
+    }
+
+    .karlabs-pos-header-actions .header-buttons {
+        padding-inline: 0.2rem !important;
+    }
+
+    .karlabs-pos-header-actions button,
+    .karlabs-pos-header-actions .ns-button button,
+    .karlabs-pos-header-actions a {
+        min-height: 2.35rem !important;
+        height: 2.35rem !important;
+        padding: 0.35rem 0.65rem !important;
+        font-size: 0.78rem !important;
+    }
+
+    .karlabs-pos-main {
+        padding: 0.3rem !important;
+    }
+
+    .karlabs-pos-split {
+        gap: 0.35rem;
+    }
+
+    .karlabs-pos-cart-panel {
+        width: 52% !important;
+        flex-basis: 52% !important;
+    }
+
+    .karlabs-pos-grid-panel {
+        width: 48% !important;
+        flex-basis: 48% !important;
+    }
+
+    .karlabs-pos-cart-toolbox {
+        padding: 0.35rem !important;
+    }
+
+    .karlabs-pos-cart-toolbox button,
+    .karlabs-pos-cart-toolbox [role="button"] {
+        min-height: 2.15rem !important;
+        padding: 0.3rem 0.45rem !important;
+        font-size: 0.72rem !important;
+    }
+
+    .karlabs-pos-cart-header {
+        font-size: 0.64rem;
+    }
+
+    .karlabs-pos-cart-header > div {
+        padding: 0.4rem 0.45rem !important;
+    }
+
+    .karlabs-pos-cart-item > div {
+        padding: 0.42rem 0.5rem !important;
+    }
+
+    .karlabs-pos-cart-item {
+        font-size: 0.76rem;
+        line-height: 1.2;
+    }
+
+    .karlabs-pos-cart-item .product-details {
+        margin-bottom: 0.15rem !important;
+    }
+
+    .karlabs-pos-empty-cart > div {
+        min-height: 5.25rem;
+        padding-block: 0.75rem !important;
+    }
+
+    .karlabs-pos-empty-cart-icon {
+        font-size: 2rem !important;
+    }
+
+    .karlabs-pos-summary {
+        max-height: 8.75rem;
+        font-size: 0.76rem;
+    }
+
+    .karlabs-pos-summary td {
+        padding: 0.32rem 0.5rem !important;
+    }
+
+    #cart-bottom-buttons.karlabs-pos-actions,
+    #cart-bottom-buttons.karlabs-pos-actions button,
+    #cart-bottom-buttons.karlabs-pos-actions > div,
+    #cart-bottom-buttons.karlabs-pos-actions .ns-button button {
+        min-height: 3.15rem !important;
+        height: 3.15rem !important;
+    }
+
+    #cart-bottom-buttons.karlabs-pos-actions button,
+    #cart-bottom-buttons.karlabs-pos-actions .ns-button button {
+        padding-inline: 0.35rem !important;
+        font-size: 0.78rem !important;
+    }
+
+    .karlabs-pos-grid-header {
+        padding: 0.4rem !important;
+    }
+
+    .karlabs-pos-grid-header > div,
+    .karlabs-pos-grid-header input {
+        min-height: 2.3rem !important;
+        height: 2.3rem !important;
+    }
+
+    .karlabs-pos-grid-header button {
+        width: 2.3rem !important;
+        height: 2.3rem !important;
+        min-height: 2.3rem !important;
+    }
+
+    .karlabs-pos-scanner-status {
+        display: none !important;
+    }
+
+    .karlabs-pos-categories {
+        padding: 0.3rem 0.4rem !important;
+        font-size: 0.74rem;
+    }
+
+    .karlabs-pos-categories a,
+    .karlabs-pos-categories button {
+        min-height: 1.85rem !important;
+        padding-inline: 0.45rem !important;
+    }
+
+    .karlabs-pos-grid-items {
+        padding: 0.3rem;
+    }
+
+    .karlabs-pos-grid-items > .grid,
+    .karlabs-pos-pinned .grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        gap: 0.3rem;
+    }
+
+    .karlabs-pos-category-card {
+        height: 6.65rem !important;
+        min-height: 6.65rem !important;
+    }
+
+    .karlabs-pos-menu-card {
+        height: 7.25rem !important;
+        min-height: 7.25rem !important;
+    }
+
+    .karlabs-pos-category-card > div:first-child,
+    .karlabs-pos-menu-card > div:first-child {
+        padding: 0.25rem !important;
+    }
+
+    .karlabs-pos-category-card .cell-item-label {
+        min-height: 2.1rem !important;
+        padding: 0.2rem 0.3rem !important;
+    }
+
+    .karlabs-pos-menu-card .cell-item-label {
+        min-height: 2.55rem !important;
+        padding: 0.18rem 0.25rem 0.3rem !important;
+    }
+
+    .karlabs-pos-category-card .cell-item-label h3,
+    .karlabs-pos-menu-card .cell-item-label h3,
+    .karlabs-pos-menu-card .cell-item-label span {
+        font-size: 0.64rem !important;
+        line-height: 1.12 !important;
+    }
+
+    .karlabs-pos-payment-popup {
+        padding: 0.3rem !important;
+    }
+
+    .karlabs-pos-payment-shell {
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        max-height: 100%;
+        border-radius: 0.75rem !important;
+    }
+
+    .karlabs-pos-payment-shell > div:first-child {
+        width: 9.75rem !important;
+        flex: 0 0 9.75rem !important;
+    }
+
+    .karlabs-pos-payment-shell > div:first-child > .h-16 {
+        height: 2.15rem !important;
+    }
+
+    .karlabs-pos-payment-shell .ns-payment-gateway,
+    .karlabs-pos-payment-shell .ns-payment-list {
+        margin: 0.12rem 0.35rem;
+        padding: 0.4rem 0.5rem !important;
+        font-size: 0.74rem;
+        line-height: 1.15;
+    }
+
+    .karlabs-pos-payment-shell .h-12.hidden.lg\:flex {
+        height: 2.25rem !important;
+    }
+
+    .karlabs-pos-payment-method {
+        padding-block: 0.3rem !important;
+    }
+
+    .karlabs-pos-payment-method > div:first-child,
+    .karlabs-pos-payment-method > div:last-child {
+        padding-inline: 0.35rem !important;
+        padding-bottom: 0.35rem !important;
+    }
+
+    .karlabs-payment-stats-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 0.35rem !important;
+    }
+
+    .karlabs-payment-stat-screen {
+        grid-column: 1 / -1 !important;
+    }
+
+    .karlabs-pos-payment-method #details,
+    .karlabs-pos-payment-method #discount,
+    .karlabs-pos-payment-method #paid,
+    .karlabs-pos-payment-method #change,
+    .karlabs-pos-payment-method #screen {
+        min-height: 2.8rem !important;
+        height: 2.8rem !important;
+        padding: 0.35rem 0.5rem !important;
+        border-radius: 0.55rem;
+        font-size: 1rem !important;
+        line-height: 1.05;
+    }
+
+    .karlabs-payment-entry-layout {
+        margin-inline: -0.2rem !important;
+    }
+
+    .karlabs-payment-numpad-column {
+        padding-left: 0.2rem !important;
+        padding-right: 0.2rem !important;
+    }
+
+    .karlabs-payment-numpad,
+    .karlabs-payment-shortcuts {
+        gap: 0.35rem !important;
+    }
+
+    .karlabs-payment-shortcut-column {
+        width: 14rem !important;
+        flex: 0 0 14rem !important;
+        padding-inline: 0.2rem !important;
+    }
+
+    .karlabs-payment-shortcuts {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .karlabs-pos-payment-method .ns-numpad-key,
+    .karlabs-pos-payment-method #numpad > div {
+        min-height: 2.75rem !important;
+        height: 2.75rem !important;
+        border-radius: 0.55rem;
+        font-size: 1rem !important;
+    }
+
+    .karlabs-payment-shortcuts .ns-numpad-key {
+        padding-inline: 0.25rem !important;
+        font-size: 0.76rem !important;
+        white-space: nowrap;
+    }
+
+    .karlabs-pos-payment-shell .ns-payment-footer {
+        min-height: 3rem;
+        padding: 0.35rem !important;
+    }
+
+    .karlabs-pos-payment-shell .ns-payment-footer button,
+    .karlabs-pos-payment-shell .ns-payment-footer .ns-button button {
+        min-height: 2.65rem !important;
+        padding: 0.4rem 0.7rem !important;
+        font-size: 0.78rem !important;
+    }
+}
+
+/* KAR Labs POS v1.13.5 — extra-compact tablet calculator refinement.
+   Goal: keep payment numbers, numpad, shortcuts, and footer actions visible on landscape tablets. */
+@media (min-width: 768px) and (max-width: 1366px) and (max-height: 860px),
+       (min-width: 768px) and (max-width: 1180px) and (max-height: 820px) and (orientation: landscape) and (pointer: coarse) {
+    .karlabs-pos-payment-popup {
+        padding: 0.2rem !important;
+    }
+
+    .karlabs-pos-payment-shell {
+        border-radius: 0.6rem !important;
+    }
+
+    .karlabs-pos-payment-shell > div:first-child {
+        width: 8rem !important;
+        flex: 0 0 8rem !important;
+    }
+
+    .karlabs-pos-payment-shell .ns-payment-gateway,
+    .karlabs-pos-payment-shell .ns-payment-list {
+        margin: 0.1rem 0.28rem;
+        padding: 0.34rem 0.42rem !important;
+        font-size: 0.68rem !important;
+        line-height: 1.08;
+        border-radius: 0.45rem;
+    }
+
+    .karlabs-pos-payment-shell .ns-payment-list .ns-label {
+        width: 1.55rem !important;
+        height: 1.55rem !important;
+        font-size: 0.7rem !important;
+    }
+
+    .karlabs-pos-payment-shell .h-12.hidden.lg\:flex {
+        height: 1.95rem !important;
+    }
+
+    .karlabs-pos-payment-method {
+        padding-block: 0.15rem !important;
+    }
+
+    .karlabs-pos-payment-method > div:first-child,
+    .karlabs-pos-payment-method > div:last-child {
+        padding-inline: 0.28rem !important;
+        padding-bottom: 0.28rem !important;
+    }
+
+    .karlabs-payment-stats-grid {
+        gap: 0.26rem !important;
+    }
+
+    .karlabs-pos-payment-method #details,
+    .karlabs-pos-payment-method #discount,
+    .karlabs-pos-payment-method #paid,
+    .karlabs-pos-payment-method #change,
+    .karlabs-pos-payment-method #screen {
+        min-height: 2.45rem !important;
+        height: 2.45rem !important;
+        padding: 0.26rem 0.42rem !important;
+        border-radius: 0.48rem;
+        font-size: 0.88rem !important;
+        line-height: 1.02;
+    }
+
+    .karlabs-pos-payment-method #details span:first-child,
+    .karlabs-pos-payment-method #discount span:first-child,
+    .karlabs-pos-payment-method #paid span:first-child,
+    .karlabs-pos-payment-method #change span:first-child,
+    .karlabs-pos-payment-method #screen span:first-child {
+        font-size: 0.72rem !important;
+        white-space: nowrap;
+    }
+
+    .karlabs-pos-payment-method #details span:last-child,
+    .karlabs-pos-payment-method #discount span:last-child,
+    .karlabs-pos-payment-method #paid span:last-child,
+    .karlabs-pos-payment-method #change span:last-child,
+    .karlabs-pos-payment-method #screen span:last-child {
+        font-size: 0.94rem !important;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .karlabs-payment-entry-layout {
+        margin-inline: -0.15rem !important;
+    }
+
+    .karlabs-payment-numpad-column {
+        padding-left: 0.15rem !important;
+        padding-right: 0.15rem !important;
+    }
+
+    .karlabs-payment-shortcut-column {
+        width: 11rem !important;
+        flex: 0 0 11rem !important;
+        padding-inline: 0.15rem !important;
+    }
+
+    .karlabs-payment-numpad,
+    .karlabs-payment-shortcuts {
+        gap: 0.26rem !important;
+    }
+
+    .karlabs-pos-payment-method .ns-numpad-key,
+    .karlabs-pos-payment-method #numpad > div {
+        min-height: 2.45rem !important;
+        height: 2.45rem !important;
+        border-radius: 0.48rem;
+        font-size: 0.92rem !important;
+        line-height: 1;
+    }
+
+    .karlabs-payment-shortcuts .ns-numpad-key {
+        padding-inline: 0.2rem !important;
+        font-size: 0.72rem !important;
+        line-height: 1.08;
+    }
+
+    .karlabs-payment-shortcuts .ns-numpad-key span {
+        white-space: nowrap;
+    }
+
+    .karlabs-pos-payment-shell .ns-payment-footer {
+        min-height: 2.45rem;
+        padding: 0.26rem !important;
+    }
+
+    .karlabs-pos-payment-shell .ns-payment-footer button,
+    .karlabs-pos-payment-shell .ns-payment-footer .ns-button button {
+        min-height: 2.3rem !important;
+        height: 2.3rem !important;
+        padding: 0.3rem 0.58rem !important;
+        font-size: 0.72rem !important;
+        border-radius: 0.5rem !important;
+    }
+}
+
+/* KAR Labs POS v1.13.6 — professional compact tablet payment workspace.
+   Makes cash/bank/standard payment modes resemble the cleaner Customer Account layout,
+   while keeping every primary stat and touch button inside one reachable tablet area. */
+@media (min-width: 768px) and (max-width: 1400px) and (max-height: 950px) {
+    .karlabs-pos-payment-shell {
+        height: 100% !important;
+    }
+
+    .karlabs-pos-payment-shell .ns-payment-wrapper {
+        overflow-y: auto;
+        padding-bottom: 0.1rem !important;
+    }
+
+    .karlabs-pos-payment-method.karlabs-payment-mode-standard {
+        padding-top: 0.1rem !important;
+        padding-bottom: 0.1rem !important;
+    }
+
+    .karlabs-payment-stats-professional {
+        gap: 0.3rem !important;
+    }
+
+    .karlabs-payment-mode-standard #details,
+    .karlabs-payment-mode-standard #discount,
+    .karlabs-payment-mode-standard #paid,
+    .karlabs-payment-mode-standard #change,
+    .karlabs-payment-mode-standard #screen {
+        min-height: 3rem !important;
+        height: 3rem !important;
+        padding: 0.34rem 0.52rem !important;
+        border-radius: 0.45rem !important;
+        font-size: 0.95rem !important;
+        line-height: 1.05 !important;
+    }
+
+    .karlabs-payment-mode-standard #details span:first-child,
+    .karlabs-payment-mode-standard #discount span:first-child,
+    .karlabs-payment-mode-standard #paid span:first-child,
+    .karlabs-payment-mode-standard #change span:first-child,
+    .karlabs-payment-mode-standard #screen span:first-child {
+        font-size: 0.78rem !important;
+        white-space: nowrap;
+    }
+
+    .karlabs-payment-mode-standard #details span:last-child,
+    .karlabs-payment-mode-standard #discount span:last-child,
+    .karlabs-payment-mode-standard #paid span:last-child,
+    .karlabs-payment-mode-standard #change span:last-child,
+    .karlabs-payment-mode-standard #screen span:last-child {
+        font-size: 0.95rem !important;
+        font-weight: 700 !important;
+        white-space: nowrap;
+    }
+
+    .karlabs-payment-entry-professional {
+        align-items: flex-start !important;
+        margin-top: -0.05rem !important;
+    }
+
+    .karlabs-payment-entry-professional .karlabs-payment-numpad-column {
+        flex: 1 1 auto !important;
+    }
+
+    .karlabs-payment-entry-professional .karlabs-payment-shortcut-column {
+        width: 9.25rem !important;
+        flex: 0 0 9.25rem !important;
+    }
+
+    .karlabs-payment-entry-professional .karlabs-payment-numpad,
+    .karlabs-payment-entry-professional .karlabs-payment-shortcuts-professional {
+        gap: 0.28rem !important;
+    }
+
+    .karlabs-payment-mode-standard #numpad {
+        grid-auto-rows: minmax(2.8rem, auto) !important;
+    }
+
+    .karlabs-payment-mode-standard #numpad > div,
+    .karlabs-payment-mode-standard .karlabs-payment-shortcuts .ns-numpad-key {
+        min-height: 2.8rem !important;
+        height: 2.8rem !important;
+        border-radius: 0.42rem !important;
+        font-size: 1rem !important;
+    }
+
+    .karlabs-payment-mode-standard #numpad > div span,
+    .karlabs-payment-mode-standard #numpad > div i {
+        font-size: 1rem !important;
+        font-weight: 700 !important;
+    }
+
+    .karlabs-payment-mode-standard .karlabs-payment-shortcuts .ns-numpad-key {
+        justify-content: center !important;
+        padding-inline: 0.25rem !important;
+    }
+
+    .karlabs-payment-mode-standard .karlabs-payment-shortcuts .ns-numpad-key span {
+        font-size: 0.76rem !important;
+        font-weight: 700 !important;
+        white-space: nowrap;
+    }
+
+    .karlabs-payment-mode-standard .karlabs-payment-numpad > div:last-child {
+        min-height: 2.95rem !important;
+        height: 2.95rem !important;
+        font-size: 0.92rem !important;
+        font-weight: 700 !important;
+    }
+
+    .karlabs-pos-payment-shell .ns-payment-footer {
+        padding-top: 0.28rem !important;
+        padding-bottom: 0.28rem !important;
+    }
+
+    .karlabs-pos-payment-shell .ns-payment-footer button,
+    .karlabs-pos-payment-shell .ns-payment-footer .ns-button button {
+        min-height: 2.2rem !important;
+        height: 2.2rem !important;
+        padding: 0.28rem 0.62rem !important;
+        font-size: 0.74rem !important;
+    }
+}
+
+@media (min-width: 900px) and (max-width: 1400px) and (max-height: 820px) {
+    .karlabs-payment-mode-standard #details,
+    .karlabs-payment-mode-standard #discount,
+    .karlabs-payment-mode-standard #paid,
+    .karlabs-payment-mode-standard #change,
+    .karlabs-payment-mode-standard #screen {
+        min-height: 2.7rem !important;
+        height: 2.7rem !important;
+    }
+
+    .karlabs-payment-mode-standard #numpad {
+        grid-auto-rows: minmax(2.45rem, auto) !important;
+    }
+
+    .karlabs-payment-mode-standard #numpad > div,
+    .karlabs-payment-mode-standard .karlabs-payment-shortcuts .ns-numpad-key {
+        min-height: 2.45rem !important;
+        height: 2.45rem !important;
+    }
+
+    .karlabs-payment-mode-standard .karlabs-payment-numpad > div:last-child {
+        min-height: 2.6rem !important;
+        height: 2.6rem !important;
+    }
+}
+
+/* KAR Labs POS v1.13.7 — final tablet payment workspace reflow.
+   Explicitly enforces the requested visual order:
+   Total | Discount
+   Paid  | Change
+   Screen (full width)
+   Followed by a full-height calculator and amount shortcuts. */
+@media (min-width: 768px) and (max-width: 1400px) {
+    .karlabs-pos-payment-shell .ns-payment-wrapper {
+        min-height: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .karlabs-pos-payment-shell .ns-payment-wrapper > .karlabs-payment-mode-standard {
+        height: 100% !important;
+        min-height: 0 !important;
+    }
+
+    .karlabs-payment-mode-standard {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.4rem !important;
+        padding: 0.4rem !important;
+        overflow: hidden !important;
+    }
+
+    .karlabs-payment-summary-section {
+        flex: 0 0 auto !important;
+        padding: 0 !important;
+    }
+
+    .karlabs-payment-stats-professional,
+    .karlabs-payment-stats-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 0.4rem !important;
+    }
+
+    .karlabs-payment-mode-standard #details,
+    .karlabs-payment-mode-standard #discount,
+    .karlabs-payment-mode-standard #paid,
+    .karlabs-payment-mode-standard #change,
+    .karlabs-payment-mode-standard #screen {
+        min-width: 0 !important;
+        min-height: 3.35rem !important;
+        height: 3.35rem !important;
+        padding: 0.5rem 0.7rem !important;
+        border-radius: 0.6rem !important;
+        font-size: 1rem !important;
+        line-height: 1 !important;
+        overflow: hidden !important;
+    }
+
+    .karlabs-payment-mode-standard #screen,
+    .karlabs-payment-stat-screen {
+        grid-column: 1 / -1 !important;
+    }
+
+    .karlabs-payment-mode-standard #details span:first-child,
+    .karlabs-payment-mode-standard #discount span:first-child,
+    .karlabs-payment-mode-standard #paid span:first-child,
+    .karlabs-payment-mode-standard #change span:first-child,
+    .karlabs-payment-mode-standard #screen span:first-child {
+        flex: 0 0 auto !important;
+        font-size: 0.9rem !important;
+        font-weight: 600 !important;
+        white-space: nowrap !important;
+    }
+
+    .karlabs-payment-mode-standard #details span:last-child,
+    .karlabs-payment-mode-standard #discount span:last-child,
+    .karlabs-payment-mode-standard #paid span:last-child,
+    .karlabs-payment-mode-standard #change span:last-child,
+    .karlabs-payment-mode-standard #screen span:last-child {
+        min-width: 0 !important;
+        margin-left: 0.45rem !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        text-align: right !important;
+        font-size: 1.05rem !important;
+        font-weight: 700 !important;
+        white-space: nowrap !important;
+    }
+
+    .karlabs-payment-keypad-section {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .karlabs-payment-entry-professional,
+    .karlabs-payment-entry-layout {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(14rem, 18rem) !important;
+        gap: 0.45rem !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        align-items: stretch !important;
+    }
+
+    .karlabs-payment-numpad-column,
+    .karlabs-payment-shortcut-column {
+        width: auto !important;
+        min-width: 0 !important;
+        height: 100% !important;
+        padding: 0 !important;
+        flex: none !important;
+    }
+
+    .karlabs-payment-numpad {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        grid-template-rows: repeat(5, minmax(3rem, 1fr)) !important;
+        gap: 0.4rem !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+    }
+
+    .karlabs-payment-numpad > .ns-numpad-key,
+    .karlabs-full-payment-button {
+        min-width: 0 !important;
+        min-height: 3rem !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0.45rem !important;
+        border-radius: 0.55rem !important;
+        font-size: 1.1rem !important;
+        font-weight: 700 !important;
+        line-height: 1 !important;
+        touch-action: manipulation;
+    }
+
+    .karlabs-full-payment-button {
+        grid-column: 1 / -1 !important;
+    }
+
+    .karlabs-payment-shortcuts-professional,
+    .karlabs-payment-shortcuts {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-template-rows: repeat(3, minmax(3rem, 1fr)) !important;
+        gap: 0.4rem !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+    }
+
+    .karlabs-payment-shortcuts .ns-numpad-key {
+        min-width: 0 !important;
+        min-height: 3rem !important;
+        height: auto !important;
+        padding: 0.4rem 0.3rem !important;
+        border-radius: 0.55rem !important;
+        font-size: 0.85rem !important;
+        line-height: 1.05 !important;
+        font-weight: 700 !important;
+        overflow: hidden !important;
+        touch-action: manipulation;
+    }
+
+    .karlabs-payment-shortcuts .ns-numpad-key span {
+        display: block !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+        font-size: 0.82rem !important;
+        font-weight: 700 !important;
+    }
+
+    .karlabs-payment-shortcut-wide {
+        grid-column: 1 / -1 !important;
+    }
+
+    .karlabs-pos-payment-shell .ns-payment-footer {
+        flex: 0 0 auto !important;
+        min-height: 2.8rem !important;
+        padding: 0.35rem !important;
+    }
+
+    .karlabs-pos-payment-shell .ns-payment-footer button,
+    .karlabs-pos-payment-shell .ns-payment-footer .ns-button button {
+        min-height: 2.45rem !important;
+        height: 2.45rem !important;
+        padding: 0.35rem 0.7rem !important;
+        font-size: 0.78rem !important;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1100px) {
+    .karlabs-payment-entry-professional,
+    .karlabs-payment-entry-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(12rem, 15rem) !important;
+    }
+
+    .karlabs-payment-mode-standard #details span:last-child,
+    .karlabs-payment-mode-standard #discount span:last-child,
+    .karlabs-payment-mode-standard #paid span:last-child,
+    .karlabs-payment-mode-standard #change span:last-child,
+    .karlabs-payment-mode-standard #screen span:last-child {
+        font-size: 0.95rem !important;
+    }
+
+    .karlabs-payment-shortcuts .ns-numpad-key span {
+        font-size: 0.74rem !important;
+    }
+}
+
+@media (min-width: 768px) and (max-height: 760px) {
+    .karlabs-payment-mode-standard {
+        gap: 0.3rem !important;
+        padding: 0.3rem !important;
+    }
+
+    .karlabs-payment-mode-standard #details,
+    .karlabs-payment-mode-standard #discount,
+    .karlabs-payment-mode-standard #paid,
+    .karlabs-payment-mode-standard #change,
+    .karlabs-payment-mode-standard #screen {
+        min-height: 2.85rem !important;
+        height: 2.85rem !important;
+        padding-block: 0.4rem !important;
+    }
+
+    .karlabs-payment-numpad {
+        grid-template-rows: repeat(5, minmax(2.65rem, 1fr)) !important;
+    }
+
+    .karlabs-payment-shortcuts-professional,
+    .karlabs-payment-shortcuts {
+        grid-template-rows: repeat(3, minmax(2.65rem, 1fr)) !important;
+    }
+
+    .karlabs-payment-numpad > .ns-numpad-key,
+    .karlabs-full-payment-button,
+    .karlabs-payment-shortcuts .ns-numpad-key {
+        min-height: 2.65rem !important;
+    }
+}
+
+/* KAR Labs POS v1.13.8 — shortcut denomination grid and inline submit alignment. */
+@media (min-width: 768px) and (max-width: 1400px) {
+    .karlabs-payment-entry-professional,
+    .karlabs-payment-entry-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(18rem, 20rem) !important;
+    }
+
+    .karlabs-payment-shortcuts-professional,
+    .karlabs-payment-shortcuts {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-template-rows: repeat(5, minmax(3rem, 1fr)) !important;
+        align-content: stretch !important;
+    }
+
+    .karlabs-payment-shortcuts .ns-numpad-key {
+        font-size: 1rem !important;
+        padding: 0.45rem 0.4rem !important;
+        overflow: visible !important;
+    }
+
+    .karlabs-payment-shortcuts .ns-numpad-key span {
+        overflow: visible !important;
+        text-overflow: clip !important;
+        white-space: nowrap !important;
+        font-size: 1.05rem !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.01em;
+    }
+
+    .karlabs-payment-shortcut-wide {
+        grid-column: 1 / -1 !important;
+        grid-row: span 2 !important;
+        font-size: 1.15rem !important;
+    }
+
+    .karlabs-payment-shortcut-wide span {
+        font-size: 1.15rem !important;
+    }
+
+    .karlabs-inline-submit-button {
+        grid-column: 1 / -1 !important;
+        grid-row: 5 !important;
+        min-width: 0 !important;
+        min-height: 3rem !important;
+        height: auto !important;
+        padding: 0.45rem 0.7rem !important;
+        border-radius: 0.55rem !important;
+        gap: 0.4rem;
+        background: #16a34a;
+        border-color: #15803d;
+        color: #fff;
+        font-size: 1rem !important;
+        font-weight: 700 !important;
+        line-height: 1 !important;
+        cursor: pointer;
+        touch-action: manipulation;
+    }
+
+    .karlabs-inline-submit-button:hover {
+        background: #15803d;
+    }
+
+    .karlabs-inline-submit-button:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+        background: #94a3b8;
+        border-color: #94a3b8;
+    }
+
+    .karlabs-pos-payment-shell.karlabs-inline-payment-ready .ns-payment-footer {
+        display: none !important;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1100px) {
+    .karlabs-payment-entry-professional,
+    .karlabs-payment-entry-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(16rem, 18rem) !important;
+    }
+
+    .karlabs-payment-shortcuts .ns-numpad-key span,
+    .karlabs-payment-shortcut-wide span {
+        font-size: 0.95rem !important;
+    }
+}
+
+/* KAR Labs POS v1.13.9 — Customer Account-inspired tablet calculator.
+   Restores one cohesive calculator block: 3x4 numpad, one vertical shortcut column,
+   and aligned Full Payment / Submit Payment actions that fill the available viewport. */
+@media (min-width: 768px) and (max-width: 1400px) and (max-height: 950px) {
+    .karlabs-payment-mode-standard {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        gap: 0.4rem !important;
+        padding: 0.4rem !important;
+        overflow: hidden !important;
+    }
+
+    .karlabs-payment-summary-section {
+        flex: 0 0 auto !important;
+        padding: 0 !important;
+    }
+
+    .karlabs-payment-stats-professional {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 0.35rem !important;
+    }
+
+    .karlabs-payment-mode-standard #details,
+    .karlabs-payment-mode-standard #discount,
+    .karlabs-payment-mode-standard #paid,
+    .karlabs-payment-mode-standard #change,
+    .karlabs-payment-mode-standard #screen {
+        min-height: 3rem !important;
+        height: 3rem !important;
+        padding: 0.4rem 0.6rem !important;
+        border-radius: 0.48rem !important;
+        font-size: 0.94rem !important;
+        line-height: 1.05 !important;
+    }
+
+    .karlabs-payment-mode-standard #screen {
+        grid-column: 1 / -1 !important;
+    }
+
+    .karlabs-payment-mode-standard #details span:first-child,
+    .karlabs-payment-mode-standard #discount span:first-child,
+    .karlabs-payment-mode-standard #paid span:first-child,
+    .karlabs-payment-mode-standard #change span:first-child,
+    .karlabs-payment-mode-standard #screen span:first-child {
+        font-size: 0.8rem !important;
+        font-weight: 600 !important;
+        white-space: nowrap !important;
+    }
+
+    .karlabs-payment-mode-standard #details span:last-child,
+    .karlabs-payment-mode-standard #discount span:last-child,
+    .karlabs-payment-mode-standard #paid span:last-child,
+    .karlabs-payment-mode-standard #change span:last-child,
+    .karlabs-payment-mode-standard #screen span:last-child {
+        min-width: 0 !important;
+        margin-left: 0.4rem !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        text-align: right !important;
+        font-size: 0.94rem !important;
+        font-weight: 700 !important;
+        white-space: nowrap !important;
+    }
+
+    .karlabs-payment-keypad-section {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .karlabs-account-style-calculator {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) clamp(9.5rem, 18vw, 12.5rem) !important;
+        grid-template-rows: minmax(0, 1fr) 3.15rem !important;
+        grid-template-areas:
+            "numpad shortcuts"
+            "full submit" !important;
+        gap: 0.42rem !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        align-items: stretch !important;
+    }
+
+    .karlabs-account-style-numpad {
+        grid-area: numpad !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        height: 100% !important;
+    }
+
+    .karlabs-account-style-numpad .karlabs-payment-numpad {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        grid-template-rows: repeat(4, minmax(2.75rem, 1fr)) !important;
+        gap: 0.36rem !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+    }
+
+    .karlabs-account-style-numpad .karlabs-payment-numpad > .ns-numpad-key {
+        min-width: 0 !important;
+        min-height: 2.75rem !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0.35rem !important;
+        border-radius: 0.48rem !important;
+        font-size: 0.9rem !important;
+        font-weight: 700 !important;
+        line-height: 1 !important;
+        touch-action: manipulation;
+    }
+
+    .karlabs-account-style-numpad .karlabs-payment-numpad > .ns-numpad-key span,
+    .karlabs-account-style-numpad .karlabs-payment-numpad > .ns-numpad-key i {
+        font-size: 0.9rem !important;
+        font-weight: 700 !important;
+    }
+
+    .karlabs-account-style-shortcuts {
+        grid-area: shortcuts !important;
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: repeat(5, minmax(2.75rem, 1fr)) !important;
+        gap: 0.36rem !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    .karlabs-account-shortcut-button {
+        min-width: 0 !important;
+        min-height: 2.75rem !important;
+        height: auto !important;
+        padding: 0.3rem 0.45rem !important;
+        border-radius: 0.48rem !important;
+        font-size: 0.82rem !important;
+        font-weight: 700 !important;
+        line-height: 1 !important;
+        overflow: hidden !important;
+        touch-action: manipulation;
+    }
+
+    .karlabs-account-shortcut-button span {
+        display: block !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+        font-size: 0.82rem !important;
+        font-weight: 700 !important;
+    }
+
+    .karlabs-account-action-button {
+        min-width: 0 !important;
+        min-height: 3.15rem !important;
+        height: 3.15rem !important;
+        margin: 0 !important;
+        padding: 0.42rem 0.65rem !important;
+        border-radius: 0.52rem !important;
+        gap: 0.38rem !important;
+        font-size: 0.86rem !important;
+        font-weight: 700 !important;
+        line-height: 1 !important;
+        touch-action: manipulation;
+    }
+
+    .karlabs-account-action-button span,
+    .karlabs-account-action-button i {
+        font-size: 0.86rem !important;
+    }
+
+    .karlabs-account-action-button.karlabs-full-payment-button {
+        grid-area: full !important;
+        grid-column: auto !important;
+        grid-row: auto !important;
+    }
+
+    .karlabs-account-action-button.karlabs-inline-submit-button {
+        grid-area: submit !important;
+        grid-column: auto !important;
+        grid-row: auto !important;
+        background: #16a34a !important;
+        border-color: #15803d !important;
+        color: #fff !important;
+    }
+
+    .karlabs-account-action-button.karlabs-inline-submit-button:disabled {
+        cursor: not-allowed !important;
+        opacity: 0.5 !important;
+        background: #94a3b8 !important;
+        border-color: #94a3b8 !important;
+    }
+
+    .karlabs-pos-payment-shell.karlabs-inline-payment-ready .ns-payment-footer {
+        display: none !important;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1050px) and (max-height: 850px) {
+    .karlabs-account-style-calculator {
+        grid-template-columns: minmax(0, 1fr) 9.5rem !important;
+        grid-template-rows: minmax(0, 1fr) 2.9rem !important;
+        gap: 0.32rem !important;
+    }
+
+    .karlabs-account-style-numpad .karlabs-payment-numpad,
+    .karlabs-account-style-shortcuts {
+        gap: 0.3rem !important;
+    }
+
+    .karlabs-account-style-numpad .karlabs-payment-numpad > .ns-numpad-key,
+    .karlabs-account-shortcut-button {
+        min-height: 2.5rem !important;
+    }
+
+    .karlabs-account-shortcut-button,
+    .karlabs-account-shortcut-button span {
+        font-size: 0.76rem !important;
+    }
+
+    .karlabs-account-action-button {
+        min-height: 2.9rem !important;
+        height: 2.9rem !important;
+        font-size: 0.8rem !important;
+    }
+
+    .karlabs-account-action-button span,
+    .karlabs-account-action-button i {
+        font-size: 0.8rem !important;
+    }
+}
+
+@media (min-width: 768px) and (max-height: 700px) {
+    .karlabs-payment-mode-standard {
+        gap: 0.3rem !important;
+        padding: 0.3rem !important;
+    }
+
+    .karlabs-payment-mode-standard #details,
+    .karlabs-payment-mode-standard #discount,
+    .karlabs-payment-mode-standard #paid,
+    .karlabs-payment-mode-standard #change,
+    .karlabs-payment-mode-standard #screen {
+        min-height: 2.65rem !important;
+        height: 2.65rem !important;
+        padding-block: 0.32rem !important;
+    }
+
+    .karlabs-account-style-calculator {
+        grid-template-rows: minmax(0, 1fr) 2.7rem !important;
+    }
+
+    .karlabs-account-style-numpad .karlabs-payment-numpad {
+        grid-template-rows: repeat(4, minmax(2.25rem, 1fr)) !important;
+    }
+
+    .karlabs-account-style-shortcuts {
+        grid-template-rows: repeat(5, minmax(2.25rem, 1fr)) !important;
+    }
+
+    .karlabs-account-style-numpad .karlabs-payment-numpad > .ns-numpad-key,
+    .karlabs-account-shortcut-button {
+        min-height: 2.25rem !important;
+    }
+
+    .karlabs-account-action-button {
+        min-height: 2.7rem !important;
+        height: 2.7rem !important;
+    }
+}
+
+/* KAR Labs POS v1.14.0 — Coffee Shop Product Modifier & Variant Workflow. */
+.karlabs-modifier-popup {
+    border-radius: 1rem;
+}
+
+.karlabs-modifier-body {
+    background: rgba(248, 250, 252, 0.72);
+}
+
+.karlabs-modifier-group {
+    padding: 0.85rem;
+    border: 1px solid rgba(148, 163, 184, 0.32);
+    border-radius: 0.8rem;
+    background: rgba(255, 255, 255, 0.88);
+}
+
+.karlabs-modifier-required {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.45rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background: rgba(22, 163, 74, 0.12);
+    color: #15803d;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.karlabs-modifier-option {
+    min-height: 3.35rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.15rem;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    border-radius: 0.65rem;
+    background: rgba(255, 255, 255, 0.94);
+    color: inherit;
+    text-align: left;
+    transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+    touch-action: manipulation;
+}
+
+.karlabs-modifier-option:hover,
+.karlabs-modifier-option:focus-visible {
+    border-color: rgba(22, 163, 74, 0.72);
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
+}
+
+.karlabs-modifier-option:active {
+    transform: scale(0.985);
+}
+
+.karlabs-modifier-option-active {
+    border-color: #16a34a !important;
+    background: rgba(22, 163, 74, 0.1) !important;
+    box-shadow: inset 0 0 0 1px #16a34a;
+}
+
+.karlabs-modifier-summary {
+    background: rgba(241, 245, 249, 0.86);
+}
+
+.karlabs-modifier-final-price {
+    margin-top: 0.5rem;
+    padding: 0.7rem;
+    border-radius: 0.65rem;
+    background: #052e1b;
+    color: #fff;
+}
+
+.karlabs-modifier-cancel,
+.karlabs-modifier-confirm {
+    min-height: 3rem;
+    border-radius: 0.65rem;
+    padding: 0.55rem 1rem;
+    font-weight: 700;
+    touch-action: manipulation;
+}
+
+.karlabs-modifier-cancel {
+    border: 1px solid rgba(148, 163, 184, 0.55);
+    background: rgba(255, 255, 255, 0.92);
+}
+
+.karlabs-modifier-confirm {
+    min-width: min(100%, 18rem);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid #15803d;
+    background: #16a34a;
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(22, 163, 74, 0.2);
+}
+
+.karlabs-modifier-confirm strong {
+    padding-left: 0.6rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.32);
+}
+
+.karlabs-cart-modifier-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem;
+    margin-top: 0.25rem;
+}
+
+.karlabs-cart-modifier-summary span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.35rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: 999px;
+    background: rgba(22, 163, 74, 0.1);
+    color: #166534;
+    font-size: 0.66rem;
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+.karlabs-cart-kitchen-note {
+    margin-top: 0.25rem;
+    color: #64748b;
+    font-size: 0.7rem;
+    line-height: 1.25;
+}
+
+.karlabs-thermal-item-modifiers {
+    display: block;
+    margin-top: 0.12rem;
+    padding-left: 0.35rem;
+    font-size: 0.68rem;
+    line-height: 1.25;
+    color: #444;
+}
+
+.karlabs-thermal-item-note {
+    display: block;
+    margin-top: 0.12rem;
+    padding-left: 0.35rem;
+    font-size: 0.68rem;
+    font-style: italic;
+    line-height: 1.25;
+    color: #555;
+}
+
+@media (min-width: 768px) and (max-height: 900px) {
+    .karlabs-modifier-popup {
+        max-height: 95vh;
+    }
+
+    .karlabs-modifier-popup .karlabs-modifier-group {
+        padding: 0.65rem;
+    }
+
+    .karlabs-modifier-popup .karlabs-modifier-option {
+        min-height: 2.85rem;
+        padding: 0.42rem 0.58rem;
+        font-size: 0.82rem;
+    }
+
+    .karlabs-modifier-popup textarea {
+        min-height: 4.25rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .karlabs-modifier-popup {
+        width: 96vw;
+        max-height: 96vh;
+        border-radius: 0.75rem;
+    }
+
+    .karlabs-modifier-confirm {
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+}
+
+
+/* KAR Labs POS v1.14.1 — Product Modifier & Variant Admin Builder. */
+.karlabs-product-modifier-admin-tab {
+    padding: 0.5rem;
+}
+
+.karlabs-modifier-builder {
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.72);
+    overflow: hidden;
+}
+
+.karlabs-modifier-builder-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.15rem 1.25rem;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.13), rgba(14, 165, 233, 0.08));
+    border-bottom: 1px solid rgba(148, 163, 184, 0.28);
+}
+
+.karlabs-modifier-builder-header h2 {
+    margin: 0.1rem 0 0.25rem;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.karlabs-modifier-builder-header p:not(.karlabs-modifier-builder-eyebrow) {
+    max-width: 46rem;
+    font-size: 0.86rem;
+    color: #64748b;
+}
+
+.karlabs-modifier-builder-eyebrow {
+    color: #059669;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.karlabs-modifier-builder-counter {
+    min-width: 5rem;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid rgba(16, 185, 129, 0.32);
+    border-radius: 0.8rem;
+    background: rgba(255, 255, 255, 0.82);
+    text-align: center;
+}
+
+.karlabs-modifier-builder-counter strong,
+.karlabs-modifier-builder-counter span {
+    display: block;
+}
+
+.karlabs-modifier-builder-counter strong {
+    color: #059669;
+    font-size: 1.35rem;
+    line-height: 1;
+}
+
+.karlabs-modifier-builder-counter span {
+    margin-top: 0.25rem;
+    color: #64748b;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.karlabs-modifier-builder-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.24);
+    background: rgba(248, 250, 252, 0.75);
+}
+
+.karlabs-modifier-builder-toolbar button,
+.karlabs-modifier-options-header button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 2.35rem;
+    padding: 0.42rem 0.7rem;
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    border-radius: 0.6rem;
+    background: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    transition: 0.16s ease;
+}
+
+.karlabs-modifier-builder-toolbar button:hover,
+.karlabs-modifier-options-header button:hover {
+    border-color: #10b981;
+    transform: translateY(-1px);
+}
+
+.karlabs-modifier-builder-primary {
+    border-color: #10b981 !important;
+    background: #0eaa61 !important;
+    color: #fff !important;
+}
+
+.karlabs-modifier-builder-danger {
+    margin-left: auto;
+    border-color: rgba(239, 68, 68, 0.4) !important;
+    color: #dc2626;
+}
+
+.karlabs-modifier-preset-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.karlabs-modifier-preset-list > span {
+    margin-right: 0.15rem;
+    color: #64748b;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.karlabs-modifier-preset-list button {
+    min-height: 1.95rem;
+    padding: 0.28rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+}
+
+.karlabs-modifier-builder-alert {
+    display: flex;
+    gap: 0.75rem;
+    margin: 0.9rem 1rem 0;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 0.75rem;
+    background: rgba(255, 247, 237, 0.88);
+    color: #92400e;
+    font-size: 0.78rem;
+}
+
+.karlabs-modifier-builder-alert i {
+    font-size: 1.15rem;
+}
+
+.karlabs-modifier-builder-alert ul {
+    margin-top: 0.3rem;
+    padding-left: 1rem;
+    list-style: disc;
+}
+
+.karlabs-modifier-builder-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 20rem;
+    padding: 2rem;
+    text-align: center;
+}
+
+.karlabs-modifier-builder-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.25rem;
+    height: 4.25rem;
+    margin-bottom: 0.85rem;
+    border-radius: 1.2rem;
+    background: rgba(16, 185, 129, 0.12);
+    color: #059669;
+    font-size: 2rem;
+}
+
+.karlabs-modifier-builder-empty h3 {
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.karlabs-modifier-builder-empty p {
+    max-width: 34rem;
+    margin: 0.35rem 0 1rem;
+    color: #64748b;
+    font-size: 0.82rem;
+}
+
+.karlabs-modifier-builder-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1rem;
+}
+
+.karlabs-modifier-admin-group {
+    border: 1px solid rgba(148, 163, 184, 0.34);
+    border-radius: 0.85rem;
+    background: #fff;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.045);
+    overflow: hidden;
+}
+
+.karlabs-modifier-admin-group-header {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.7rem 0.8rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.26);
+    background: rgba(248, 250, 252, 0.9);
+}
+
+.karlabs-modifier-admin-order {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    flex: 0 0 2rem;
+    border-radius: 0.55rem;
+    background: #0eaa61;
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.karlabs-modifier-admin-group-header strong,
+.karlabs-modifier-admin-group-header span {
+    display: block;
+}
+
+.karlabs-modifier-admin-group-header strong {
+    font-size: 0.9rem;
+}
+
+.karlabs-modifier-admin-group-header span {
+    overflow: hidden;
+    color: #64748b;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.68rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.karlabs-modifier-admin-actions,
+.karlabs-modifier-option-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.karlabs-modifier-admin-actions button,
+.karlabs-modifier-option-actions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid rgba(148, 163, 184, 0.42);
+    border-radius: 0.5rem;
+    background: #fff;
+}
+
+.karlabs-modifier-admin-actions button:disabled,
+.karlabs-modifier-option-actions button:disabled {
+    cursor: not-allowed;
+    opacity: 0.35;
+}
+
+.karlabs-modifier-admin-actions button.danger,
+.karlabs-modifier-option-actions button.danger {
+    border-color: rgba(239, 68, 68, 0.28);
+    color: #dc2626;
+}
+
+.karlabs-modifier-admin-group-body {
+    padding: 0.9rem;
+}
+
+.karlabs-modifier-admin-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(10rem, 0.75fr) minmax(13rem, 1fr);
+    gap: 0.65rem;
+}
+
+.karlabs-modifier-admin-field,
+.karlabs-modifier-limit-row label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.karlabs-modifier-admin-field > span,
+.karlabs-modifier-limit-row label > span {
+    color: #475569;
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+.karlabs-modifier-admin-field input,
+.karlabs-modifier-admin-field select,
+.karlabs-modifier-limit-row input,
+.karlabs-modifier-option-row > input,
+.karlabs-modifier-price-input {
+    width: 100%;
+    min-height: 2.45rem;
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    border-radius: 0.55rem;
+    background: #fff;
+    padding: 0.42rem 0.58rem;
+    outline: none;
+    font-size: 0.78rem;
+}
+
+.karlabs-modifier-admin-field input:focus,
+.karlabs-modifier-admin-field select:focus,
+.karlabs-modifier-limit-row input:focus,
+.karlabs-modifier-option-row > input:focus,
+.karlabs-modifier-price-input:focus-within {
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.11);
+}
+
+.karlabs-modifier-admin-switch-field {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 2.45rem;
+    margin-top: 1rem;
+    padding: 0.45rem 0.6rem;
+    border: 1px solid rgba(148, 163, 184, 0.36);
+    border-radius: 0.55rem;
+    background: rgba(248, 250, 252, 0.8);
+}
+
+.karlabs-modifier-admin-switch-field input {
+    width: 1.05rem;
+    height: 1.05rem;
+    accent-color: #10b981;
+}
+
+.karlabs-modifier-admin-switch-field strong,
+.karlabs-modifier-admin-switch-field small {
+    display: block;
+}
+
+.karlabs-modifier-admin-switch-field strong {
+    font-size: 0.74rem;
+}
+
+.karlabs-modifier-admin-switch-field small {
+    color: #64748b;
+    font-size: 0.64rem;
+}
+
+.karlabs-modifier-limit-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 8rem 8rem;
+    align-items: end;
+    gap: 0.65rem;
+    margin-top: 0.75rem;
+    padding: 0.65rem;
+    border-radius: 0.65rem;
+    background: rgba(241, 245, 249, 0.78);
+}
+
+.karlabs-modifier-limit-row > div strong,
+.karlabs-modifier-limit-row > div span {
+    display: block;
+}
+
+.karlabs-modifier-limit-row > div strong {
+    font-size: 0.76rem;
+}
+
+.karlabs-modifier-limit-row > div span {
+    margin-top: 0.2rem;
+    color: #64748b;
+    font-size: 0.66rem;
+}
+
+.karlabs-modifier-options-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.95rem;
+    margin-bottom: 0.55rem;
+}
+
+.karlabs-modifier-options-header strong,
+.karlabs-modifier-options-header span {
+    display: block;
+}
+
+.karlabs-modifier-options-header strong {
+    font-size: 0.82rem;
+}
+
+.karlabs-modifier-options-header span {
+    margin-top: 0.15rem;
+    color: #64748b;
+    font-size: 0.67rem;
+}
+
+.karlabs-modifier-option-table {
+    border: 1px solid rgba(148, 163, 184, 0.32);
+    border-radius: 0.65rem;
+    overflow: hidden;
+}
+
+.karlabs-modifier-option-table-head,
+.karlabs-modifier-option-row {
+    display: grid;
+    grid-template-columns: minmax(10rem, 1.2fr) minmax(8rem, 1fr) minmax(9rem, 0.75fr) 7rem 7.25rem;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.karlabs-modifier-option-table-head {
+    padding: 0.55rem 0.65rem;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 0.66rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.karlabs-modifier-option-row {
+    padding: 0.5rem 0.65rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.23);
+}
+
+.karlabs-modifier-price-input {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0 0.55rem;
+}
+
+.karlabs-modifier-price-input span {
+    color: #64748b;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.karlabs-modifier-price-input input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    outline: none;
+    font-size: 0.78rem;
+}
+
+.karlabs-modifier-default-control {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.karlabs-modifier-default-control input {
+    width: 1rem;
+    height: 1rem;
+    accent-color: #10b981;
+}
+
+.karlabs-modifier-builder-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.25);
+    background: #f8fafc;
+}
+
+.karlabs-modifier-builder-summary > div {
+    padding: 0.55rem 0.65rem;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    border-radius: 0.55rem;
+    background: #fff;
+}
+
+.karlabs-modifier-builder-summary span,
+.karlabs-modifier-builder-summary strong {
+    display: block;
+}
+
+.karlabs-modifier-builder-summary span {
+    color: #64748b;
+    font-size: 0.65rem;
+}
+
+.karlabs-modifier-builder-summary strong {
+    margin-top: 0.15rem;
+    font-size: 0.82rem;
+}
+
+.karlabs-modifier-builder-summary .is-valid {
+    border-color: rgba(16, 185, 129, 0.36);
+    background: rgba(236, 253, 245, 0.9);
+    color: #047857;
+}
+
+.karlabs-modifier-builder-summary .has-errors {
+    border-color: rgba(245, 158, 11, 0.38);
+    background: rgba(255, 247, 237, 0.95);
+    color: #92400e;
+}
+
+@media (max-width: 1100px) {
+    .karlabs-modifier-admin-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .karlabs-modifier-option-table {
+        overflow-x: auto;
+    }
+
+    .karlabs-modifier-option-table-head,
+    .karlabs-modifier-option-row {
+        min-width: 52rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .karlabs-modifier-builder-header,
+    .karlabs-modifier-builder-toolbar,
+    .karlabs-modifier-options-header {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .karlabs-modifier-builder-danger {
+        margin-left: 0;
+    }
+
+    .karlabs-modifier-admin-grid,
+    .karlabs-modifier-limit-row,
+    .karlabs-modifier-builder-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .karlabs-modifier-admin-switch-field {
+        margin-top: 0;
+    }
+}
+
+/* KAR Labs POS v1.14.2 — Modifier Preset Library & Bulk Assignment. */
+.karlabs-modifier-preset-header-button {
+    gap: 0.25rem;
+    margin-left: 0.25rem;
+    border-color: rgba(16, 185, 129, 0.35) !important;
+    background: rgba(16, 185, 129, 0.08);
+    color: #047857;
+    font-weight: 700;
+}
+
+.karlabs-modifier-preset-header-button:hover {
+    background: rgba(16, 185, 129, 0.16);
+}
+
+.karlabs-modifier-preset-selected-count {
+    min-width: 1.35rem;
+    height: 1.35rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.35rem;
+    border-radius: 999px;
+    background: #059669;
+    color: #fff;
+    font-size: 0.68rem;
+    line-height: 1;
+}
+
+.karlabs-modifier-preset-popup {
+    width: min(94vw, 1120px);
+    height: min(92vh, 820px);
+    border-radius: 1rem;
+    background: #f8fafc;
+}
+
+.karlabs-modifier-preset-popup-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.15rem;
+    background: linear-gradient(135deg, rgba(5, 150, 105, 0.14), rgba(14, 165, 233, 0.08));
+}
+
+.karlabs-modifier-preset-popup-header p {
+    margin: 0 0 0.15rem;
+    color: #047857;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.karlabs-modifier-preset-popup-header h2 {
+    margin: 0;
+    color: #172033;
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.karlabs-modifier-preset-popup-header span {
+    display: block;
+    margin-top: 0.2rem;
+    color: #64748b;
+    font-size: 0.82rem;
+}
+
+.karlabs-modifier-preset-loading {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    color: #64748b;
+}
+
+.karlabs-modifier-preset-popup-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.75fr);
+    gap: 0.85rem;
+    padding: 0.85rem;
+    overflow: hidden;
+}
+
+.karlabs-modifier-preset-library,
+.karlabs-modifier-preset-assignment {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0.9rem;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 0.85rem;
+    background: rgba(255, 255, 255, 0.92);
+}
+
+.karlabs-modifier-preset-section-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.karlabs-modifier-preset-section-heading h3 {
+    margin: 0;
+    color: #1e293b;
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+.karlabs-modifier-preset-section-heading p {
+    margin: 0.15rem 0 0;
+    color: #64748b;
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+
+.karlabs-modifier-preset-section-heading > span {
+    flex: none;
+    padding: 0.25rem 0.5rem;
+    border-radius: 999px;
+    background: #ecfdf5;
+    color: #047857;
+    font-size: 0.68rem;
+    font-weight: 800;
+}
+
+.karlabs-modifier-preset-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+}
+
+.karlabs-modifier-preset-card {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    min-height: 7rem;
+    padding: 0.75rem;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    border-radius: 0.75rem;
+    background: #fff;
+    text-align: left;
+    transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+}
+
+.karlabs-modifier-preset-card:hover {
+    transform: translateY(-1px);
+    border-color: rgba(16, 185, 129, 0.55);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+}
+
+.karlabs-modifier-preset-card.is-selected {
+    border-color: #10b981;
+    background: linear-gradient(145deg, #ffffff, #ecfdf5);
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.13);
+}
+
+.karlabs-modifier-preset-card-icon {
+    flex: 0 0 2.45rem;
+    width: 2.45rem;
+    height: 2.45rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.65rem;
+    background: #ecfdf5;
+    color: #047857;
+    font-size: 1.25rem;
+}
+
+.karlabs-modifier-preset-card-content {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.karlabs-modifier-preset-card-content strong {
+    color: #1e293b;
+    font-size: 0.82rem;
+    font-weight: 800;
+}
+
+.karlabs-modifier-preset-card-content small {
+    color: #64748b;
+    font-size: 0.7rem;
+    line-height: 1.35;
+}
+
+.karlabs-modifier-preset-meta {
+    margin-top: 0.15rem;
+    color: #047857;
+    font-size: 0.66rem;
+    font-weight: 800;
+}
+
+.karlabs-modifier-preset-check {
+    position: absolute;
+    top: 0.45rem;
+    right: 0.45rem;
+    color: #10b981;
+    font-size: 1rem;
+}
+
+.karlabs-modifier-preset-preview {
+    margin-top: 0.75rem;
+    padding: 0.75rem;
+    border-radius: 0.75rem;
+    background: #f8fafc;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.karlabs-modifier-preset-preview-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.55rem;
+}
+
+.karlabs-modifier-preset-preview-heading strong {
+    color: #1e293b;
+    font-size: 0.8rem;
+}
+
+.karlabs-modifier-preset-preview-heading span {
+    color: #64748b;
+    font-size: 0.66rem;
+}
+
+.karlabs-modifier-preset-preview-groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+}
+
+.karlabs-modifier-preset-preview-groups > div {
+    padding: 0.5rem;
+    border-radius: 0.55rem;
+    background: #fff;
+}
+
+.karlabs-modifier-preset-preview-groups strong,
+.karlabs-modifier-preset-preview-groups span {
+    display: block;
+}
+
+.karlabs-modifier-preset-preview-groups strong {
+    color: #334155;
+    font-size: 0.72rem;
+}
+
+.karlabs-modifier-preset-preview-groups span {
+    margin-top: 0.12rem;
+    color: #64748b;
+    font-size: 0.64rem;
+    line-height: 1.35;
+}
+
+.karlabs-modifier-target-list,
+.karlabs-modifier-strategy-list {
+    display: grid;
+    gap: 0.45rem;
+}
+
+.karlabs-modifier-target-list label,
+.karlabs-modifier-strategy-list label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    padding: 0.65rem;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    border-radius: 0.65rem;
+    background: #fff;
+    cursor: pointer;
+}
+
+.karlabs-modifier-target-list label.is-selected,
+.karlabs-modifier-strategy-list label.is-selected {
+    border-color: #10b981;
+    background: #ecfdf5;
+}
+
+.karlabs-modifier-target-list label[aria-disabled="true"] {
+    opacity: 0.58;
+    cursor: not-allowed;
+}
+
+.karlabs-modifier-target-list input,
+.karlabs-modifier-strategy-list input {
+    margin-top: 0.2rem;
+}
+
+.karlabs-modifier-target-list span,
+.karlabs-modifier-strategy-list span {
+    min-width: 0;
+}
+
+.karlabs-modifier-target-list strong,
+.karlabs-modifier-target-list small,
+.karlabs-modifier-strategy-list strong,
+.karlabs-modifier-strategy-list small {
+    display: block;
+}
+
+.karlabs-modifier-target-list strong,
+.karlabs-modifier-strategy-list strong {
+    color: #334155;
+    font-size: 0.75rem;
+}
+
+.karlabs-modifier-target-list small,
+.karlabs-modifier-strategy-list small {
+    margin-top: 0.12rem;
+    color: #64748b;
+    font-size: 0.66rem;
+    line-height: 1.35;
+}
+
+.karlabs-modifier-preset-field {
+    display: block;
+    margin-top: 0.65rem;
+}
+
+.karlabs-modifier-preset-field > span {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: #475569;
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+.karlabs-modifier-preset-field select {
+    width: 100%;
+    min-height: 2.55rem;
+    padding: 0.45rem 0.6rem;
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    border-radius: 0.55rem;
+    background: #fff;
+    color: #334155;
+    outline: none;
+}
+
+.karlabs-modifier-strategy-heading {
+    margin-top: 0.9rem;
+}
+
+.karlabs-modifier-preset-summary {
+    margin-top: 0.75rem;
+    padding: 0.7rem;
+    border-radius: 0.65rem;
+    background: linear-gradient(135deg, #064e3b, #047857);
+    color: #fff;
+}
+
+.karlabs-modifier-preset-summary span,
+.karlabs-modifier-preset-summary strong,
+.karlabs-modifier-preset-summary small {
+    display: block;
+}
+
+.karlabs-modifier-preset-summary span {
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.78;
+}
+
+.karlabs-modifier-preset-summary strong {
+    margin-top: 0.12rem;
+    font-size: 0.82rem;
+}
+
+.karlabs-modifier-preset-summary small {
+    margin-top: 0.12rem;
+    font-size: 0.68rem;
+    opacity: 0.85;
+}
+
+.karlabs-modifier-preset-confirmation {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    margin-top: 0.6rem;
+    color: #7c2d12;
+    font-size: 0.67rem;
+    line-height: 1.35;
+}
+
+.karlabs-modifier-preset-confirmation input {
+    margin-top: 0.15rem;
+}
+
+.karlabs-modifier-preset-popup-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.55rem;
+    padding: 0.7rem 0.85rem;
+    background: #fff;
+}
+
+.karlabs-modifier-preset-cancel,
+.karlabs-modifier-preset-apply {
+    min-height: 2.55rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+.karlabs-modifier-preset-cancel {
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    color: #475569;
+    background: #fff;
+}
+
+.karlabs-modifier-preset-apply {
+    min-width: 8.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border: 1px solid #059669;
+    color: #fff;
+    background: #059669;
+    box-shadow: 0 8px 20px rgba(5, 150, 105, 0.2);
+}
+
+.karlabs-modifier-preset-apply:disabled {
+    cursor: not-allowed;
+    opacity: 0.48;
+    box-shadow: none;
+}
+
+@media (max-width: 900px) {
+    .karlabs-modifier-preset-popup {
+        width: 96vw;
+        height: 95vh;
+    }
+
+    .karlabs-modifier-preset-popup-body {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+    }
+
+    .karlabs-modifier-preset-library,
+    .karlabs-modifier-preset-assignment {
+        overflow: visible;
+    }
+}
+
+@media (max-width: 640px) {
+    .karlabs-modifier-preset-grid,
+    .karlabs-modifier-preset-preview-groups {
+        grid-template-columns: 1fr;
+    }
+}

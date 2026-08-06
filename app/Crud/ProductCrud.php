@@ -17,6 +17,7 @@ use App\Models\User;
 use App\Services\CrudEntry;
 use App\Services\CrudService;
 use App\Services\Helper;
+use App\Services\ProductModifierService;
 use App\Services\TaxService;
 use Illuminate\Http\Request;
 use Modules\BulkEditor\Classes\BulkEditor;
@@ -403,6 +404,16 @@ class ProductCrud extends CrudService
                                 ],
                             ],
                         ],
+                        'modifiers' => [
+                            'label' => __( 'Modifiers & Variants' ),
+                            'fields' => [
+                                [
+                                    'type' => 'hidden',
+                                    'name' => 'modifier_groups',
+                                    'value' => $entry->modifier_groups ?? [],
+                                ],
+                            ],
+                        ],
                         'groups' => [
                             'label' => __( 'Groups' ),
                             'fields' => [
@@ -620,7 +631,7 @@ class ProductCrud extends CrudService
      */
     public function filterPostInputs( $inputs )
     {
-        return $inputs;
+        return $this->normalizeModifierInputs( $inputs );
     }
 
     /**
@@ -631,6 +642,18 @@ class ProductCrud extends CrudService
      */
     public function filterPutInputs( $inputs, Product $entry )
     {
+        return $this->normalizeModifierInputs( $inputs );
+    }
+
+    /**
+     * Normalize the nested modifier builder payload before ProductService fills the model.
+     */
+    private function normalizeModifierInputs( array $inputs ): array
+    {
+        $inputs['modifier_groups'] = ProductModifierService::normalizeConfiguration(
+            $inputs['modifier_groups'] ?? []
+        );
+
         return $inputs;
     }
 
@@ -867,6 +890,16 @@ class ProductCrud extends CrudService
             'create' => ns()->url( 'dashboard/' . 'products/create' ),
             'edit' => ns()->url( 'dashboard/' . 'products/edit/' ),
         ];
+    }
+
+    /**
+     * Get Header Buttons
+     *
+     * @return array<int, string>
+     */
+    public function getHeaderButtons(): array
+    {
+        return [ 'nsProductModifierPresetButton' ];
     }
 
     /**

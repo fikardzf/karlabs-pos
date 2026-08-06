@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Notification;
 use App\Services\ModulesService;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Http\UploadedFile;
@@ -12,6 +13,29 @@ use Tests\Traits\WithAuthentication;
 class UploadModuleTest extends TestCase
 {
     use WithAuthentication, WithFaker;
+
+    private ?string $generatedModuleNamespace = null;
+
+    protected function tearDown(): void
+    {
+        try {
+            if ( $this->generatedModuleNamespace !== null ) {
+                /** @var ModulesService $moduleService */
+                $moduleService = app()->make( ModulesService::class );
+                $moduleService->load();
+
+                if ( $moduleService->get( $this->generatedModuleNamespace ) ) {
+                    $moduleService->delete( $this->generatedModuleNamespace );
+                }
+
+                Notification::query()
+                    ->where( 'identifier', 'symlink-' . strtolower( $this->generatedModuleNamespace ) )
+                    ->delete();
+            }
+        } finally {
+            parent::tearDown();
+        }
+    }
 
     /**
      * A basic feature test example.
@@ -38,6 +62,7 @@ class UploadModuleTest extends TestCase
             'version' => '1.0',
         ];
 
+        $this->generatedModuleNamespace = $config['namespace'];
         $moduleService->generateModule( $config );
 
         /**
@@ -71,8 +96,6 @@ class UploadModuleTest extends TestCase
          * module description is by default in english.
          */
         $this->assertTrue( $module[ 'description' ][ 'en' ] === $config[ 'description' ], 'The force created module wasn\'t effective' );
-
-        return;
 
         /**
          * Step 5 : We'll delete the generated module

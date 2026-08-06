@@ -67,7 +67,7 @@
                         </div>
                         <div class="card-body ns-tab-item">
                             <div class="rounded shadow p-2">
-                                <div class="-mx-4 flex flex-wrap" v-if="! [ 'images', 'units', 'groups' ].includes( getActiveTabKey( variation.tabs ) )">
+                                <div class="-mx-4 flex flex-wrap" v-if="! [ 'images', 'units', 'groups', 'modifiers' ].includes( getActiveTabKey( variation.tabs ) )">
                                     <template v-for="( field, index ) of getActiveTab( variation.tabs ).fields" :key="index">
                                         <div class="flex flex-col px-4 w-full md:w-1/2 lg:w-1/3">
                                             <ns-field @saved="handleSaved( $event, getActiveTabKey( variation.tabs ), variation_index, field )" :field="field"></ns-field>
@@ -101,6 +101,13 @@
                                     <ns-product-group
                                         @update="setProducts( $event, variation.tabs )"
                                         :fields="getActiveTab( variation.tabs ).fields"></ns-product-group>
+                                </div>
+                                <div v-if="getActiveTabKey( variation.tabs ) === 'modifiers'" class="karlabs-product-modifier-admin-tab">
+                                    <ns-product-modifier-builder
+                                        :model-value="getModifierGroups( variation.tabs )"
+                                        @update:model-value="setModifierGroups( $event, variation.tabs )"
+                                        @validity="handleModifierValidity( $event )"
+                                    ></ns-product-modifier-builder>
                                 </div>
                                 <div class="-mx-4 flex flex-wrap" v-if="getActiveTabKey( variation.tabs ) === 'units'">
                                     <div class="px-4 w-full md:w-1/2 lg:w-1/3">
@@ -176,6 +183,7 @@ import { nsSnackBar, nsHttpClient } from '~/bootstrap';
 import nsPosConfirmPopupVue from '~/popups/ns-pos-confirm-popup.vue';
 import { __ } from '~/libraries/lang';
 import nsProductGroup from './ns-product-group.vue';
+import nsProductModifierBuilder from '~/pages/dashboard/products/ns-product-modifier-builder.vue';
 import { nsCurrency } from '~/filters/currency';
 import { reactive } from "vue";
 import NsCrudForm from '~/components/ns-crud-form.vue';
@@ -185,7 +193,8 @@ declare const Popup, nsSnackbar, nsComponents, nsHooks;
 
 export default {
     components: {
-        nsProductGroup
+        nsProductGroup,
+        nsProductModifierBuilder,
     },
     data: () => {
         return {
@@ -199,6 +208,8 @@ export default {
             hasLoaded: false,
             hasError: false,
             isWatching: false,
+            modifierBuilderValid: true,
+            modifierBuilderIssues: [],
         }
     },
     watch: {
@@ -316,6 +327,43 @@ export default {
     methods: {
         __,
         nsCurrency,
+        getModifierField( tabs ) {
+            const tab = tabs[ 'modifiers' ];
+
+            if ( ! tab || ! Array.isArray( tab.fields ) ) {
+                return null;
+            }
+
+            return tab.fields.find( field => field.name === 'modifier_groups' ) || null;
+        },
+        getModifierGroups( tabs ) {
+            const field = this.getModifierField( tabs );
+
+            if ( ! field ) {
+                return [];
+            }
+
+            if ( typeof field.value === 'string' ) {
+                try {
+                    return JSON.parse( field.value || '[]' );
+                } catch ( error ) {
+                    return [];
+                }
+            }
+
+            return Array.isArray( field.value ) ? field.value : [];
+        },
+        setModifierGroups( groups, tabs ) {
+            const field = this.getModifierField( tabs );
+
+            if ( field ) {
+                field.value = groups;
+            }
+        },
+        handleModifierValidity( event ) {
+            this.modifierBuilderValid = Boolean( event?.valid );
+            this.modifierBuilderIssues = Array.isArray( event?.issues ) ? event.issues : [];
+        },
         handleUnitGroupFieldChanged( event, group ) {
             if ( event.name === 'unit_id' ) {
                 group.label     =   this.getFirstSelectedUnit( group.fields );
@@ -535,6 +583,12 @@ export default {
             }
         },
         submit() {
+            if ( ! this.modifierBuilderValid ) {
+                return nsSnackBar.error(
+                    this.modifierBuilderIssues[0] || __( 'Review the modifier configuration before saving this product.' )
+                );
+            }
+
             let formValidGlobally   =   true;
             this.formValidation.validateFields([ this.form.main ]);
 

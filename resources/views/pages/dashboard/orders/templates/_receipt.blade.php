@@ -50,6 +50,18 @@ $receiptDate        =   $order->created_at instanceof \Carbon\CarbonInterface ? 
                                 @if ( ns()->option->get( 'ns_invoice_show_product_unit', 'yes' ) !== 'no' )
                                     <span class="karlabs-thermal-item-unit">{{ $product->unit->name }}</span>
                                 @endif
+                                @php
+                                    $modifierLabels = collect( $product->modifiers ?? [] )
+                                        ->groupBy( 'group_label' )
+                                        ->map( fn ( $items, $group ) => $group . ': ' . $items->pluck( 'option_label' )->implode( ', ' ) )
+                                        ->values();
+                                @endphp
+                                @if ( $modifierLabels->isNotEmpty() )
+                                    <span class="karlabs-thermal-item-modifiers">{{ $modifierLabels->implode( ' • ' ) }}</span>
+                                @endif
+                                @if ( filled( $product->kitchen_note ) )
+                                    <span class="karlabs-thermal-item-note">{{ __( 'Note' ) }}: {{ $product->kitchen_note }}</span>
+                                @endif
                             </td>
                             <td class="text-right whitespace-nowrap">{{ ns()->currency->define( $product->total_price ) }}</td>
                         </tr>

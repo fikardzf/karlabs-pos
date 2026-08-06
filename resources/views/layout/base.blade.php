@@ -23,7 +23,7 @@ if ( Auth::check() && Auth::user()->attribute instanceof UserAttribute ) {
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset( 'favicon-32x32.png' ) }}">
     <link rel="icon" type="image/png" sizes="16x16" href="{{ asset( 'favicon-16x16.png' ) }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset( 'apple-touch-icon.png' ) }}">
-    <title>{!! $title ?? __( 'Unnamed Page' ) !!}</title>
+    <title>KAR Labs POS</title>
     @include( 'layout._header-injection' )
     @vite([
         'resources/scss/line-awesome/1.3.0/scss/line-awesome.scss',

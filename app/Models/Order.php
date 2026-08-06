@@ -274,7 +274,7 @@ class Order extends NsModel
                 extract( $values );
 
                 $keys = array_keys( $combinaison );
-                $stringified = Hook::filter( 'ns-products-combinaison-identifier', $product_id . '-' . $order_id . '-' . $discount . '-' . $product_category_id . '-' . $status, $product );
+                $stringified = Hook::filter( 'ns-products-combinaison-identifier', $product_id . '-' . $order_id . '-' . $discount . '-' . $product_category_id . '-' . $status . '-' . ( $product->modifier_signature ?? '' ), $product );
                 $combinaisonAttributes = Hook::filter( 'ns-products-combinaison-attributes', [
                     'quantity',
                     'total_price_net',

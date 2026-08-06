@@ -44,6 +44,7 @@ import nsTabs               from  './ns-tabs.vue';
 import nsTabsItem           from  './ns-tabs-item.vue';
 import nsTextarea           from  './ns-textarea.vue';
 import nsReorderButton      from  './ns-reorder-button.vue';
+import nsProductModifierPresetButton from './ns-product-modifier-preset-button.vue';
 
 export { 
     nsMenu, 
@@ -79,6 +80,7 @@ export {
     nsSelectAudio, 
     nsAvatar, 
     nsReorderButton,
+    nsProductModifierPresetButton,
     nsDaterangePicker,
     nsNotice, 
     nsPaginate, 

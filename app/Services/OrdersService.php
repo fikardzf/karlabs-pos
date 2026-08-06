@@ -70,7 +70,8 @@ class OrdersService
         protected Options $optionsService,
         protected TaxService $taxService,
         protected ReportService $reportService,
-        protected MathService $mathService
+        protected MathService $mathService,
+        protected ProductModifierService $productModifierService
     ) {
         // ...
     }
@@ -1091,6 +1092,11 @@ class OrdersService
 
             $orderProduct->unit_quantity_id = $product[ 'unit_quantity_id' ];
             $orderProduct->unit_name = $product[ 'unit_name' ] ?? $unit->name;
+            $orderProduct->modifiers = $product[ 'modifiers' ] ?? null;
+            $orderProduct->modifier_signature = $product[ 'modifier_signature' ] ?? null;
+            $orderProduct->modifier_total = $product[ 'modifier_total' ] ?? 0;
+            $orderProduct->base_unit_price = $product[ 'base_unit_price' ] ?? 0;
+            $orderProduct->kitchen_note = $product[ 'kitchen_note' ] ?? null;
             $orderProduct->unit_id = $product[ 'unit_id' ];
             $orderProduct->mode = $product[ 'mode' ] ?? 'normal';
             $orderProduct->product_type = $product[ 'product_type' ] ?? 'product';
@@ -1240,6 +1246,14 @@ class OrdersService
                 } );
 
                 $productUnitQuantity = ProductUnitQuantity::findOrFail( $orderProduct[ 'unit_quantity_id' ] );
+            }
+
+            if ( $product instanceof Product && $productUnitQuantity instanceof ProductUnitQuantity ) {
+                $orderProduct = $this->productModifierService->normalizeOrderProduct(
+                    product: $product,
+                    unitQuantity: $productUnitQuantity,
+                    rawProduct: $orderProduct
+                );
             }
 
             $orderProduct = $this->__buildOrderProduct(
@@ -2506,7 +2520,7 @@ class OrdersService
             'dinein' => [
                 'identifier' => 'dinein',
                 'label' => __( 'Dine In' ),
-                'icon' => '/images/warung-atap/dine-in-v2.jpg',
+                'icon' => '/images/warung-atap/dine-in-v3.png',
                 'selected' => false,
             ],
         ] );

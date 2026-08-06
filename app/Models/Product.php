@@ -24,6 +24,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  * @property string   $barcode_type
  * @property string   $sku
  * @property string   $description
+ * @property array|null $modifier_groups
  * @property int      $thumbnail_id
  * @property int      $category_id
  * @property int      $parent_id
@@ -83,6 +84,7 @@ class Product extends NsModel
     protected $casts = [
         'accurate_tracking' => 'boolean',
         'auto_cogs' => 'boolean',
+        'modifier_groups' => 'array',
     ];
 
     protected $dispatchesEvents = [

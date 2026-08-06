@@ -1,5 +1,6 @@
 import { Product } from "./product";
 import { ProductUnitQuantity } from "./product-unit-quantity";
+import { ProductModifierSelection } from "./product-modifier";
 
 export interface OrderProduct extends Product {
     tax_value: number;
@@ -18,5 +19,10 @@ export interface OrderProduct extends Product {
     rate?: number;
     quantity: number;
     product?: Product;
-    $quantities?: () => ProductUnitQuantity
+    $quantities?: () => ProductUnitQuantity;
+    modifiers?: ProductModifierSelection[];
+    modifier_total?: number;
+    modifier_signature?: string;
+    base_unit_price?: number;
+    kitchen_note?: string | null;
 }

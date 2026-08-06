@@ -717,7 +717,13 @@ class ProductService
          */
         extract( $data );
 
-        if ( ! in_array( $field, [ 'units', 'images', 'groups' ] ) && ! is_array( $value ) ) {
+        if ( $field === 'modifier_groups' ) {
+            if ( is_string( $value ) ) {
+                $value = json_decode( $value, true ) ?: [];
+            }
+
+            $product->modifier_groups = is_array( $value ) ? array_values( $value ) : [];
+        } elseif ( ! in_array( $field, [ 'units', 'images', 'groups' ] ) && ! is_array( $value ) ) {
             $product->$field = $value;
         } elseif ( $field === 'units' ) {
             $product->unit_group = $fields[ 'units' ][ 'unit_group' ];

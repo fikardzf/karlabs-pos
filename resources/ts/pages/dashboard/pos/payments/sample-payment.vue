@@ -1,58 +1,72 @@
 <template>
-    <div class="h-full w-full py-2 karlabs-pos-payment-method">
-        <div class="px-2 pb-2" v-if="order">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
-                <div id="details" class="h-16 flex justify-between items-center border elevation-surface info text-xl md:text-3xl p-2 karlabs-payment-stat-card karlabs-payment-stat-total">
-                    <span>{{ __( 'Total' ) }} : </span>
+    <div class="h-full w-full karlabs-pos-payment-method karlabs-payment-mode-standard">
+        <div class="karlabs-payment-summary-section" v-if="order">
+            <div class="grid grid-cols-2 karlabs-payment-stats-grid karlabs-payment-stats-professional">
+                <div id="details" class="flex justify-between items-center border elevation-surface info karlabs-payment-stat-card karlabs-payment-stat-total">
+                    <span>{{ __( 'Total' ) }} :</span>
                     <span>{{ nsCurrency( order.total ) }}</span>
                 </div>
-                <div id="discount" @click="toggleDiscount()" class="cursor-pointer h-16 flex justify-between items-center border elevation-surface error text-xl md:text-3xl p-2 karlabs-payment-stat-card karlabs-payment-stat-discount">
-                    <span>{{ __( 'Discount' ) }} : </span>
+                <div id="discount" @click="toggleDiscount()" class="cursor-pointer flex justify-between items-center border elevation-surface error karlabs-payment-stat-card karlabs-payment-stat-discount">
+                    <span>{{ __( 'Discount' ) }} :</span>
                     <span>{{ nsCurrency( order.discount ) }}</span>
                 </div>
-                <div id="paid" class="h-16 flex justify-between items-center border elevation-surface success text-xl md:text-3xl p-2 karlabs-payment-stat-card karlabs-payment-stat-paid">
-                    <span>{{ __( 'Paid' ) }} : </span>
+                <div id="paid" class="flex justify-between items-center border elevation-surface success karlabs-payment-stat-card karlabs-payment-stat-paid">
+                    <span>{{ __( 'Paid' ) }} :</span>
                     <span>{{ nsCurrency( order.tendered ) }}</span>
                 </div>
-                <div id="change" class="h-16 flex justify-between items-center border elevation-surface warning text-xl md:text-3xl p-2 karlabs-payment-stat-card karlabs-payment-stat-change">
-                    <span>{{ __( 'Change' ) }} : </span>
+                <div id="change" class="flex justify-between items-center border elevation-surface warning karlabs-payment-stat-card karlabs-payment-stat-change">
+                    <span>{{ __( 'Change' ) }} :</span>
                     <span>{{ nsCurrency( order.change ) }}</span>
                 </div>
-                <div id="screen" class="md:col-span-2 h-16 flex justify-between items-center elevation-surface border text-xl md:text-3xl p-2 karlabs-payment-stat-card karlabs-payment-stat-screen">
-                    <span>{{ __( 'Screen' ) }} : </span>
+                <div id="screen" class="col-span-2 flex justify-between items-center elevation-surface border karlabs-payment-stat-card karlabs-payment-stat-screen">
+                    <span>{{ __( 'Screen' ) }} :</span>
                     <span>{{ nsCurrency( backValue / number ) }}</span>
                 </div>
             </div>
         </div>
-        <div class="px-2 pb-2">
-            <div class="-mx-2 flex flex-wrap">
-                <div class="pl-2 pr-1 flex-auto">
-                    <div id="numpad" class="grid grid-flow-row grid-cols-3 gap-2 grid-rows-3" style="padding: 1px">
+
+        <div class="karlabs-payment-keypad-section">
+            <div class="karlabs-account-style-calculator">
+                <div class="karlabs-account-style-numpad">
+                    <div id="numpad" class="karlabs-payment-numpad">
                         <div
                             @click="inputValue( key )"
                             :key="index"
                             v-for="(key,index) of keys"
-                            style="margin:-1px;"
-                            class="ns-numpad-key karlabs-amount-shortcut text-2xl border h-16 flex items-center justify-center cursor-pointer">
+                            class="ns-numpad-key karlabs-amount-shortcut border flex items-center justify-center cursor-pointer">
                             <span v-if="key.value !== undefined">{{ key.value }}</span>
                             <i v-if="key.icon" class="las" :class="key.icon"></i>
                         </div>
-                        <div
-                            @click="makeFullPayment()"
-                            class="hover:bg-green-500 col-span-3 bg-success-secondary border-success-tertiary text-2xl text-white border h-16 flex items-center justify-center cursor-pointer">
-                            {{ __( 'Full Payment' ) }}</div>
                     </div>
                 </div>
-                <div class="w-full md:w-72 pr-2 pl-1">
-                    <div class="grid grid-cols-2 md:grid-cols-1 gap-2">
-                        <div
-                            v-for="(amount, index) of amountShortcuts" :key="index"
-                            @click="increaseBy({ value : amount })"
-                            class="ns-numpad-key karlabs-amount-shortcut text-2xl border h-16 flex items-center justify-center cursor-pointer">
-                            <span>{{ nsCurrency( amount ) }}</span>
-                        </div>
-                    </div>
+
+                <div class="karlabs-account-style-shortcuts">
+                    <button
+                        v-for="(amount, index) of amountShortcuts"
+                        :key="index"
+                        type="button"
+                        @click="increaseBy({ value : amount })"
+                        class="ns-numpad-key karlabs-account-shortcut-button border flex items-center justify-center cursor-pointer">
+                        <span>{{ formatShortcutAmount( amount ) }}</span>
+                    </button>
                 </div>
+
+                <button
+                    type="button"
+                    @click="makeFullPayment()"
+                    class="karlabs-account-action-button karlabs-full-payment-button bg-success-secondary border-success-tertiary text-white border flex items-center justify-center cursor-pointer">
+                    <i class="las la-coins"></i>
+                    <span>{{ __( 'Full Payment' ) }}</span>
+                </button>
+
+                <button
+                    type="button"
+                    @click="$emit( 'submit' )"
+                    :disabled="order.tendered < order.total"
+                    class="karlabs-account-action-button karlabs-inline-submit-button border flex items-center justify-center">
+                    <i class="las la-cash-register"></i>
+                    <span>{{ __( 'Submit Payment' ) }}</span>
+                </button>
             </div>
         </div>
     </div>
@@ -68,6 +82,7 @@ import { nsCurrency } from '~/filters/currency';
 export default {
     name: 'sample-payment',
     props: [ 'label', 'identifier' ],
+    emits: [ 'submit' ],
     data() {
         return {
             backValue: '0',
@@ -155,6 +170,12 @@ export default {
     methods: {
         __,
         nsCurrency,
+        formatShortcutAmount( amount ) {
+            return Number( amount || 0 ).toLocaleString( 'id-ID', {
+                maximumFractionDigits: 0,
+                minimumFractionDigits: 0,
+            } );
+        },
         toggleDiscount() {
             if ( this.settings.cart_discount !== undefined && this.settings.cart_discount === true ) {
                 Popup.show( nsPosDiscountPopupVue, {

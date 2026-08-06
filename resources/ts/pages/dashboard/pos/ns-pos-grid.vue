@@ -96,7 +96,7 @@
             <div id="grid-items" class="overflow-y-auto h-full flex-col flex karlabs-pos-grid-items">
                 <div v-if="hasCategories" class="grid grid-cols-4 sm:grid-cols-4 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5">
                     <div @click="loadCategories( category )" @keydown.enter.prevent="loadCategories( category )" @keydown.space.prevent="loadCategories( category )" role="button" tabindex="0" :aria-label="__( 'Open category' ) + ': ' + category.name" v-for="category of categories" :key="category.id" 
-                        class="cell-item karlabs-pos-product-card w-full h-32 sm:h-36 cursor-pointer border flex flex-col items-center overflow-hidden">
+                        class="cell-item karlabs-pos-product-card karlabs-pos-category-card w-full h-32 sm:h-36 cursor-pointer border flex flex-col items-center overflow-hidden">
                         <div class="w-full flex-1 flex items-center justify-center overflow-hidden p-2 sm:p-3">
                             <img v-if="category.preview_url" :src="category.preview_url" class="object-contain h-full w-full" :alt="category.name">
                             <i class="las la-image text-6xl" v-if="! category.preview_url"></i>
@@ -118,7 +118,7 @@
 
                 <div  v-if="! hasCategories" class="grid grid-cols-4 sm:grid-cols-4 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5">
                     <div @click="addToTheCart( product )" @keydown.enter.prevent="addToTheCart( product )" @keydown.space.prevent="addToTheCart( product )" role="button" tabindex="0" :aria-label="__( 'Add product to cart' ) + ': ' + product.name" v-for="product of products" :key="product.id" 
-                        class="cell-item karlabs-pos-product-card w-full h-36 sm:h-40 cursor-pointer border flex flex-col items-center overflow-hidden">
+                        class="cell-item karlabs-pos-product-card karlabs-pos-menu-card relative w-full h-36 sm:h-40 cursor-pointer border flex flex-col items-center overflow-hidden">
                         <div class="w-full flex-1 flex items-center justify-center overflow-hidden p-2 sm:p-3">
                             <img v-if="product.galleries && product.galleries.filter( i => i.featured ).length > 0" :src="product.galleries.filter( i => i.featured )[0].url" class="object-contain h-full w-full" :alt="product.name"/>
                             <img v-else-if="hasNoFeatured( product )" :src="product.galleries[0].url" class="object-contain h-full w-full" :alt="product.name"/>
@@ -431,6 +431,8 @@ export default {
                             }
 
                             product.name                    =   result.product.name;
+                            product.sku                     =   result.product.sku;
+                            product.modifier_groups         =   result.product.modifier_groups;
                             product.id                      =   result.product.id;
                             product.product_type            =   result.product.product_type;
                             product.rate                    =   result.product.rate;

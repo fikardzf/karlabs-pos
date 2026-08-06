@@ -1,5 +1,6 @@
 import { ProductQuantityPromise } from "./pages/dashboard/pos/queues/products/product-quantity";
 import { ProductUnitPromise } from "./pages/dashboard/pos/queues/products/product-unit";
+import { ProductModifierPromise } from "./pages/dashboard/pos/queues/products/product-modifier";
 import { CustomerQueue } from "./pages/dashboard/pos/queues/order/customer-queue";
 import { PaymentQueue } from "./pages/dashboard/pos/queues/order/payment-queue";
 import { ProductsQueue } from "./pages/dashboard/pos/queues/order/products-queue";
@@ -1651,6 +1652,7 @@ export class POS {
      */
     addToCartQueue = [
         ProductUnitPromise,
+        ProductModifierPromise,
         ProductQuantityPromise
     ];
 
@@ -1673,6 +1675,8 @@ export class POS {
         let cartProduct: OrderProduct = {
             product_id: product.id || 0,
             name: product.name,
+            sku: product.sku,
+            modifier_groups: product.modifier_groups,
             discount_type: 'percentage',
             discount: 0,
             discount_percentage: 0,
@@ -1765,7 +1769,8 @@ export class POS {
                     product.product_id === cartProduct.product_id &&
                     product.tax_group_id === cartProduct.tax_group_id &&
                     product.unit_id === cartProduct.unit_id &&
-                    product.unit_quantity_id === cartProduct.unit_quantity_id
+                    product.unit_quantity_id === cartProduct.unit_quantity_id &&
+                    ( product.modifier_signature || '' ) === ( cartProduct.modifier_signature || '' )
                 );
             });
 

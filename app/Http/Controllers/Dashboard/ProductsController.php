@@ -29,6 +29,7 @@ use App\Models\ScaleRange;
 use App\Models\Unit;
 use App\Services\DateService;
 use App\Services\Helper;
+use App\Services\ProductModifierService;
 use App\Services\ProductService;
 use Exception;
 use Illuminate\Http\Request;
@@ -39,9 +40,46 @@ class ProductsController extends DashboardController
 {
     public function __construct(
         protected ProductService $productService,
-        protected DateService $dateService
+        protected DateService $dateService,
+        protected ProductModifierService $productModifierService
     ) {
         // ...
+    }
+
+    /**
+     * Return the built-in product modifier preset library.
+     */
+    public function getModifierPresets(): array
+    {
+        return [
+            'status' => 'success',
+            'data' => [
+                'presets' => $this->productModifierService->getPresetLibrary(),
+            ],
+        ];
+    }
+
+    /**
+     * Apply a modifier preset to selected products, one category, or all products.
+     */
+    public function bulkAssignModifierPreset( Request $request ): array
+    {
+        $validated = $request->validate( [
+            'preset' => [ 'required', 'string', 'max:120' ],
+            'target' => [ 'required', 'in:selected,category,all' ],
+            'strategy' => [ 'nullable', 'in:replace,merge' ],
+            'product_ids' => [ 'nullable', 'array', 'max:1000' ],
+            'product_ids.*' => [ 'integer', 'min:1' ],
+            'category_id' => [ 'nullable', 'integer', 'min:1' ],
+        ] );
+
+        return $this->productModifierService->bulkAssignPreset(
+            presetIdentifier: $validated['preset'],
+            target: $validated['target'],
+            productIds: $validated['product_ids'] ?? [],
+            categoryId: isset( $validated['category_id'] ) ? (int) $validated['category_id'] : null,
+            strategy: $validated['strategy'] ?? 'replace'
+        );
     }
 
     public function saveProduct( Request $request )

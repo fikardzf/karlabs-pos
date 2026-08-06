@@ -18,6 +18,8 @@ class WarungAtapMenuSeeder extends Seeder
 {
     private const DATASET_PATH = 'database/data/warung-atap-menu.json';
 
+    private const MODIFIER_DATASET_PATH = 'database/data/warung-atap-modifiers.json';
+
     /**
      * Seed the complete Warung Atap testing menu.
      *
@@ -27,10 +29,11 @@ class WarungAtapMenuSeeder extends Seeder
     public function run(): void
     {
         $dataset = $this->loadDataset();
+        $modifierPresets = $this->loadModifierPresets();
         $authorId = $this->resolveAuthorId();
         [ $unitGroup, $unit ] = $this->resolveSellingUnit( $authorId );
 
-        DB::transaction( function () use ( $dataset, $authorId, $unitGroup, $unit ) {
+        DB::transaction( function () use ( $dataset, $modifierPresets, $authorId, $unitGroup, $unit ) {
             foreach ( $dataset['categories'] as $categoryIndex => $categoryData ) {
                 $category = ProductCategory::updateOrCreate(
                     [ 'name' => $categoryData['name'] ],
@@ -49,6 +52,7 @@ class WarungAtapMenuSeeder extends Seeder
                     $sku = sprintf( 'WA-%s-%s', $categoryData['code'], $sequence );
                     $barcode = sprintf( 'WARUNG-ATAP-%s-%s', $categoryData['code'], $sequence );
                     $price = (float) $item['price'];
+                    $image = (string) ( $item['image'] ?? $categoryData['image'] );
 
                     $product = Product::updateOrCreate(
                         [ 'sku' => $sku ],
@@ -65,6 +69,7 @@ class WarungAtapMenuSeeder extends Seeder
                                 $categoryData['name'],
                                 number_format( $price, 0, ',', '.' )
                             ),
+                            'modifier_groups' => $modifierPresets[ $sku ]['groups'] ?? null,
                             'category_id' => $category->id,
                             'unit_group' => $unitGroup->id,
                             'tax_type' => null,
@@ -81,19 +86,19 @@ class WarungAtapMenuSeeder extends Seeder
                         ]
                     );
 
-                    ProductGallery::updateOrCreate(
-                        [
-                            'product_id' => $product->id,
-                            'name' => 'Warung Atap category artwork',
-                        ],
-                        [
-                            'media_id' => null,
-                            'url' => $categoryData['image'],
-                            'order' => 0,
-                            'featured' => true,
-                            'author_id' => $authorId,
-                        ]
-                    );
+                    $gallery = ProductGallery::query()
+                        ->where('product_id', $product->id)
+                        ->where('featured', true)
+                        ->first() ?? new ProductGallery();
+
+                    $gallery->product_id = $product->id;
+                    $gallery->name = 'Warung Atap featured artwork';
+                    $gallery->media_id = null;
+                    $gallery->url = $image;
+                    $gallery->order = 0;
+                    $gallery->featured = true;
+                    $gallery->author_id = $authorId;
+                    $gallery->save();
 
                     ProductUnitQuantity::updateOrCreate(
                         [
@@ -157,6 +162,19 @@ class WarungAtapMenuSeeder extends Seeder
         }
 
         return $dataset;
+    }
+
+    private function loadModifierPresets(): array
+    {
+        $path = base_path( self::MODIFIER_DATASET_PATH );
+
+        if ( ! is_file( $path ) ) {
+            return [];
+        }
+
+        $dataset = json_decode( file_get_contents( $path ), true, 512, JSON_THROW_ON_ERROR );
+
+        return is_array( $dataset['products'] ?? null ) ? $dataset['products'] : [];
     }
 
     private function resolveAuthorId(): int

@@ -29,6 +29,7 @@ use App\Services\OrdersService;
 use App\Services\ProcurementService;
 use App\Services\ProductCategoryService;
 use App\Services\ProductService;
+use App\Services\ProductModifierService;
 use App\Services\ProviderService;
 use App\Services\ReportService;
 use App\Services\ResetService;
@@ -228,6 +229,7 @@ class AppServiceProvider extends ServiceProvider
                 taxService: $app->make( TaxService::class ),
                 reportService: $app->make( ReportService::class ),
                 mathService: $app->make( MathService::class ),
+                productModifierService: $app->make( ProductModifierService::class ),
             );
         } );
 
@@ -355,7 +357,7 @@ class AppServiceProvider extends ServiceProvider
             'dinein' => [
                 'identifier' => 'dinein',
                 'label' => __( 'Dine In' ),
-                'icon' => '/images/warung-atap/dine-in-v2.jpg',
+                'icon' => '/images/warung-atap/dine-in-v3.png',
                 'selected' => false,
             ],
         ] )] );

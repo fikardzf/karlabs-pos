@@ -5,6 +5,7 @@ use App\Http\Middleware\NsRestrictMiddleware;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware( NsRestrictMiddleware::arguments( 'nexopos.read.products' ) )->group( function () {
+    Route::get( 'products/modifier-presets/library', [ ProductsController::class, 'getModifierPresets' ] );
     Route::get( 'products', [ ProductsController::class, 'getProduts' ] );
     Route::get( 'products/all/variations', [ ProductsController::class, 'getAllVariations' ] );
     Route::get( 'products/{identifier}', [ ProductsController::class, 'singleProduct' ] );
@@ -35,6 +36,8 @@ Route::middleware( [
     Route::delete( 'products', [ ProductsController::class, 'deleteAllProducts' ] );
 } );
 
+Route::post( 'products/modifier-presets/bulk-assign', [ ProductsController::class, 'bulkAssignModifierPreset' ] )
+    ->middleware( NsRestrictMiddleware::arguments( 'nexopos.update.products' ) );
 Route::post( 'products', [ ProductsController::class, 'saveProduct' ] )->middleware( NsRestrictMiddleware::arguments( 'nexopos.create.products' ) );
 Route::post( 'products/search', [ ProductsController::class, 'searchProduct' ] )->middleware( NsRestrictMiddleware::arguments( 'nexopos.read.products' ) );
 Route::post( 'products/adjustments', [ ProductsController::class, 'createAdjustment' ] )->middleware( NsRestrictMiddleware::arguments( 'nexopos.update.products' ) );

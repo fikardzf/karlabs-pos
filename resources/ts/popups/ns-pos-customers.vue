@@ -12,7 +12,7 @@
                     <ns-crud-form
                         v-if="userCan( 'nexopos.create.customers' )"
                         @updated="prefillForm( $event )"
-                        @save="handleSavedCustomer( $event )"
+                        @saved="handleSavedCustomer( $event )"
                         submit-url="/api/crud/ns.customers"
                         src="/api/crud/ns.customers/form-config">
                         <template v-slot:title>{{ __( 'Customer Name' ) }}</template>
@@ -550,15 +550,19 @@ export default {
         },
 
         async handleSavedCustomer( response ) {
-            nsSnackBar.success( response.message );
-
             try {
-                await POS.selectCustomer( response.data.entry );
+                const createdCustomer = response?.data?.entry;
+
+                if ( ! createdCustomer?.id ) {
+                    throw new Error( __( 'The created customer response is incomplete.' ) );
+                }
+
+                await POS.selectCustomer( createdCustomer );
 
                 if ( this.popup.params.autoApplyCustomer === true
                     && this.popup.params.resolve !== undefined
                     && this.popup.params.reject !== undefined ) {
-                    return this.popupResolver( response.data.entry );
+                    return this.popupResolver( createdCustomer );
                 }
 
                 this.popup.close();

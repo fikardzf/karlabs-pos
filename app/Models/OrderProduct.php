@@ -34,6 +34,11 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  * @property float   $tax_value
  * @property float   $price_gross
  * @property string  $unit_name
+ * @property array|null $modifiers
+ * @property string|null $modifier_signature
+ * @property float $modifier_total
+ * @property float $base_unit_price
+ * @property string|null $kitchen_note
  * @property float   $total_price_net
  * @property float   $total_price
  * @property float   $total_price_gross
@@ -77,6 +82,9 @@ class OrderProduct extends NsModel
         'total_price' => FloatConvertCasting::class,
         'total_price_gross' => FloatConvertCasting::class,
         'total_purchase_price' => FloatConvertCasting::class,
+        'modifiers' => 'array',
+        'modifier_total' => FloatConvertCasting::class,
+        'base_unit_price' => FloatConvertCasting::class,
     ];
 
     public $dispatchesEvents = [

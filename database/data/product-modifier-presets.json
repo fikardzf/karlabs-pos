@@ -1,0 +1,188 @@
+{
+  "version": "1.14.2",
+  "presets": [
+    {
+      "identifier": "coffee-shop-complete",
+      "name": "Coffee Shop Complete",
+      "description": "Serving, size, sugar level, and common coffee extras.",
+      "icon": "la-mug-hot",
+      "groups": [
+        {
+          "identifier": "serving",
+          "label": "Serving",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            { "identifier": "hot", "label": "Hot", "price": 0, "default": true },
+            { "identifier": "iced", "label": "Iced", "price": 0, "default": false }
+          ]
+        },
+        {
+          "identifier": "size",
+          "label": "Size",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            { "identifier": "regular", "label": "Regular", "price": 0, "default": true },
+            { "identifier": "large", "label": "Large", "price": 5000, "default": false }
+          ]
+        },
+        {
+          "identifier": "sugar-level",
+          "label": "Sugar Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            { "identifier": "normal", "label": "Normal", "price": 0, "default": true },
+            { "identifier": "less-sugar", "label": "Less Sugar", "price": 0, "default": false },
+            { "identifier": "no-sugar", "label": "No Sugar", "price": 0, "default": false }
+          ]
+        },
+        {
+          "identifier": "extras",
+          "label": "Extras",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 3,
+          "options": [
+            { "identifier": "extra-shot", "label": "Extra Shot", "price": 5000, "default": false },
+            { "identifier": "whipped-cream", "label": "Whipped Cream", "price": 3000, "default": false },
+            { "identifier": "extra-syrup", "label": "Extra Syrup", "price": 3000, "default": false }
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "size-sugar-extras",
+      "name": "Size + Sugar + Extras",
+      "description": "A compact template for drinks that do not need Hot / Iced selection.",
+      "icon": "la-sliders-h",
+      "groups": [
+        {
+          "identifier": "size",
+          "label": "Size",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            { "identifier": "regular", "label": "Regular", "price": 0, "default": true },
+            { "identifier": "large", "label": "Large", "price": 5000, "default": false }
+          ]
+        },
+        {
+          "identifier": "sugar-level",
+          "label": "Sugar Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            { "identifier": "normal", "label": "Normal", "price": 0, "default": true },
+            { "identifier": "less-sugar", "label": "Less Sugar", "price": 0, "default": false },
+            { "identifier": "no-sugar", "label": "No Sugar", "price": 0, "default": false }
+          ]
+        },
+        {
+          "identifier": "extras",
+          "label": "Extras",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 3,
+          "options": [
+            { "identifier": "extra-shot", "label": "Extra Shot", "price": 5000, "default": false },
+            { "identifier": "whipped-cream", "label": "Whipped Cream", "price": 3000, "default": false },
+            { "identifier": "extra-syrup", "label": "Extra Syrup", "price": 3000, "default": false }
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "tea-and-yakult",
+      "name": "Tea & Yakult",
+      "description": "Iced serving, regular/large size, and sugar level for tea or Yakult drinks.",
+      "icon": "la-glass-whiskey",
+      "groups": [
+        {
+          "identifier": "serving",
+          "label": "Serving",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            { "identifier": "iced", "label": "Iced", "price": 0, "default": true },
+            { "identifier": "less-ice", "label": "Less Ice", "price": 0, "default": false },
+            { "identifier": "no-ice", "label": "No Ice", "price": 0, "default": false }
+          ]
+        },
+        {
+          "identifier": "size",
+          "label": "Size",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            { "identifier": "regular", "label": "Regular", "price": 0, "default": true },
+            { "identifier": "large", "label": "Large", "price": 5000, "default": false }
+          ]
+        },
+        {
+          "identifier": "sugar-level",
+          "label": "Sugar Level",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            { "identifier": "normal", "label": "Normal", "price": 0, "default": true },
+            { "identifier": "less-sugar", "label": "Less Sugar", "price": 0, "default": false },
+            { "identifier": "no-sugar", "label": "No Sugar", "price": 0, "default": false }
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "snack-serving",
+      "name": "Snack Serving",
+      "description": "Portion size and sauce extras for snacks.",
+      "icon": "la-hamburger",
+      "groups": [
+        {
+          "identifier": "portion",
+          "label": "Portion",
+          "type": "single",
+          "required": true,
+          "min": 1,
+          "max": 1,
+          "options": [
+            { "identifier": "regular", "label": "Regular", "price": 0, "default": true },
+            { "identifier": "large", "label": "Large", "price": 5000, "default": false }
+          ]
+        },
+        {
+          "identifier": "sauce",
+          "label": "Sauce",
+          "type": "multiple",
+          "required": false,
+          "min": 0,
+          "max": 2,
+          "options": [
+            { "identifier": "chili-sauce", "label": "Chili Sauce", "price": 0, "default": false },
+            { "identifier": "mayonnaise", "label": "Mayonnaise", "price": 2000, "default": false },
+            { "identifier": "cheese-sauce", "label": "Cheese Sauce", "price": 3000, "default": false }
+          ]
+        }
+      ]
+    }
+  ]
+}
