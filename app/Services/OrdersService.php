@@ -1610,6 +1610,7 @@ class OrdersService
         $order->payment_status = $paymentStatus;
         $order->delivery_status = 'pending';
         $order->process_status = 'pending';
+        $order->kitchen_received_at = $order->kitchen_received_at ?: $order->created_at;
         $order->support_instalments = $fields[ 'support_instalments' ] ?? true; // by default instalments are supported
         $order->author_id = $fields[ 'author_id' ] ?? Auth::id(); // the author can now be changed
         $order->title = $fields[ 'title' ] ?? null;
@@ -2535,8 +2536,9 @@ class OrdersService
     {
         return [
             'pending' => __( 'Pending' ),
-            'ongoing' => __( 'Ongoing' ),
+            'ongoing' => __( 'Preparing' ),
             'ready' => __( 'Ready' ),
+            'served' => __( 'Served' ),
             'completed' => __( 'Completed' ),
             'not-available' => __( 'Not Available' ),
         ];
@@ -2565,7 +2567,7 @@ class OrdersService
     {
         return [
             'pending' => __( 'Pending' ),
-            'ongoing' => __( 'Ongoing' ),
+            'ongoing' => __( 'Preparing' ),
             'delivered' => __( 'Delivered' ),
             'error' => __( 'error' ),
             'not-available' => __( 'Not Available' ),
@@ -2964,13 +2966,30 @@ class OrdersService
             Order::PROCESSING_PENDING,
             Order::PROCESSING_ONGOING,
             Order::PROCESSING_READY,
+            Order::PROCESSING_SERVED,
             Order::PROCESSING_COMPLETED,
             Order::PROCESSING_FAILED,
         ] ) ) {
             throw new NotAllowedException( __( 'The provided status is not supported.' ) );
         }
 
+        $now = ns()->date->getNow()->toDateTimeString();
+
+        if ( blank( $order->kitchen_received_at ) ) {
+            $order->kitchen_received_at = $order->created_at ?: $now;
+        }
+
+        match ( $status ) {
+            Order::PROCESSING_PENDING => $this->resetKitchenProgress( $order ),
+            Order::PROCESSING_ONGOING => $order->kitchen_started_at = $order->kitchen_started_at ?: $now,
+            Order::PROCESSING_READY => $this->markKitchenReady( $order, $now ),
+            Order::PROCESSING_SERVED => $this->markKitchenServed( $order, $now ),
+            Order::PROCESSING_COMPLETED => $this->markKitchenCompleted( $order, $now ),
+            default => null,
+        };
+
         $order->process_status = $status;
+        $order->updated_at = $now;
         $order->save();
 
         OrderAfterUpdatedProcessStatus::dispatch( $order );
@@ -2979,6 +2998,32 @@ class OrdersService
             'status' => 'success',
             'message' => __( 'The order has been successfully updated.' ),
         ];
+    }
+
+    private function resetKitchenProgress( Order $order ): void
+    {
+        $order->kitchen_started_at = null;
+        $order->kitchen_ready_at = null;
+        $order->kitchen_served_at = null;
+        $order->kitchen_completed_at = null;
+    }
+
+    private function markKitchenReady( Order $order, string $now ): void
+    {
+        $order->kitchen_started_at = $order->kitchen_started_at ?: $now;
+        $order->kitchen_ready_at = $order->kitchen_ready_at ?: $now;
+    }
+
+    private function markKitchenServed( Order $order, string $now ): void
+    {
+        $this->markKitchenReady( $order, $now );
+        $order->kitchen_served_at = $order->kitchen_served_at ?: $now;
+    }
+
+    private function markKitchenCompleted( Order $order, string $now ): void
+    {
+        $this->markKitchenServed( $order, $now );
+        $order->kitchen_completed_at = $order->kitchen_completed_at ?: $now;
     }
 
     /**

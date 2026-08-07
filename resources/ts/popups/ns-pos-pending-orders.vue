@@ -120,9 +120,7 @@ export default {
             this.$emit( 'searchOrder', this.searchField );
         },
         canCompleteOrder( order ) {
-            return order.process_status === 'pending' || order.process_status === 'ongoing' || order.process_status === 'ready'
-                ? order.payment_status === 'paid'
-                : false;
+            return order.process_status === 'served' && order.payment_status === 'paid';
         },
         completeOrder( order ) {
             this.$emit( 'completeOrder', order );

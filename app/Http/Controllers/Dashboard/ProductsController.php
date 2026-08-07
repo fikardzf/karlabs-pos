@@ -24,6 +24,7 @@ use App\Models\Product;
 use App\Models\ProductAdjustment;
 use App\Models\ProductAdjustmentItem;
 use App\Models\ProductHistory;
+use App\Models\ProductModifierPreset;
 use App\Models\ProductUnitQuantity;
 use App\Models\ScaleRange;
 use App\Models\Unit;
@@ -56,6 +57,103 @@ class ProductsController extends DashboardController
             'data' => [
                 'presets' => $this->productModifierService->getPresetLibrary(),
             ],
+        ];
+    }
+
+    /**
+     * Create an administrator-defined modifier preset.
+     */
+    public function createModifierPreset( Request $request ): array
+    {
+        $validated = $request->validate( [
+            'name' => [ 'required', 'string', 'max:120' ],
+            'identifier' => [ 'nullable', 'string', 'max:120' ],
+            'description' => [ 'nullable', 'string', 'max:255' ],
+            'icon' => [ 'nullable', 'string', 'max:80' ],
+            'groups' => [ 'required', 'array', 'min:1', 'max:20' ],
+        ] );
+
+        $preset = $this->productModifierService->saveCustomPreset( $validated );
+
+        return [
+            'status' => 'success',
+            'message' => __( 'The custom modifier preset has been created.' ),
+            'data' => compact( 'preset' ),
+        ];
+    }
+
+    /**
+     * Update an administrator-defined modifier preset.
+     */
+    public function updateModifierPreset( Request $request, ProductModifierPreset $preset ): array
+    {
+        $validated = $request->validate( [
+            'name' => [ 'required', 'string', 'max:120' ],
+            'identifier' => [ 'nullable', 'string', 'max:120' ],
+            'description' => [ 'nullable', 'string', 'max:255' ],
+            'icon' => [ 'nullable', 'string', 'max:80' ],
+            'groups' => [ 'required', 'array', 'min:1', 'max:20' ],
+        ] );
+
+        $updatedPreset = $this->productModifierService->saveCustomPreset( $validated, $preset );
+
+        return [
+            'status' => 'success',
+            'message' => __( 'The custom modifier preset has been updated.' ),
+            'data' => [ 'preset' => $updatedPreset ],
+        ];
+    }
+
+    public function deleteModifierPreset( ProductModifierPreset $preset ): array
+    {
+        $this->productModifierService->deleteCustomPreset( $preset );
+
+        return [
+            'status' => 'success',
+            'message' => __( 'The custom modifier preset and its category rules have been deleted.' ),
+        ];
+    }
+
+    public function getModifierCategoryRules(): array
+    {
+        return [
+            'status' => 'success',
+            'data' => [
+                'rules' => $this->productModifierService->getCategoryRules(),
+            ],
+        ];
+    }
+
+    public function saveModifierCategoryRule( Request $request ): array
+    {
+        $validated = $request->validate( [
+            'category_id' => [ 'required', 'integer', 'min:1' ],
+            'preset_identifier' => [ 'required', 'string', 'max:120' ],
+            'strategy' => [ 'nullable', 'in:replace,merge' ],
+            'enabled' => [ 'nullable', 'boolean' ],
+        ] );
+
+        $rule = $this->productModifierService->saveCategoryRule(
+            categoryId: (int) $validated['category_id'],
+            presetIdentifier: $validated['preset_identifier'],
+            strategy: $validated['strategy'] ?? 'replace',
+            enabled: (bool) ( $validated['enabled'] ?? true )
+        );
+
+        return [
+            'status' => 'success',
+            'message' => __( 'The category auto-assignment rule has been saved.' ),
+            'data' => compact( 'rule' ),
+        ];
+    }
+
+    public function deleteModifierCategoryRule( int $categoryId ): array
+    {
+        $this->productModifierService->deleteCategoryRule( $categoryId );
+
+        return [
+            'status' => 'success',
+            'message' => __( 'The category auto-assignment rule has been removed.' ),
         ];
     }
 

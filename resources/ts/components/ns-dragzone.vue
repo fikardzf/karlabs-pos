@@ -1,6 +1,6 @@
 <template>
-    <div class="flex md:-mx-2 flex-wrap">
-        <div class="w-full md:px-2 md:w-1/2 lg:w-1/3 xl:1/4" :column-name="column.name" v-for="(column,index) in columns" :key="column.name">
+    <div class="karlabs-dashboard-grid flex md:-mx-2 flex-wrap">
+        <div class="karlabs-dashboard-column w-full md:px-2 md:w-1/2 xl:w-1/3" :column-name="column.name" v-for="(column,index) in columns" :key="column.name">
             <!-- v-for="widget in column.widets" -->
             <template v-for="(widget,key) in column.widgets">
                 <div :data-index="key" class="intermediate-dropzone anim-duration-500">

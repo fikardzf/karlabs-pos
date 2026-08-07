@@ -1,95 +1,37 @@
-# KAR Labs POS Patch v1.14.2 — Modifier Preset Library & Bulk Assignment
+# KAR Labs POS v1.15.8 — Dashboard Real Sales Data Consistency Hotfix
 
-## Scope
-Patch ini menambahkan library preset modifier yang dapat diterapkan sekaligus ke:
+## Purpose
+Fix dashboard ranking and sales figures so the values shown are derived from the same actual order rows used by Orders List and receipt flows.
 
-- produk yang dipilih pada tabel Products;
-- seluruh produk dalam satu kategori;
-- seluruh simple product dalam katalog.
+## Root issue addressed
+The previous dashboard ranking implementation used SQL aggregate aliases (`withSum` / `SUM(total)`) for customer and cashier sales. This created a separate monetary aggregation path from the normal Order model flow and could produce values that did not match the real order totals visible in the POS/order history.
 
-Patch juga menghapus mini-badge modifier pada setiap card menu POS agar product grid tetap bersih dan tidak terlihat terlalu ramai.
+## Changes
+- Best Customers now groups actual paid `Order` models for the selected date and sums the hydrated `order.total` values.
+- Best Cashiers now groups actual paid orders by `author_id`, so the ranking reflects whoever really created the POS orders (including Administrator during testing), rather than requiring membership in only the Store Cashier role.
+- Sales Today / selected-day Sales is recalculated from actual paid order totals (`day_paid_orders`), while accounting income/expense fields remain untouched.
+- Incomplete Orders is recalculated from actual unpaid order totals.
+- Paid/unpaid order counts, discounts and taxes use the same selected-day order collection.
+- Weekly Sales now uses actual paid orders for each day while retaining existing accounting income/expense information from DashboardDay.
+- Best Customers and Best Cashiers show the number of orders behind each sales total.
+- Sales card replaces the potentially confusing lifetime `Total` footer with `Avg Order` for the selected day.
 
-## Access
-Buka:
+## Data rule
+Dashboard sales now follows:
 
-`Dashboard → Inventory → Products → Modifier Presets`
+`Selected date -> nexopos_orders -> payment_status = paid -> Order model monetary values -> dashboard widgets`
 
-Tombol **Modifier Presets** berada pada toolbar atas halaman Products.
-
-## Built-in preset library
-- **Coffee Shop Complete** — Serving + Size + Sugar Level + Extras
-- **Size + Sugar + Extras** — template compact tanpa Hot / Iced
-- **Tea & Yakult** — Ice Level + Size + Sugar Level
-- **Snack Serving** — Portion + Sauce
-
-## Assignment targets
-### Selected products
-Centang beberapa produk di tabel Products, lalu tekan **Modifier Presets**. Jumlah produk terpilih ditampilkan pada tombol toolbar.
-
-### One category
-Pilih satu kategori untuk menerapkan preset ke seluruh simple product di kategori tersebut.
-
-### All products
-Menerapkan preset ke seluruh simple product. UI meminta konfirmasi tambahan untuk mencegah overwrite tidak disengaja.
-
-## Assignment strategies
-### Replace existing configuration
-Konfigurasi modifier produk diganti sepenuhnya oleh preset yang dipilih.
-
-### Add missing groups only
-Konfigurasi custom yang sudah ada dipertahankan. Group dari preset hanya ditambahkan jika identifier group belum tersedia pada produk.
-
-## POS visual cleanup
-Mini-badge slider/config pada setiap product card POS dihapus. Produk yang memiliki modifier tetap membuka popup customization saat dipilih, tetapi grid menu tidak lagi menampilkan badge tambahan.
-
-## Backend safeguards
-- Hanya simple product yang eligible untuk bulk assignment.
-- Preset dinormalisasi ulang melalui `ProductModifierService`.
-- Target selected/category/all divalidasi di backend.
-- Selected product IDs dibatasi maksimal 1.000 per request.
-- Bulk update dijalankan dalam transaction dan diproses per chunk.
-- Response menampilkan matched, updated, dan unchanged product count.
-
-## Files added
-- `database/data/product-modifier-presets.json`
-- `resources/ts/components/ns-product-modifier-preset-button.vue`
-- `resources/ts/popups/ns-product-modifier-preset-popup.vue`
-- `tests/Unit/ProductModifierPresetLibraryDatasetTest.php`
+This keeps Sales, Best Customers, Best Cashiers and Weekly Sales aligned with the transactions visible in Orders List.
 
 ## Files changed
-- `app/Crud/ProductCrud.php`
-- `app/Http/Controllers/Dashboard/ProductsController.php`
-- `app/Services/ProductModifierService.php`
-- `routes/api/products.php`
-- `resources/css/_shared/_karlabs-brand.css`
-- `resources/ts/components/components.ts`
-- `resources/ts/pages/dashboard/pos/ns-pos-grid.vue`
-- `tests/Unit/ProductModifierServiceTest.php`
-- `PATCH_NOTES.md`
+- `app/Http/Controllers/DashboardController.php`
+- `resources/ts/widgets/ns-best-customers.vue`
+- `resources/ts/widgets/ns-best-cashiers.vue`
+- `resources/ts/widgets/ns-sale-card-widget.vue`
 
-## Migration / dependency impact
-- Tidak ada migration baru.
-- Tidak ada package tambahan.
-- Migration v1.14.0 harus sudah dijalankan karena fitur memakai kolom `modifier_groups`.
+## Added
+- `tests/Unit/DashboardRealSalesConsistencyContractTest.php`
 
-## Apply
-```bash
-php artisan optimize:clear
-php artisan migrate
-npm run build
-```
-
-## Suggested testing
-1. Buka Inventory → Products.
-2. Pilih beberapa produk dengan checkbox.
-3. Tekan Modifier Presets.
-4. Pilih `Size + Sugar + Extras`.
-5. Pilih target `Selected products` dan strategy `Replace`.
-6. Apply preset.
-7. Edit salah satu produk dan buka tab Modifiers & Variants untuk memastikan configuration masuk.
-8. Buka POS dan pilih produk tersebut; popup modifier harus tetap muncul.
-9. Pastikan card menu POS tidak menampilkan mini-badge slider.
-10. Ulangi assignment menggunakan target Category dan strategy Add missing groups only.
-
-## Next recommended patch
-`v1.14.3 — Custom Preset CRUD & Category Auto-Assignment Rules`, agar admin dapat menyimpan preset buatan sendiri dan menentukan preset default per kategori untuk produk baru.
+## Database / dependencies
+- No migration.
+- No new package.

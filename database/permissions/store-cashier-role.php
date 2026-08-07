@@ -19,6 +19,7 @@ $storeCashier->addPermissions( Permission::whereIn( 'namespace', [
     'nexopos.void.orders',
     'nexopos.refund.orders',
     'nexopos.make-payment.orders',
+    'nexopos.manage.kitchen',
     'nexopos.create.orders-instaments',
     'nexopos.update.orders-instaments',
     'nexopos.read.orders-instaments',

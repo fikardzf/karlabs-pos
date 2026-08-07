@@ -1,8 +1,14 @@
 <?php
 
+use App\Http\Controllers\Dashboard\KitchenController;
 use App\Http\Controllers\Dashboard\OrdersController;
 use App\Http\Middleware\NsRestrictMiddleware;
 use Illuminate\Support\Facades\Route;
+
+Route::middleware( NsRestrictMiddleware::arguments( 'nexopos.manage.kitchen' ) )->group( function () {
+    Route::get( 'orders/kitchen/board', [ KitchenController::class, 'board' ] );
+    Route::post( 'orders/{order}/kitchen/status', [ KitchenController::class, 'updateStatus' ] );
+} );
 
 Route::middleware( NsRestrictMiddleware::arguments( 'nexopos.read.orders' ) )->group( function () {
     Route::get( 'orders/{id?}', [ OrdersController::class, 'getOrders' ] )->where( 'id', '[0-9]+' );

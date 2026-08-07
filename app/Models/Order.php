@@ -23,6 +23,11 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  * @property string $type
  * @property string $payment_status
  * @property string $process_status
+ * @property string|null $kitchen_received_at
+ * @property string|null $kitchen_started_at
+ * @property string|null $kitchen_ready_at
+ * @property string|null $kitchen_served_at
+ * @property string|null $kitchen_completed_at
  * @property string $delivery_status
  * @property float $discount
  * @property string $discount_type
@@ -100,6 +105,8 @@ class Order extends NsModel
 
     const PROCESSING_READY = 'ready';
 
+    const PROCESSING_SERVED = 'served';
+
     const PROCESSING_COMPLETED = 'completed';
 
     const PROCESSING_FAILED = 'error';
@@ -130,6 +137,11 @@ class Order extends NsModel
         'total_tax_value' => FloatConvertCasting::class,
         'tendered' => FloatConvertCasting::class,
         'change' => FloatConvertCasting::class,
+        'kitchen_received_at' => 'datetime',
+        'kitchen_started_at' => 'datetime',
+        'kitchen_ready_at' => 'datetime',
+        'kitchen_served_at' => 'datetime',
+        'kitchen_completed_at' => 'datetime',
     ];
 
     public $dispatchesEvents = [

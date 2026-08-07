@@ -44,4 +44,10 @@ if ( defined( 'NEXO_CREATE_PERMISSIONS' ) ) {
     $orders->namespace = 'nexopos.make-payment.orders';
     $orders->description = __( 'Allow the user to make payments to orders.' );
     $orders->save();
+
+    $orders = Permission::firstOrNew( [ 'namespace' => 'nexopos.manage.kitchen' ] );
+    $orders->name = __( 'Manage Kitchen Display' );
+    $orders->namespace = 'nexopos.manage.kitchen';
+    $orders->description = __( 'Allow the user to view the kitchen board and update preparation statuses.' );
+    $orders->save();
 }

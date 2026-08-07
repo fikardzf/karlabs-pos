@@ -53,3 +53,7 @@ $admin->addPermissions( Permission::includes( '.manage-payments-types' )->get()-
 $admin->addPermissions( Permission::includes( '.pos' )->get()->map( fn( $permission ) => $permission->namespace ) );
 $admin->addPermissions( Permission::includes( '-widget' )->get()->map( fn( $permission ) => $permission->namespace ) );
 $admin->addPermissions( Permission::includes( '.drivers' )->get()->map( fn( $permission ) => $permission->namespace ) );
+
+$admin->addPermissions( Permission::whereIn( 'namespace', [
+    'nexopos.manage.kitchen',
+] )->get()->map( fn( $permission ) => $permission->namespace ) );

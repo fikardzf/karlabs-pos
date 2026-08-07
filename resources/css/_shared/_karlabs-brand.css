@@ -5031,3 +5031,4006 @@ html.dark .karlabs-pos-cart-item:hover {
         grid-template-columns: 1fr;
     }
 }
+
+/* KAR Labs POS v1.14.3 — Custom modifier presets, category rules, and compact permission manager. */
+.karlabs-modifier-admin-library {
+    width: min(96vw, 1280px);
+    height: min(94vh, 900px);
+}
+
+.karlabs-modifier-admin-tabs {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.28);
+    background: #fff;
+}
+
+.karlabs-modifier-admin-tabs button {
+    min-height: 2.45rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.42rem 0.72rem;
+    border: 1px solid transparent;
+    border-radius: 0.62rem;
+    color: #64748b;
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+.karlabs-modifier-admin-tabs button:hover {
+    background: #f1f5f9;
+    color: #334155;
+}
+
+.karlabs-modifier-admin-tabs button.is-active {
+    border-color: rgba(5, 150, 105, 0.3);
+    background: #ecfdf5;
+    color: #047857;
+}
+
+.karlabs-modifier-admin-tabs button small {
+    min-width: 1.25rem;
+    height: 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.3rem;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.08);
+    color: inherit;
+    font-size: 0.62rem;
+}
+
+.karlabs-preset-source-line {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.karlabs-preset-source-line strong {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.karlabs-preset-source-line em {
+    flex: none;
+    padding: 0.16rem 0.35rem;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 0.56rem;
+    font-style: normal;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.karlabs-preset-source-line em.is-custom {
+    background: #ecfdf5;
+    color: #047857;
+}
+
+.karlabs-custom-preset-workspace {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    overflow: hidden;
+    background: #f8fafc;
+}
+
+.karlabs-custom-preset-sidebar {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0.75rem;
+    border-right: 1px solid rgba(148, 163, 184, 0.3);
+    background: #fff;
+}
+
+.karlabs-custom-preset-sidebar-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+}
+
+.karlabs-custom-preset-sidebar-heading strong,
+.karlabs-custom-preset-sidebar-heading span {
+    display: block;
+}
+
+.karlabs-custom-preset-sidebar-heading strong {
+    color: #1e293b;
+    font-size: 0.82rem;
+}
+
+.karlabs-custom-preset-sidebar-heading span {
+    margin-top: 0.08rem;
+    color: #64748b;
+    font-size: 0.64rem;
+}
+
+.karlabs-custom-preset-sidebar-heading button {
+    width: 2.15rem;
+    height: 2.15rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.55rem;
+    background: #059669;
+    color: #fff;
+}
+
+.karlabs-custom-preset-list-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 0.38rem;
+    padding: 0.6rem;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 0.62rem;
+    background: #fff;
+    text-align: left;
+}
+
+.karlabs-custom-preset-list-item:hover,
+.karlabs-custom-preset-list-item.is-active {
+    border-color: rgba(5, 150, 105, 0.48);
+    background: #ecfdf5;
+}
+
+.karlabs-custom-preset-list-item > i {
+    width: 2rem;
+    height: 2rem;
+    flex: 0 0 2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    background: #f1f5f9;
+    color: #047857;
+    font-size: 1rem;
+}
+
+.karlabs-custom-preset-list-item span,
+.karlabs-custom-preset-list-item strong,
+.karlabs-custom-preset-list-item small {
+    min-width: 0;
+    display: block;
+}
+
+.karlabs-custom-preset-list-item strong {
+    color: #334155;
+    font-size: 0.72rem;
+}
+
+.karlabs-custom-preset-list-item small {
+    margin-top: 0.08rem;
+    color: #64748b;
+    font-size: 0.61rem;
+}
+
+.karlabs-custom-preset-empty-list {
+    min-height: 12rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 1rem;
+    color: #64748b;
+    text-align: center;
+}
+
+.karlabs-custom-preset-empty-list i {
+    font-size: 2rem;
+    color: #10b981;
+}
+
+.karlabs-custom-preset-empty-list strong {
+    color: #334155;
+    font-size: 0.76rem;
+}
+
+.karlabs-custom-preset-empty-list span {
+    max-width: 12rem;
+    font-size: 0.66rem;
+    line-height: 1.4;
+}
+
+.karlabs-custom-preset-editor {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 0.75rem;
+    overflow: hidden;
+}
+
+.karlabs-custom-preset-editor-heading {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.6rem;
+}
+
+.karlabs-custom-preset-editor-heading p,
+.karlabs-custom-preset-editor-heading h3 {
+    margin: 0;
+}
+
+.karlabs-custom-preset-editor-heading p {
+    color: #047857;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.karlabs-custom-preset-editor-heading h3 {
+    margin-top: 0.08rem;
+    color: #172033;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.karlabs-custom-preset-editor-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.karlabs-custom-preset-editor-actions button {
+    min-height: 2.35rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0.7rem;
+    border-radius: 0.55rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+.karlabs-custom-preset-editor-actions button.primary {
+    background: #059669;
+    color: #fff;
+}
+
+.karlabs-custom-preset-editor-actions button.danger {
+    border: 1px solid rgba(220, 38, 38, 0.25);
+    background: #fff1f2;
+    color: #b91c1c;
+}
+
+.karlabs-custom-preset-editor-actions button:disabled {
+    cursor: not-allowed;
+    opacity: 0.48;
+}
+
+.karlabs-custom-preset-fields {
+    flex: none;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 0.7fr;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+    padding: 0.65rem;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 0.72rem;
+    background: #fff;
+}
+
+.karlabs-custom-preset-fields label.is-wide {
+    grid-column: 1 / -1;
+}
+
+.karlabs-custom-preset-fields label > span {
+    display: block;
+    margin-bottom: 0.22rem;
+    color: #475569;
+    font-size: 0.64rem;
+    font-weight: 800;
+}
+
+.karlabs-custom-preset-fields input {
+    width: 100%;
+    min-height: 2.35rem;
+    padding: 0.38rem 0.5rem;
+    border: 1px solid rgba(148, 163, 184, 0.42);
+    border-radius: 0.5rem;
+    background: #fff;
+    color: #334155;
+    font-size: 0.72rem;
+    outline: none;
+}
+
+.karlabs-custom-preset-fields input:focus {
+    border-color: #10b981;
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.12);
+}
+
+.karlabs-custom-preset-builder-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 0.15rem;
+}
+
+.karlabs-category-rule-workspace {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 0.75rem;
+    overflow: hidden;
+    background: #f8fafc;
+}
+
+.karlabs-category-rule-heading {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem;
+    border: 1px solid rgba(148, 163, 184, 0.26);
+    border-radius: 0.75rem;
+    background: linear-gradient(135deg, #fff, #ecfdf5);
+}
+
+.karlabs-category-rule-heading p,
+.karlabs-category-rule-heading h3,
+.karlabs-category-rule-heading span {
+    margin: 0;
+}
+
+.karlabs-category-rule-heading p {
+    color: #047857;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.karlabs-category-rule-heading h3 {
+    margin-top: 0.12rem;
+    color: #172033;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.karlabs-category-rule-heading span {
+    display: block;
+    margin-top: 0.15rem;
+    color: #64748b;
+    font-size: 0.7rem;
+}
+
+.karlabs-category-rule-summary {
+    flex: none;
+    min-width: 7rem;
+    padding: 0.55rem 0.7rem;
+    border-radius: 0.65rem;
+    background: #064e3b;
+    color: #fff;
+    text-align: center;
+}
+
+.karlabs-category-rule-summary strong,
+.karlabs-category-rule-summary span {
+    display: block;
+}
+
+.karlabs-category-rule-summary strong {
+    font-size: 1.1rem;
+}
+
+.karlabs-category-rule-summary span {
+    margin-top: 0.08rem;
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 0.6rem;
+}
+
+.karlabs-category-rule-table {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    border-radius: 0.75rem;
+    background: #fff;
+}
+
+.karlabs-category-rule-table-head,
+.karlabs-category-rule-row {
+    min-width: 900px;
+    display: grid;
+    grid-template-columns: minmax(190px, 1.1fr) minmax(230px, 1.4fr) 165px 105px 150px;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.karlabs-category-rule-table-head {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    min-height: 2.65rem;
+    padding: 0.45rem 0.65rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 0.64rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.karlabs-category-rule-row {
+    min-height: 3.45rem;
+    padding: 0.5rem 0.65rem;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+}
+
+.karlabs-category-rule-row:last-child {
+    border-bottom: 0;
+}
+
+.karlabs-category-rule-category {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.karlabs-category-rule-category > i {
+    color: #10b981;
+    font-size: 1.05rem;
+}
+
+.karlabs-category-rule-category strong,
+.karlabs-category-rule-category small {
+    display: block;
+}
+
+.karlabs-category-rule-category strong {
+    color: #334155;
+    font-size: 0.72rem;
+}
+
+.karlabs-category-rule-category small {
+    margin-top: 0.06rem;
+    color: #94a3b8;
+    font-size: 0.6rem;
+}
+
+.karlabs-category-rule-row select {
+    width: 100%;
+    min-height: 2.25rem;
+    padding: 0.35rem 0.45rem;
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    border-radius: 0.48rem;
+    background: #fff;
+    color: #334155;
+    font-size: 0.68rem;
+}
+
+.karlabs-category-rule-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: #475569;
+    font-size: 0.68rem;
+    font-weight: 700;
+}
+
+.karlabs-category-rule-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.32rem;
+}
+
+.karlabs-category-rule-actions button {
+    min-height: 2.2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.28rem;
+    padding: 0.35rem 0.55rem;
+    border-radius: 0.48rem;
+    font-size: 0.66rem;
+    font-weight: 800;
+}
+
+.karlabs-category-rule-actions button.save {
+    background: #059669;
+    color: #fff;
+}
+
+.karlabs-category-rule-actions button.remove {
+    width: 2.2rem;
+    padding: 0;
+    border: 1px solid rgba(220, 38, 38, 0.25);
+    background: #fff1f2;
+    color: #b91c1c;
+}
+
+.karlabs-category-rule-actions button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+.karlabs-modifier-footer-context {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.karlabs-modifier-footer-context strong {
+    color: #334155;
+    font-size: 0.7rem;
+}
+
+.karlabs-modifier-footer-context span {
+    margin-top: 0.05rem;
+    color: #64748b;
+    font-size: 0.62rem;
+}
+
+.karlabs-modifier-admin-library .karlabs-modifier-preset-popup-footer {
+    justify-content: space-between;
+}
+
+/* Compact, grouped Permission Manager. */
+.karlabs-permission-manager {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    color: #1e293b;
+}
+
+.karlabs-permission-toolbar {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) auto auto;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.65rem;
+    border: 1px solid rgba(148, 163, 184, 0.32);
+    border-radius: 0.75rem;
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+}
+
+.karlabs-permission-search {
+    min-width: 0;
+    height: 2.55rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 0.65rem;
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    border-radius: 0.58rem;
+    background: #f8fafc;
+}
+
+.karlabs-permission-search > i {
+    color: #64748b;
+    font-size: 1rem;
+}
+
+.karlabs-permission-search input {
+    min-width: 0;
+    flex: 1 1 auto;
+    border: 0;
+    background: transparent;
+    color: #1e293b;
+    font-size: 0.76rem;
+    outline: none;
+}
+
+.karlabs-permission-search kbd {
+    min-width: 1.45rem;
+    height: 1.45rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    border-radius: 0.35rem;
+    background: #fff;
+    color: #64748b;
+    font-size: 0.65rem;
+}
+
+.karlabs-permission-toolbar-stats {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.karlabs-permission-toolbar-stats > span {
+    min-width: 7rem;
+    display: flex;
+    flex-direction: column;
+    padding: 0.36rem 0.55rem;
+    border-radius: 0.5rem;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 0.58rem;
+    text-transform: uppercase;
+}
+
+.karlabs-permission-toolbar-stats strong {
+    color: #0f172a;
+    font-size: 0.76rem;
+}
+
+.karlabs-permission-role-trigger {
+    min-height: 2.55rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.42rem;
+    padding: 0.4rem 0.7rem;
+    border: 1px solid rgba(5, 150, 105, 0.28);
+    border-radius: 0.58rem;
+    background: #ecfdf5;
+    color: #047857;
+    font-size: 0.72rem;
+    font-weight: 800;
+}
+
+.karlabs-permission-role-trigger.is-active {
+    background: #059669;
+    color: #fff;
+}
+
+.karlabs-permission-role-selector {
+    padding: 0.7rem;
+    border: 1px solid rgba(148, 163, 184, 0.32);
+    border-radius: 0.75rem;
+    background: #fff;
+}
+
+.karlabs-permission-role-selector-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.55rem;
+}
+
+.karlabs-permission-role-selector-heading strong,
+.karlabs-permission-role-selector-heading span {
+    display: block;
+}
+
+.karlabs-permission-role-selector-heading strong {
+    color: #334155;
+    font-size: 0.74rem;
+}
+
+.karlabs-permission-role-selector-heading span {
+    margin-top: 0.08rem;
+    color: #64748b;
+    font-size: 0.64rem;
+}
+
+.karlabs-permission-role-selector-heading > div:last-child {
+    display: flex;
+    gap: 0.35rem;
+}
+
+.karlabs-permission-role-selector-heading button {
+    padding: 0.3rem 0.5rem;
+    border-radius: 0.4rem;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 0.64rem;
+    font-weight: 700;
+}
+
+.karlabs-permission-role-chips {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.4rem;
+}
+
+.karlabs-permission-role-chips > button {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.55rem;
+    border: 1px solid rgba(148, 163, 184, 0.32);
+    border-radius: 0.55rem;
+    background: #f8fafc;
+    text-align: left;
+}
+
+.karlabs-permission-role-chips > button.is-visible {
+    border-color: rgba(5, 150, 105, 0.4);
+    background: #ecfdf5;
+}
+
+.karlabs-permission-role-chip-check {
+    width: 1.55rem;
+    height: 1.55rem;
+    flex: 0 0 1.55rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.42rem;
+    background: #e2e8f0;
+    color: #64748b;
+}
+
+.karlabs-permission-role-chips > button.is-visible .karlabs-permission-role-chip-check {
+    background: #059669;
+    color: #fff;
+}
+
+.karlabs-permission-role-chips strong,
+.karlabs-permission-role-chips small {
+    display: block;
+}
+
+.karlabs-permission-role-chips strong {
+    color: #334155;
+    font-size: 0.7rem;
+}
+
+.karlabs-permission-role-chips small {
+    margin-top: 0.06rem;
+    color: #64748b;
+    font-size: 0.58rem;
+}
+
+.karlabs-permission-role-chips > button > .la-lock {
+    margin-left: auto;
+    color: #94a3b8;
+    font-size: 0.75rem;
+}
+
+.karlabs-permission-workspace {
+    height: calc(100vh - 245px);
+    min-height: 540px;
+    display: grid;
+    grid-template-columns: 215px minmax(0, 1fr);
+    overflow: hidden;
+    border: 1px solid rgba(148, 163, 184, 0.32);
+    border-radius: 0.8rem;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.karlabs-permission-role-selector + .karlabs-permission-workspace {
+    height: calc(100vh - 360px);
+    min-height: 440px;
+}
+
+.karlabs-permission-groups {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0.55rem;
+    border-right: 1px solid rgba(148, 163, 184, 0.28);
+    background: #f8fafc;
+}
+
+.karlabs-permission-groups-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.45rem;
+    padding: 0.25rem 0.35rem;
+    color: #64748b;
+    font-size: 0.61rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.karlabs-permission-groups-heading strong {
+    min-width: 1.45rem;
+    height: 1.45rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #475569;
+    font-size: 0.62rem;
+}
+
+.karlabs-permission-groups > button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.48rem;
+    margin-bottom: 0.25rem;
+    padding: 0.45rem;
+    border: 1px solid transparent;
+    border-radius: 0.52rem;
+    text-align: left;
+}
+
+.karlabs-permission-groups > button:hover {
+    background: #fff;
+}
+
+.karlabs-permission-groups > button.is-active {
+    border-color: rgba(5, 150, 105, 0.32);
+    background: #ecfdf5;
+}
+
+.karlabs-permission-group-icon {
+    width: 1.8rem;
+    height: 1.8rem;
+    flex: 0 0 1.8rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.45rem;
+    background: #e2e8f0;
+    color: #64748b;
+}
+
+.karlabs-permission-groups > button.is-active .karlabs-permission-group-icon {
+    background: #059669;
+    color: #fff;
+}
+
+.karlabs-permission-groups strong,
+.karlabs-permission-groups small {
+    display: block;
+}
+
+.karlabs-permission-groups strong {
+    color: #334155;
+    font-size: 0.68rem;
+}
+
+.karlabs-permission-groups small {
+    margin-top: 0.04rem;
+    color: #94a3b8;
+    font-size: 0.56rem;
+}
+
+.karlabs-permission-matrix-wrap {
+    min-width: 0;
+    min-height: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.karlabs-permission-matrix-scroll {
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+}
+
+.karlabs-permission-matrix-row {
+    display: grid;
+    align-items: stretch;
+}
+
+.karlabs-permission-matrix-head {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    min-height: 3.4rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+    background: #fff;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.04);
+}
+
+.karlabs-permission-sticky-cell {
+    position: sticky;
+    left: 0;
+    z-index: 4;
+}
+
+.karlabs-permission-name-head {
+    z-index: 24;
+    display: flex;
+    align-items: center;
+    padding: 0.55rem 0.7rem;
+    border-right: 1px solid rgba(148, 163, 184, 0.28);
+    background: #f8fafc;
+}
+
+.karlabs-permission-name-head strong,
+.karlabs-permission-name-head span,
+.karlabs-permission-role-head strong,
+.karlabs-permission-role-head span {
+    display: block;
+}
+
+.karlabs-permission-name-head strong,
+.karlabs-permission-role-head strong {
+    color: #334155;
+    font-size: 0.7rem;
+}
+
+.karlabs-permission-name-head span,
+.karlabs-permission-role-head span {
+    margin-top: 0.05rem;
+    color: #94a3b8;
+    font-size: 0.57rem;
+}
+
+.karlabs-permission-role-head {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem;
+    padding: 0.45rem 0.5rem;
+    border-right: 1px solid rgba(226, 232, 240, 0.95);
+    background: #fff;
+}
+
+.karlabs-permission-role-head button {
+    width: 1.8rem;
+    height: 1.8rem;
+    flex: 0 0 1.8rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.45rem;
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.karlabs-permission-role-head button.is-enabled {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.karlabs-permission-section-row {
+    min-height: 2.7rem;
+    border-bottom: 1px solid rgba(203, 213, 225, 0.7);
+    background: #f1f5f9;
+}
+
+.karlabs-permission-section-name {
+    display: flex;
+    align-items: center;
+    gap: 0.48rem;
+    padding: 0.4rem 0.65rem;
+    border-right: 1px solid rgba(148, 163, 184, 0.3);
+    background: #eaf0f6;
+}
+
+.karlabs-permission-section-icon {
+    width: 1.65rem;
+    height: 1.65rem;
+    flex: 0 0 1.65rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.42rem;
+    background: #fff;
+    color: #047857;
+}
+
+.karlabs-permission-section-name strong,
+.karlabs-permission-section-name span {
+    display: block;
+}
+
+.karlabs-permission-section-name strong {
+    color: #334155;
+    font-size: 0.68rem;
+}
+
+.karlabs-permission-section-name span {
+    margin-top: 0.02rem;
+    color: #64748b;
+    font-size: 0.55rem;
+}
+
+.karlabs-permission-section-bulk {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid rgba(203, 213, 225, 0.6);
+}
+
+.karlabs-permission-section-bulk button {
+    min-width: 3.4rem;
+    height: 1.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.22rem;
+    padding: 0 0.35rem;
+    border-radius: 999px;
+    background: #fff;
+    color: #64748b;
+    font-size: 0.58rem;
+    font-weight: 800;
+}
+
+.karlabs-permission-section-bulk button.is-enabled {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.karlabs-permission-item-row {
+    min-height: 2.85rem;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+    background: #fff;
+}
+
+.karlabs-permission-item-row:hover {
+    background: #f8fafc;
+}
+
+.karlabs-permission-name-cell {
+    display: flex;
+    align-items: center;
+    padding: 0.38rem 0.65rem;
+    border-right: 1px solid rgba(226, 232, 240, 0.95);
+    background: inherit;
+}
+
+.karlabs-permission-name-cell strong {
+    display: block;
+    color: #334155;
+    font-size: 0.68rem;
+    line-height: 1.2;
+}
+
+.karlabs-permission-name-cell button {
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: 0.1rem;
+    color: #94a3b8;
+}
+
+.karlabs-permission-name-cell code {
+    max-width: 190px;
+    overflow: hidden;
+    color: #64748b;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.54rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.karlabs-permission-toggle-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.3rem;
+    border-right: 1px solid rgba(226, 232, 240, 0.92);
+}
+
+.karlabs-permission-toggle {
+    min-width: 5.25rem;
+    height: 1.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.28rem;
+    padding: 0 0.5rem;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    border-radius: 999px;
+    background: #f8fafc;
+    color: #94a3b8;
+    font-size: 0.58rem;
+    font-weight: 800;
+}
+
+.karlabs-permission-toggle.is-enabled {
+    border-color: rgba(22, 163, 74, 0.28);
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.karlabs-permission-empty-state {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 2rem;
+    color: #64748b;
+    text-align: center;
+}
+
+.karlabs-permission-empty-state > i {
+    font-size: 2.5rem;
+    color: #10b981;
+}
+
+.karlabs-permission-empty-state h3,
+.karlabs-permission-empty-state p {
+    margin: 0;
+}
+
+.karlabs-permission-empty-state h3 {
+    color: #334155;
+    font-size: 0.95rem;
+}
+
+.karlabs-permission-empty-state p {
+    max-width: 24rem;
+    font-size: 0.7rem;
+}
+
+.karlabs-permission-empty-state button {
+    margin-top: 0.35rem;
+    padding: 0.42rem 0.7rem;
+    border-radius: 0.5rem;
+    background: #059669;
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 800;
+}
+
+@media (max-width: 1050px) {
+    .karlabs-custom-preset-workspace {
+        grid-template-columns: 215px minmax(0, 1fr);
+    }
+
+    .karlabs-custom-preset-fields {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .karlabs-permission-toolbar {
+        grid-template-columns: minmax(240px, 1fr) auto;
+    }
+
+    .karlabs-permission-toolbar-stats {
+        display: none;
+    }
+
+    .karlabs-permission-workspace {
+        grid-template-columns: 180px minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 760px) {
+    .karlabs-modifier-admin-tabs {
+        overflow-x: auto;
+    }
+
+    .karlabs-modifier-admin-tabs button {
+        flex: none;
+    }
+
+    .karlabs-custom-preset-workspace {
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+    }
+
+    .karlabs-custom-preset-sidebar {
+        flex: none;
+        max-height: 13rem;
+        border-right: 0;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .karlabs-custom-preset-editor {
+        overflow: visible;
+    }
+
+    .karlabs-custom-preset-builder-scroll {
+        overflow: visible;
+    }
+
+    .karlabs-custom-preset-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .karlabs-custom-preset-fields label.is-wide {
+        grid-column: auto;
+    }
+
+    .karlabs-permission-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .karlabs-permission-workspace,
+    .karlabs-permission-role-selector + .karlabs-permission-workspace {
+        height: calc(100vh - 260px);
+        min-height: 480px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .karlabs-permission-groups {
+        flex: none;
+        display: flex;
+        gap: 0.3rem;
+        overflow-x: auto;
+        overflow-y: hidden;
+        border-right: 0;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.28);
+    }
+
+    .karlabs-permission-groups-heading {
+        display: none;
+    }
+
+    .karlabs-permission-groups > button {
+        width: auto;
+        min-width: 145px;
+        flex: none;
+        margin: 0;
+    }
+
+    .karlabs-permission-matrix-wrap {
+        flex: 1 1 auto;
+    }
+}
+
+/* KAR Labs POS v1.14.4 — product category filter and compact row action menu. */
+.karlabs-product-category-filter {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-width: 12.5rem;
+    height: 2.5rem;
+    padding-left: 0.72rem;
+    border: 1px solid var(--karlabs-surface-border);
+    border-radius: 0.75rem;
+    background: var(--color-input-background, #fff);
+    color: var(--color-font, #1f2937);
+    transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+
+.karlabs-product-category-filter:hover,
+.karlabs-product-category-filter:focus-within,
+.karlabs-product-category-filter.is-active {
+    border-color: rgba(34, 197, 94, 0.58);
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+}
+
+.karlabs-product-category-filter.is-active {
+    background: rgba(34, 197, 94, 0.07);
+}
+
+.karlabs-product-category-filter > .la-filter {
+    flex: 0 0 auto;
+    margin-right: 0.42rem;
+    color: var(--karlabs-green-strong);
+    font-size: 0.92rem;
+}
+
+.karlabs-product-category-filter select {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    padding-right: 2rem;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    appearance: none;
+    cursor: pointer;
+}
+
+.karlabs-product-category-filter-chevron,
+.karlabs-product-category-filter-clear {
+    position: absolute;
+    z-index: 2;
+    right: 0.45rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 0.48rem;
+    color: rgba(71, 85, 105, 0.9);
+    pointer-events: none;
+}
+
+.karlabs-product-category-filter-clear {
+    border: 0;
+    background: rgba(15, 23, 42, 0.06);
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.karlabs-product-category-filter-clear:hover {
+    background: rgba(239, 68, 68, 0.1);
+    color: #dc2626;
+}
+
+.karlabs-product-row .karlabs-row-actions-cell {
+    width: 3.25rem !important;
+    min-width: 3.25rem !important;
+    padding-right: 0.35rem !important;
+    padding-left: 0.35rem !important;
+    text-align: center;
+}
+
+.karlabs-product-row .karlabs-row-actions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.2rem !important;
+    min-width: 2.2rem !important;
+    height: 2.2rem !important;
+    min-height: 2.2rem !important;
+    padding: 0 !important;
+    border-radius: 0.62rem !important;
+}
+
+.karlabs-product-row .karlabs-row-actions i {
+    margin: 0 !important;
+    font-size: 1.05rem;
+}
+
+.karlabs-product-row .karlabs-row-actions-label {
+    display: none;
+}
+
+.karlabs-product-row .dropdown-holder .ns-menu-wrapper {
+    width: 12.5rem !important;
+    min-width: 12.5rem !important;
+    overflow: hidden;
+    border: 1px solid var(--karlabs-surface-border);
+    border-radius: 0.78rem !important;
+    background: var(--color-box-background, #fff);
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.16) !important;
+}
+
+.karlabs-product-row .dropdown-holder .ns-action-button {
+    display: flex !important;
+    align-items: center;
+    min-height: 2.35rem;
+    padding: 0.5rem 0.72rem !important;
+    border-bottom: 1px solid rgba(107, 114, 128, 0.11);
+    font-size: 0.76rem !important;
+    font-weight: 650;
+    transition: background 130ms ease, color 130ms ease;
+}
+
+.karlabs-product-row .dropdown-holder .ns-action-button:last-child {
+    border-bottom: 0;
+}
+
+.karlabs-product-row .dropdown-holder .ns-action-button:hover {
+    background: rgba(34, 197, 94, 0.08);
+    color: var(--karlabs-green-strong);
+}
+
+.karlabs-product-row .dropdown-holder .ns-action-button i {
+    width: 1.15rem;
+    margin-right: 0.45rem !important;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+[data-theme="dark"] .karlabs-product-category-filter,
+html.dark .karlabs-product-category-filter,
+[data-theme="dark"] .karlabs-product-row .dropdown-holder .ns-menu-wrapper,
+html.dark .karlabs-product-row .dropdown-holder .ns-menu-wrapper {
+    background: rgba(15, 23, 42, 0.92);
+    color: #e5e7eb;
+}
+
+@media (max-width: 900px) {
+    .karlabs-product-category-filter {
+        min-width: 10.75rem;
+        max-width: 100%;
+    }
+}
+
+/* KAR Labs POS v1.15.0 — Kitchen Order Workflow & Barista Display */
+.karlabs-kitchen-display {
+    min-height: calc(100vh - 5.5rem);
+    padding: 0.85rem;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 1rem;
+    background:
+        radial-gradient(circle at top right, rgba(22, 163, 74, 0.08), transparent 28rem),
+        #f4f7f5;
+    color: #172033;
+}
+
+.karlabs-kitchen-display:fullscreen {
+    overflow: auto;
+    padding: 1rem;
+    background: #f4f7f5;
+}
+
+.karlabs-kitchen-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.25rem 0.2rem 0.9rem;
+}
+
+.karlabs-kitchen-eyebrow {
+    margin: 0 0 0.2rem;
+    color: #16813b;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+.karlabs-kitchen-header h1 {
+    margin: 0;
+    color: #172033;
+    font-size: clamp(1.35rem, 2.2vw, 2rem);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.karlabs-kitchen-header p:not(.karlabs-kitchen-eyebrow) {
+    margin: 0.35rem 0 0;
+    color: #667085;
+    font-size: 0.83rem;
+}
+
+.karlabs-kitchen-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.karlabs-kitchen-icon-button {
+    display: inline-flex;
+    width: 2.55rem;
+    height: 2.55rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #d8dee8;
+    border-radius: 0.7rem;
+    background: #fff;
+    color: #344054;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    transition: 160ms ease;
+}
+
+.karlabs-kitchen-icon-button:hover,
+.karlabs-kitchen-icon-button.active {
+    border-color: #16a34a;
+    background: #ecfdf3;
+    color: #15803d;
+}
+
+.karlabs-kitchen-icon-button:disabled {
+    cursor: wait;
+    opacity: 0.6;
+}
+
+.karlabs-kitchen-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.6rem;
+    border: 1px solid #dce3e0;
+    border-radius: 0.9rem;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+.karlabs-kitchen-status-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.karlabs-kitchen-status-tab {
+    display: inline-flex;
+    min-height: 2.45rem;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.65rem;
+    border: 1px solid #e0e5eb;
+    border-radius: 0.65rem;
+    background: #fff;
+    color: #475467;
+    font-size: 0.76rem;
+    font-weight: 700;
+    transition: 150ms ease;
+}
+
+.karlabs-kitchen-status-tab strong {
+    display: inline-flex;
+    min-width: 1.45rem;
+    height: 1.45rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: #eef2f6;
+    color: #344054;
+    font-size: 0.7rem;
+}
+
+.karlabs-kitchen-status-tab:hover,
+.karlabs-kitchen-status-tab.active {
+    border-color: #16a34a;
+    background: #ecfdf3;
+    color: #166534;
+}
+
+.karlabs-kitchen-status-tab.active strong {
+    background: #16a34a;
+    color: #fff;
+}
+
+.karlabs-kitchen-status-tab.status-pending.active {
+    border-color: #f59e0b;
+    background: #fffbeb;
+    color: #92400e;
+}
+
+.karlabs-kitchen-status-tab.status-pending.active strong {
+    background: #f59e0b;
+}
+
+.karlabs-kitchen-status-tab.status-ongoing.active {
+    border-color: #2563eb;
+    background: #eff6ff;
+    color: #1e40af;
+}
+
+.karlabs-kitchen-status-tab.status-ongoing.active strong {
+    background: #2563eb;
+}
+
+.karlabs-kitchen-status-tab.status-ready.active {
+    border-color: #16a34a;
+    background: #ecfdf3;
+    color: #166534;
+}
+
+.karlabs-kitchen-status-tab.status-served.active {
+    border-color: #7c3aed;
+    background: #f5f3ff;
+    color: #5b21b6;
+}
+
+.karlabs-kitchen-status-tab.status-served.active strong {
+    background: #7c3aed;
+}
+
+.karlabs-kitchen-filters {
+    display: flex;
+    min-width: min(100%, 27rem);
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.45rem;
+}
+
+.karlabs-kitchen-search {
+    display: flex;
+    min-width: 15rem;
+    flex: 1 1 18rem;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0 0.65rem;
+    border: 1px solid #d8dee8;
+    border-radius: 0.65rem;
+    background: #fff;
+}
+
+.karlabs-kitchen-search input {
+    width: 100%;
+    min-height: 2.4rem;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-size: 0.77rem;
+}
+
+.karlabs-kitchen-search button {
+    color: #667085;
+}
+
+.karlabs-kitchen-filters select {
+    min-height: 2.45rem;
+    padding: 0 1.9rem 0 0.65rem;
+    border: 1px solid #d8dee8;
+    border-radius: 0.65rem;
+    background: #fff;
+    color: #344054;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.karlabs-kitchen-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem 1.2rem;
+    padding: 0.55rem 0.2rem 0.75rem;
+    color: #667085;
+    font-size: 0.68rem;
+    font-weight: 600;
+}
+
+.karlabs-kitchen-meta-row span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.karlabs-kitchen-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+    align-items: start;
+    gap: 0.8rem;
+}
+
+.karlabs-kitchen-card {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    max-height: 38rem;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #dce3e0;
+    border-radius: 0.9rem;
+    background: #fff;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
+}
+
+.karlabs-kitchen-card-accent {
+    height: 0.3rem;
+    flex: 0 0 0.3rem;
+    background: #94a3b8;
+}
+
+.karlabs-kitchen-card.status-pending .karlabs-kitchen-card-accent { background: #f59e0b; }
+.karlabs-kitchen-card.status-ongoing .karlabs-kitchen-card-accent { background: #2563eb; }
+.karlabs-kitchen-card.status-ready .karlabs-kitchen-card-accent { background: #16a34a; }
+.karlabs-kitchen-card.status-served .karlabs-kitchen-card-accent { background: #7c3aed; }
+
+.karlabs-kitchen-card.urgency-warning {
+    border-color: #f59e0b;
+    box-shadow: 0 10px 28px rgba(245, 158, 11, 0.14);
+}
+
+.karlabs-kitchen-card.urgency-critical {
+    border-color: #ef4444;
+    box-shadow: 0 10px 30px rgba(239, 68, 68, 0.17);
+}
+
+.karlabs-kitchen-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.7rem;
+    padding: 0.8rem 0.85rem 0.65rem;
+}
+
+.karlabs-kitchen-order-code {
+    margin-bottom: 0.2rem;
+    color: #667085;
+    font-size: 0.67rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.karlabs-kitchen-card-header h2 {
+    margin: 0;
+    color: #101828;
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.karlabs-kitchen-order-context {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.7rem;
+    margin-top: 0.35rem;
+    color: #667085;
+    font-size: 0.68rem;
+    font-weight: 600;
+}
+
+.karlabs-kitchen-order-context span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.karlabs-kitchen-timer {
+    min-width: 5.3rem;
+    padding: 0.4rem 0.45rem;
+    border: 1px solid #e4e7ec;
+    border-radius: 0.65rem;
+    background: #f8fafc;
+    text-align: center;
+}
+
+.karlabs-kitchen-timer small,
+.karlabs-kitchen-timer span {
+    display: block;
+    color: #667085;
+    font-size: 0.58rem;
+    font-weight: 700;
+}
+
+.karlabs-kitchen-timer strong {
+    display: block;
+    margin: 0.08rem 0;
+    color: #101828;
+    font-size: 1.05rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.karlabs-kitchen-timer.urgency-warning {
+    border-color: #fbbf24;
+    background: #fffbeb;
+}
+
+.karlabs-kitchen-timer.urgency-critical {
+    border-color: #f87171;
+    background: #fef2f2;
+}
+
+.karlabs-kitchen-timer.urgency-critical strong {
+    color: #b91c1c;
+}
+
+.karlabs-kitchen-card-subheader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0 0.85rem 0.65rem;
+}
+
+.karlabs-kitchen-stage-pill,
+.karlabs-kitchen-payment-pill,
+.karlabs-kitchen-cashier {
+    display: inline-flex;
+    min-height: 1.5rem;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.22rem 0.48rem;
+    border-radius: 999px;
+    font-size: 0.61rem;
+    font-weight: 800;
+}
+
+.karlabs-kitchen-stage-pill.status-pending { background: #fef3c7; color: #92400e; }
+.karlabs-kitchen-stage-pill.status-ongoing { background: #dbeafe; color: #1e40af; }
+.karlabs-kitchen-stage-pill.status-ready { background: #dcfce7; color: #166534; }
+.karlabs-kitchen-stage-pill.status-served { background: #ede9fe; color: #5b21b6; }
+.karlabs-kitchen-payment-pill.payment-paid { background: #dcfce7; color: #166534; }
+.karlabs-kitchen-payment-pill.payment-unpaid { background: #fee2e2; color: #991b1b; }
+.karlabs-kitchen-payment-pill.payment-partially_paid { background: #fef3c7; color: #92400e; }
+.karlabs-kitchen-cashier { background: #f2f4f7; color: #475467; }
+
+.karlabs-kitchen-items {
+    min-height: 7rem;
+    flex: 1 1 auto;
+    overflow-y: auto;
+    border-top: 1px solid #eef1f4;
+    border-bottom: 1px solid #eef1f4;
+}
+
+.karlabs-kitchen-item {
+    display: grid;
+    grid-template-columns: 2.35rem minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 0.7rem 0.85rem;
+    border-bottom: 1px dashed #d8dee8;
+}
+
+.karlabs-kitchen-item:last-child {
+    border-bottom: 0;
+}
+
+.karlabs-kitchen-item-quantity {
+    display: flex;
+    height: 2.05rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.55rem;
+    background: #172033;
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 800;
+}
+
+.karlabs-kitchen-item-detail h3 {
+    margin: 0;
+    color: #172033;
+    font-size: 0.84rem;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.karlabs-kitchen-modifiers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.28rem;
+    margin-top: 0.38rem;
+}
+
+.karlabs-kitchen-modifiers span {
+    padding: 0.22rem 0.38rem;
+    border: 1px solid #dce3e0;
+    border-radius: 0.4rem;
+    background: #f8fafc;
+    color: #475467;
+    font-size: 0.61rem;
+    line-height: 1.2;
+}
+
+.karlabs-kitchen-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.35rem;
+    margin-top: 0.42rem;
+    padding: 0.42rem 0.5rem;
+    border: 1px solid #fca5a5;
+    border-radius: 0.45rem;
+    background: #fff1f2;
+    color: #9f1239;
+    font-size: 0.68rem;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.karlabs-kitchen-card-footer {
+    display: grid;
+    grid-template-columns: minmax(7rem, 0.7fr) minmax(9rem, 1.3fr);
+    gap: 0.45rem;
+    padding: 0.65rem 0.75rem 0.75rem;
+}
+
+.karlabs-kitchen-secondary-action,
+.karlabs-kitchen-primary-action {
+    display: inline-flex;
+    min-height: 2.65rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.38rem;
+    padding: 0.45rem 0.65rem;
+    border-radius: 0.62rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    transition: 150ms ease;
+}
+
+.karlabs-kitchen-secondary-action {
+    border: 1px solid #d0d5dd;
+    background: #fff;
+    color: #344054;
+}
+
+.karlabs-kitchen-secondary-action:hover {
+    border-color: #98a2b3;
+    background: #f8fafc;
+}
+
+.karlabs-kitchen-primary-action {
+    border: 1px solid transparent;
+    background: #172033;
+    color: #fff;
+}
+
+.karlabs-kitchen-primary-action.status-ongoing { background: #2563eb; }
+.karlabs-kitchen-primary-action.status-ready { background: #16a34a; }
+.karlabs-kitchen-primary-action.status-served { background: #7c3aed; }
+.karlabs-kitchen-primary-action.status-completed { background: #15803d; }
+
+.karlabs-kitchen-primary-action:disabled {
+    cursor: not-allowed;
+    background: #98a2b3;
+    opacity: 0.7;
+}
+
+.karlabs-kitchen-state {
+    display: flex;
+    min-height: 22rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed #cfd8d4;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.8);
+    color: #667085;
+    text-align: center;
+}
+
+.karlabs-kitchen-state > i {
+    margin-bottom: 0.65rem;
+    color: #16a34a;
+    font-size: 2.4rem;
+}
+
+.karlabs-kitchen-state h3 {
+    margin: 0;
+    color: #344054;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.karlabs-kitchen-state p {
+    margin: 0.3rem 0 0;
+    font-size: 0.75rem;
+}
+
+@media (min-width: 1500px) {
+    .karlabs-kitchen-grid {
+        grid-template-columns: repeat(4, minmax(18rem, 1fr));
+    }
+}
+
+@media (max-width: 1100px) {
+    .karlabs-kitchen-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .karlabs-kitchen-filters {
+        width: 100%;
+        min-width: 0;
+        justify-content: stretch;
+    }
+
+    .karlabs-kitchen-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .karlabs-kitchen-display {
+        padding: 0.55rem;
+        border-radius: 0.75rem;
+    }
+
+    .karlabs-kitchen-header {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .karlabs-kitchen-header-actions {
+        justify-content: flex-end;
+    }
+
+    .karlabs-kitchen-filters {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .karlabs-kitchen-search {
+        min-width: 0;
+    }
+
+    .karlabs-kitchen-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* KAR Labs POS v1.15.1 — direct POS kitchen access and uniform kitchen cards. */
+.karlabs-pos-kitchen-button button {
+    position: relative;
+    border: 1px solid #0f766e;
+    background: #0f766e;
+    color: #fff;
+}
+
+.karlabs-pos-kitchen-button button:hover {
+    border-color: #115e59;
+    background: #115e59;
+}
+
+.karlabs-pos-kitchen-live-dot {
+    width: 0.48rem;
+    height: 0.48rem;
+    margin-right: 0.38rem;
+    flex: 0 0 0.48rem;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    border-radius: 999px;
+    background: #4ade80;
+    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.16);
+}
+
+.karlabs-kitchen-grid {
+    align-items: stretch;
+}
+
+.karlabs-kitchen-card {
+    height: 37rem;
+    max-height: 37rem;
+}
+
+.karlabs-kitchen-stage-pill,
+.karlabs-kitchen-payment-pill,
+.karlabs-kitchen-cashier,
+.karlabs-kitchen-item-count {
+    display: inline-flex;
+    min-height: 1.5rem;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.22rem 0.48rem;
+    border-radius: 999px;
+    font-size: 0.61rem;
+    font-weight: 800;
+}
+
+.karlabs-kitchen-item-count {
+    margin-left: auto;
+    background: #ecfdf3;
+    color: #067647;
+}
+
+.karlabs-kitchen-items {
+    height: 23.5rem;
+    min-height: 23.5rem;
+    max-height: 23.5rem;
+    flex: 0 1 23.5rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    scroll-behavior: smooth;
+}
+
+.karlabs-kitchen-items:focus-visible {
+    outline: 2px solid #16a34a;
+    outline-offset: -2px;
+}
+
+.karlabs-kitchen-items.has-overflow {
+    box-shadow: inset 0 -12px 16px -18px rgba(15, 23, 42, 0.75);
+}
+
+.karlabs-kitchen-items::-webkit-scrollbar {
+    width: 0.5rem;
+}
+
+.karlabs-kitchen-items::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+.karlabs-kitchen-items::-webkit-scrollbar-thumb {
+    border: 0.12rem solid #f1f5f9;
+    border-radius: 999px;
+    background: #94a3b8;
+}
+
+.karlabs-kitchen-items::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+}
+
+.karlabs-kitchen-item {
+    min-height: 4.7rem;
+}
+
+@media (max-width: 1100px) {
+    .karlabs-kitchen-card {
+        height: 35rem;
+        max-height: 35rem;
+    }
+
+    .karlabs-kitchen-items {
+        height: 21.5rem;
+        min-height: 21.5rem;
+        max-height: 21.5rem;
+        flex-basis: 21.5rem;
+    }
+}
+
+@media (max-width: 760px) {
+    .karlabs-kitchen-card {
+        height: 34rem;
+        max-height: 34rem;
+    }
+
+    .karlabs-kitchen-items {
+        height: 20rem;
+        min-height: 20rem;
+        max-height: 20rem;
+        flex-basis: 20rem;
+    }
+
+    .karlabs-kitchen-item-count {
+        margin-left: 0;
+    }
+}
+
+/* KAR Labs POS v1.15.2 — integrated POS ↔ Kitchen slide workspace. */
+.karlabs-pos-workspace-stage {
+    position: relative;
+    min-height: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+}
+
+.karlabs-pos-view-slider {
+    display: flex;
+    width: 200%;
+    height: 100%;
+    min-height: 0;
+    transform: translate3d(0, 0, 0);
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+.karlabs-pos-view-slider.show-kitchen {
+    transform: translate3d(-50%, 0, 0);
+}
+
+.karlabs-pos-view {
+    width: 50%;
+    min-width: 0;
+    min-height: 0;
+    flex: 0 0 50%;
+}
+
+.karlabs-pos-view-cashier,
+.karlabs-pos-view-kitchen {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Match the cashier header actions to the dashboard green identity. */
+.karlabs-pos-workspace .karlabs-pos-header-actions .ns-button.default > button,
+.karlabs-pos-workspace .karlabs-pos-header-actions .ns-button.success > button {
+    border-color: var(--karlabs-green) !important;
+    background: var(--karlabs-green) !important;
+    color: #fff !important;
+}
+
+.karlabs-pos-workspace .karlabs-pos-header-actions .ns-button.default > button:hover,
+.karlabs-pos-workspace .karlabs-pos-header-actions .ns-button.success > button:hover,
+.karlabs-pos-workspace .karlabs-pos-header-actions .karlabs-pos-orders-workspace-button.is-active > button {
+    border-color: var(--karlabs-green-strong) !important;
+    background: var(--karlabs-green-strong) !important;
+    color: #fff !important;
+}
+
+.karlabs-pos-orders-workspace-button.is-active > button {
+    box-shadow: 0 0 0 3px var(--karlabs-green-soft), 0 4px 10px rgba(15, 23, 42, 0.1) !important;
+}
+
+.karlabs-pos-embedded-kitchen-toolbar {
+    display: flex;
+    min-height: 3.15rem;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 0.35rem 0.5rem 0;
+    padding: 0.42rem 0.55rem;
+    border: 1px solid rgba(22, 163, 74, 0.18);
+    border-radius: 0.72rem;
+    background: linear-gradient(135deg, rgba(22, 163, 74, 0.10), rgba(255, 255, 255, 0.94));
+    box-shadow: 0 5px 16px rgba(15, 23, 42, 0.04);
+}
+
+.karlabs-pos-embedded-kitchen-copy {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.karlabs-pos-embedded-kitchen-copy > div {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+}
+
+.karlabs-pos-embedded-kitchen-copy strong {
+    color: #163323;
+    font-size: 0.79rem;
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.karlabs-pos-embedded-kitchen-copy span:not(.karlabs-pos-kitchen-live-dot) {
+    margin-top: 0.12rem;
+    overflow: hidden;
+    color: #667085;
+    font-size: 0.64rem;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.karlabs-pos-return-button {
+    display: inline-flex;
+    min-height: 2.25rem;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid var(--karlabs-green);
+    border-radius: 0.58rem;
+    background: var(--karlabs-green);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    transition: 150ms ease;
+}
+
+.karlabs-pos-return-button:hover {
+    border-color: var(--karlabs-green-strong);
+    background: var(--karlabs-green-strong);
+}
+
+.karlabs-pos-embedded-kitchen-scroll {
+    min-height: 0;
+    flex: 1 1 auto;
+    overflow: auto;
+    padding: 0.35rem 0.5rem 0.5rem;
+    overscroll-behavior: contain;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded {
+    min-height: 100%;
+    padding: 0.55rem;
+    border-radius: 0.78rem;
+    background:
+        radial-gradient(circle at top right, rgba(22, 163, 74, 0.07), transparent 22rem),
+        #f7f9f8;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-header {
+    align-items: center;
+    padding: 0.05rem 0.05rem 0.45rem;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-eyebrow {
+    margin-bottom: 0.08rem;
+    font-size: 0.57rem;
+    letter-spacing: 0.1em;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-header h1 {
+    font-size: clamp(1rem, 1.7vw, 1.35rem);
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-header p:not(.karlabs-kitchen-eyebrow) {
+    margin-top: 0.18rem;
+    font-size: 0.64rem;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-header-actions {
+    gap: 0.3rem;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-icon-button {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.5rem;
+    font-size: 0.88rem;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-toolbar {
+    gap: 0.45rem;
+    padding: 0.4rem;
+    border-radius: 0.68rem;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-status-tabs {
+    gap: 0.25rem;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-status-tab {
+    min-height: 2rem;
+    gap: 0.32rem;
+    padding: 0.3rem 0.48rem;
+    border-radius: 0.52rem;
+    font-size: 0.64rem;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-status-tab strong {
+    min-width: 1.25rem;
+    height: 1.25rem;
+    font-size: 0.6rem;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-filters {
+    min-width: min(100%, 22rem);
+    gap: 0.3rem;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-search {
+    min-width: 11rem;
+    padding-inline: 0.5rem;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-search input,
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-filters select {
+    min-height: 2rem;
+    font-size: 0.65rem;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-meta-row {
+    gap: 0.5rem 0.8rem;
+    padding: 0.34rem 0.08rem 0.45rem;
+    font-size: 0.58rem;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-grid {
+    grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr));
+    align-items: stretch;
+    gap: 0.55rem;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-card {
+    height: 27.5rem;
+    max-height: 27.5rem;
+    border-radius: 0.72rem;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-card-header {
+    gap: 0.45rem;
+    padding: 0.55rem 0.6rem 0.42rem;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-order-code {
+    margin-bottom: 0.1rem;
+    font-size: 0.56rem;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-card-header h2 {
+    font-size: 0.83rem;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-order-context {
+    gap: 0.2rem 0.45rem;
+    margin-top: 0.22rem;
+    font-size: 0.57rem;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-timer {
+    min-width: 4.3rem;
+    padding: 0.3rem 0.35rem;
+    border-radius: 0.52rem;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-timer small,
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-timer span {
+    font-size: 0.5rem;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-timer strong {
+    font-size: 0.82rem;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-card-subheader {
+    gap: 0.24rem;
+    padding: 0 0.6rem 0.42rem;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-stage-pill,
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-payment-pill,
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-cashier,
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-item-count {
+    min-height: 1.25rem;
+    padding: 0.15rem 0.34rem;
+    font-size: 0.51rem;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-items {
+    height: 16.1rem;
+    min-height: 16.1rem;
+    max-height: 16.1rem;
+    flex-basis: 16.1rem;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-item {
+    min-height: 3.2rem;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    gap: 0.35rem;
+    padding: 0.42rem 0.55rem;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-item-quantity {
+    height: 1.65rem;
+    border-radius: 0.42rem;
+    font-size: 0.65rem;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-item-detail h3 {
+    font-size: 0.68rem;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-modifiers {
+    gap: 0.18rem;
+    margin-top: 0.22rem;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-modifiers span {
+    padding: 0.14rem 0.26rem;
+    font-size: 0.5rem;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-note {
+    gap: 0.25rem;
+    margin-top: 0.25rem;
+    padding: 0.28rem 0.34rem;
+    font-size: 0.55rem;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-card-footer {
+    grid-template-columns: minmax(5.6rem, 0.75fr) minmax(7rem, 1.25fr);
+    gap: 0.32rem;
+    padding: 0.45rem 0.52rem 0.52rem;
+}
+
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-secondary-action,
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-primary-action {
+    min-height: 2.1rem;
+    gap: 0.28rem;
+    padding: 0.32rem 0.42rem;
+    border-radius: 0.48rem;
+    font-size: 0.57rem;
+}
+
+.karlabs-pos-kitchen-unavailable {
+    display: flex;
+    min-height: 18rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border: 1px dashed #d0d5dd;
+    border-radius: 0.8rem;
+    background: #fff;
+    color: #667085;
+    text-align: center;
+}
+
+.karlabs-pos-kitchen-unavailable i {
+    color: #f59e0b;
+    font-size: 2rem;
+}
+
+.karlabs-pos-kitchen-unavailable strong {
+    color: #344054;
+    font-size: 0.9rem;
+}
+
+.karlabs-pos-kitchen-unavailable span {
+    font-size: 0.7rem;
+}
+
+@media (max-width: 1100px) {
+    .karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-card {
+        height: 26rem;
+        max-height: 26rem;
+    }
+
+    .karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-items {
+        height: 14.8rem;
+        min-height: 14.8rem;
+        max-height: 14.8rem;
+        flex-basis: 14.8rem;
+    }
+}
+
+@media (max-width: 820px) {
+    .karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .karlabs-pos-embedded-kitchen-copy span:not(.karlabs-pos-kitchen-live-dot) {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .karlabs-pos-view-slider {
+        transition: none;
+    }
+}
+
+.karlabs-kitchen-back-to-pos {
+    display: inline-flex;
+    min-height: 2rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    padding: 0.3rem 0.55rem;
+    border: 1px solid var(--karlabs-green);
+    border-radius: 0.5rem;
+    background: var(--karlabs-green);
+    color: #fff;
+    font-size: 0.62rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.karlabs-kitchen-back-to-pos:hover {
+    border-color: var(--karlabs-green-strong);
+    background: var(--karlabs-green-strong);
+}
+
+/* KAR Labs POS v1.15.3 — thermal print profiles & restaurant print defaults. */
+.karlabs-receipt-paper {
+    width: min(100%, var(--karlabs-receipt-width, 80mm));
+    max-width: var(--karlabs-receipt-width, 80mm);
+}
+
+.karlabs-thermal-receipt.density-compact {
+    font-size: 10.5px;
+    line-height: 1.28;
+}
+
+.karlabs-thermal-receipt.density-compact .karlabs-thermal-meta,
+.karlabs-thermal-receipt.density-compact .karlabs-thermal-items thead td,
+.karlabs-thermal-receipt.density-compact .karlabs-thermal-note {
+    font-size: 9.5px;
+}
+
+.karlabs-thermal-receipt.density-compact .karlabs-thermal-item-unit,
+.karlabs-thermal-receipt.density-compact .karlabs-thermal-footer,
+.karlabs-thermal-receipt.density-compact .karlabs-thermal-item-modifiers,
+.karlabs-thermal-receipt.density-compact .karlabs-thermal-item-note {
+    font-size: 9px;
+}
+
+.karlabs-thermal-receipt.density-comfortable {
+    font-size: 12.25px;
+    line-height: 1.42;
+}
+
+.karlabs-thermal-receipt.density-comfortable .karlabs-thermal-meta,
+.karlabs-thermal-receipt.density-comfortable .karlabs-thermal-items thead td,
+.karlabs-thermal-receipt.density-comfortable .karlabs-thermal-note {
+    font-size: 11px;
+}
+
+.karlabs-thermal-receipt.density-comfortable .karlabs-thermal-item-unit,
+.karlabs-thermal-receipt.density-comfortable .karlabs-thermal-footer,
+.karlabs-thermal-receipt.density-comfortable .karlabs-thermal-item-modifiers,
+.karlabs-thermal-receipt.density-comfortable .karlabs-thermal-item-note {
+    font-size: 10.5px;
+}
+
+.karlabs-receipt-paper.karlabs-paper-58 .karlabs-thermal-title {
+    font-size: 1.2rem;
+}
+
+.karlabs-receipt-paper.karlabs-paper-58 .karlabs-thermal-logo {
+    max-height: 44px;
+}
+
+.karlabs-receipt-paper.karlabs-paper-58 .karlabs-thermal-meta-row,
+.karlabs-receipt-paper.karlabs-paper-58 .karlabs-thermal-summary-row,
+.karlabs-receipt-paper.karlabs-paper-58 .karlabs-thermal-payment-row {
+    gap: 0.35rem;
+}
+
+.karlabs-receipt-paper.karlabs-paper-58 .karlabs-thermal-items td:last-child {
+    padding-left: 0.25rem;
+}
+
+.karlabs-kitchen-autoprint-frame {
+    position: fixed !important;
+    width: 1px !important;
+    height: 1px !important;
+    left: -10000px !important;
+    top: -10000px !important;
+    border: 0 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+@media print {
+    .karlabs-receipt-document {
+        width: var(--karlabs-receipt-width, 80mm) !important;
+        max-width: var(--karlabs-receipt-width, 80mm) !important;
+        min-height: 0 !important;
+    }
+
+    .karlabs-receipt-paper {
+        width: var(--karlabs-receipt-width, 80mm) !important;
+        max-width: var(--karlabs-receipt-width, 80mm) !important;
+        padding: 2.5mm !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+    }
+
+    .karlabs-receipt-paper.karlabs-paper-58 {
+        padding: 2mm !important;
+    }
+
+    .karlabs-thermal-receipt.density-compact {
+        font-size: 9px !important;
+    }
+
+    .karlabs-thermal-receipt.density-standard {
+        font-size: 10px !important;
+    }
+
+    .karlabs-thermal-receipt.density-comfortable {
+        font-size: 10.8px !important;
+    }
+}
+
+/* KAR Labs POS v1.15.4 — Cash Calculator Compact Layout Recovery
+   Root cause fixed: the previous compact calculator rules stopped at 1400px wide,
+   causing desktop/tab browser viewports above that width to fall back to the legacy
+   one-column keypad. This recovery establishes a stable Customer Account-inspired
+   layout for every POS viewport >= 768px, then scales it down for short tablets. */
+@media (min-width: 768px) {
+    .karlabs-pos-payment-shell.karlabs-inline-payment-layout .ns-payment-wrapper {
+        min-height: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .karlabs-pos-payment-shell .karlabs-cash-calculator-recovered {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        gap: 0.5rem !important;
+        padding: 0.5rem !important;
+        overflow: hidden !important;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-payment-summary-section {
+        flex: 0 0 auto !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-payment-stats-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-auto-flow: row !important;
+        gap: 0.42rem !important;
+        width: 100% !important;
+    }
+
+    .karlabs-cash-calculator-recovered #details,
+    .karlabs-cash-calculator-recovered #discount,
+    .karlabs-cash-calculator-recovered #paid,
+    .karlabs-cash-calculator-recovered #change,
+    .karlabs-cash-calculator-recovered #screen {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        min-width: 0 !important;
+        min-height: 3.25rem !important;
+        height: 3.25rem !important;
+        padding: 0.5rem 0.7rem !important;
+        margin: 0 !important;
+        border-radius: 0.6rem !important;
+        font-size: 1rem !important;
+        line-height: 1.1 !important;
+        overflow: hidden !important;
+    }
+
+    .karlabs-cash-calculator-recovered #screen {
+        grid-column: 1 / -1 !important;
+    }
+
+    .karlabs-cash-calculator-recovered #details span:first-child,
+    .karlabs-cash-calculator-recovered #discount span:first-child,
+    .karlabs-cash-calculator-recovered #paid span:first-child,
+    .karlabs-cash-calculator-recovered #change span:first-child,
+    .karlabs-cash-calculator-recovered #screen span:first-child {
+        flex: 0 0 auto !important;
+        font-size: 0.9rem !important;
+        font-weight: 600 !important;
+        white-space: nowrap !important;
+    }
+
+    .karlabs-cash-calculator-recovered #details span:last-child,
+    .karlabs-cash-calculator-recovered #discount span:last-child,
+    .karlabs-cash-calculator-recovered #paid span:last-child,
+    .karlabs-cash-calculator-recovered #change span:last-child,
+    .karlabs-cash-calculator-recovered #screen span:last-child {
+        min-width: 0 !important;
+        margin-left: 0.55rem !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        text-align: right !important;
+        font-size: 1rem !important;
+        font-weight: 700 !important;
+        white-space: nowrap !important;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-payment-keypad-section {
+        display: flex !important;
+        flex: 1 1 auto !important;
+        width: 100% !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-cash-calculator-grid {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) clamp(10rem, 20%, 14rem) !important;
+        grid-template-rows: minmax(0, 1fr) 3.4rem !important;
+        grid-template-areas:
+            "numpad shortcuts"
+            "full submit" !important;
+        gap: 0.45rem !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        align-items: stretch !important;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-account-style-numpad {
+        grid-area: numpad !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        height: 100% !important;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-payment-numpad {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        grid-template-rows: repeat(4, minmax(3rem, 1fr)) !important;
+        grid-auto-flow: row !important;
+        gap: 0.4rem !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-payment-numpad > .ns-numpad-key {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: auto !important;
+        min-width: 0 !important;
+        min-height: 3rem !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0.4rem !important;
+        border-radius: 0.58rem !important;
+        font-size: 1rem !important;
+        font-weight: 700 !important;
+        line-height: 1 !important;
+        touch-action: manipulation;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-payment-numpad > .ns-numpad-key span,
+    .karlabs-cash-calculator-recovered .karlabs-payment-numpad > .ns-numpad-key i {
+        font-size: 1rem !important;
+        font-weight: 700 !important;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-cash-shortcut-stack {
+        grid-area: shortcuts !important;
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: repeat(5, minmax(3rem, 1fr)) !important;
+        grid-auto-flow: row !important;
+        gap: 0.4rem !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        height: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-account-shortcut-button {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 3rem !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0.4rem 0.5rem !important;
+        border-radius: 0.58rem !important;
+        font-size: 0.9rem !important;
+        font-weight: 700 !important;
+        line-height: 1 !important;
+        overflow: hidden !important;
+        touch-action: manipulation;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-account-shortcut-button span {
+        display: block !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+        font-size: 0.9rem !important;
+        font-weight: 700 !important;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-account-action-button {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 3.4rem !important;
+        height: 3.4rem !important;
+        margin: 0 !important;
+        padding: 0.45rem 0.7rem !important;
+        border-radius: 0.6rem !important;
+        gap: 0.4rem !important;
+        font-size: 0.92rem !important;
+        font-weight: 700 !important;
+        line-height: 1 !important;
+        touch-action: manipulation;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-account-action-button span,
+    .karlabs-cash-calculator-recovered .karlabs-account-action-button i {
+        font-size: 0.92rem !important;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-full-payment-button {
+        grid-area: full !important;
+        grid-column: auto !important;
+        grid-row: auto !important;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-inline-submit-button {
+        grid-area: submit !important;
+        grid-column: auto !important;
+        grid-row: auto !important;
+        background: #16a34a !important;
+        border-color: #15803d !important;
+        color: #fff !important;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-inline-submit-button:hover:not(:disabled) {
+        background: #15803d !important;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-inline-submit-button:disabled {
+        cursor: not-allowed !important;
+        opacity: 0.48 !important;
+        background: #94a3b8 !important;
+        border-color: #94a3b8 !important;
+    }
+
+    .karlabs-pos-payment-shell.karlabs-inline-payment-ready .ns-payment-footer {
+        display: none !important;
+    }
+}
+
+/* Tablet landscape / short-browser refinement. */
+@media (min-width: 768px) and (max-height: 760px) {
+    .karlabs-pos-payment-shell .karlabs-cash-calculator-recovered {
+        gap: 0.36rem !important;
+        padding: 0.36rem !important;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-payment-stats-grid {
+        gap: 0.3rem !important;
+    }
+
+    .karlabs-cash-calculator-recovered #details,
+    .karlabs-cash-calculator-recovered #discount,
+    .karlabs-cash-calculator-recovered #paid,
+    .karlabs-cash-calculator-recovered #change,
+    .karlabs-cash-calculator-recovered #screen {
+        min-height: 2.75rem !important;
+        height: 2.75rem !important;
+        padding: 0.35rem 0.55rem !important;
+    }
+
+    .karlabs-cash-calculator-recovered #details span:first-child,
+    .karlabs-cash-calculator-recovered #discount span:first-child,
+    .karlabs-cash-calculator-recovered #paid span:first-child,
+    .karlabs-cash-calculator-recovered #change span:first-child,
+    .karlabs-cash-calculator-recovered #screen span:first-child {
+        font-size: 0.78rem !important;
+    }
+
+    .karlabs-cash-calculator-recovered #details span:last-child,
+    .karlabs-cash-calculator-recovered #discount span:last-child,
+    .karlabs-cash-calculator-recovered #paid span:last-child,
+    .karlabs-cash-calculator-recovered #change span:last-child,
+    .karlabs-cash-calculator-recovered #screen span:last-child {
+        font-size: 0.88rem !important;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-cash-calculator-grid {
+        grid-template-columns: minmax(0, 1fr) clamp(9.25rem, 19%, 11.5rem) !important;
+        grid-template-rows: minmax(0, 1fr) 2.85rem !important;
+        gap: 0.32rem !important;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-payment-numpad,
+    .karlabs-cash-calculator-recovered .karlabs-cash-shortcut-stack {
+        gap: 0.28rem !important;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-payment-numpad {
+        grid-template-rows: repeat(4, minmax(2.35rem, 1fr)) !important;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-cash-shortcut-stack {
+        grid-template-rows: repeat(5, minmax(2.35rem, 1fr)) !important;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-payment-numpad > .ns-numpad-key,
+    .karlabs-cash-calculator-recovered .karlabs-account-shortcut-button {
+        min-height: 2.35rem !important;
+        border-radius: 0.48rem !important;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-payment-numpad > .ns-numpad-key,
+    .karlabs-cash-calculator-recovered .karlabs-payment-numpad > .ns-numpad-key span,
+    .karlabs-cash-calculator-recovered .karlabs-payment-numpad > .ns-numpad-key i {
+        font-size: 0.88rem !important;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-account-shortcut-button,
+    .karlabs-cash-calculator-recovered .karlabs-account-shortcut-button span {
+        font-size: 0.78rem !important;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-account-action-button {
+        min-height: 2.85rem !important;
+        height: 2.85rem !important;
+        border-radius: 0.5rem !important;
+        font-size: 0.8rem !important;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-account-action-button span,
+    .karlabs-cash-calculator-recovered .karlabs-account-action-button i {
+        font-size: 0.8rem !important;
+    }
+}
+
+/* Narrow tablets: preserve the same structure, only reduce the shortcut column. */
+@media (min-width: 768px) and (max-width: 1050px) {
+    .karlabs-cash-calculator-recovered .karlabs-cash-calculator-grid {
+        grid-template-columns: minmax(0, 1fr) 9.5rem !important;
+    }
+}
+
+/* KAR Labs POS v1.15.5 — Thermal print centering + tablet transaction UX parity. */
+.karlabs-receipt-document {
+    width: 100%;
+    max-width: none;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.karlabs-receipt-paper {
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+@media print {
+    /* Keep an 80/58 mm receipt centered even when the selected test printer uses
+       a wider physical sheet (for example 10 x 15 cm). On a real thermal roll,
+       the page and receipt widths are equal so this naturally becomes full width. */
+    .karlabs-receipt-document {
+        width: 100% !important;
+        max-width: none !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: flex-start !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+    }
+
+    .karlabs-receipt-paper {
+        box-sizing: border-box !important;
+        flex: 0 0 var(--karlabs-receipt-width, 80mm) !important;
+        width: var(--karlabs-receipt-width, 80mm) !important;
+        max-width: var(--karlabs-receipt-width, 80mm) !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+}
+
+/* Tablet modifier popup: use dynamic viewport height and reserve the footer so
+   Add Item / Update Item never falls behind Chrome's bottom viewport area. */
+@media (min-width: 768px) and (max-width: 1366px) and (orientation: landscape),
+       (min-width: 768px) and (pointer: coarse) and (orientation: landscape) {
+    .karlabs-modifier-popup {
+        width: calc(100vw - 0.75rem) !important;
+        max-width: 68rem !important;
+        height: calc(100vh - 0.75rem) !important;
+        height: calc(100dvh - 0.75rem) !important;
+        max-height: calc(100vh - 0.75rem) !important;
+        max-height: calc(100dvh - 0.75rem) !important;
+        margin: 0.375rem auto !important;
+        overflow: hidden !important;
+        border-radius: 0.75rem !important;
+    }
+
+    .karlabs-modifier-header {
+        flex: 0 0 auto !important;
+        min-height: 2.75rem !important;
+        padding: 0.45rem 0.7rem !important;
+    }
+
+    .karlabs-modifier-header p {
+        font-size: 0.62rem !important;
+        line-height: 1.05 !important;
+    }
+
+    .karlabs-modifier-header h2 {
+        margin-top: 0.08rem !important;
+        font-size: 1rem !important;
+        line-height: 1.1 !important;
+    }
+
+    .karlabs-modifier-scroll-area {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        overflow-y: auto !important;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .karlabs-modifier-layout {
+        grid-template-columns: minmax(0, 1fr) 14.5rem !important;
+        min-height: 100% !important;
+    }
+
+    .karlabs-modifier-options-pane {
+        padding: 0.55rem !important;
+    }
+
+    .karlabs-modifier-options-pane > * + * {
+        margin-top: 0.55rem !important;
+    }
+
+    .karlabs-modifier-popup .karlabs-modifier-group {
+        padding: 0.5rem !important;
+        border-radius: 0.6rem !important;
+    }
+
+    .karlabs-modifier-popup .karlabs-modifier-group .mb-2 {
+        margin-bottom: 0.35rem !important;
+    }
+
+    .karlabs-modifier-popup .karlabs-modifier-group h3 {
+        font-size: 0.82rem !important;
+        line-height: 1.1 !important;
+    }
+
+    .karlabs-modifier-popup .karlabs-modifier-group p.text-xs {
+        font-size: 0.62rem !important;
+        line-height: 1.15 !important;
+    }
+
+    .karlabs-modifier-required {
+        min-height: 1.2rem !important;
+        padding: 0.08rem 0.38rem !important;
+        font-size: 0.58rem !important;
+    }
+
+    .karlabs-modifier-popup .karlabs-modifier-option {
+        min-height: 2.4rem !important;
+        padding: 0.32rem 0.48rem !important;
+        border-radius: 0.52rem !important;
+        gap: 0.05rem !important;
+        font-size: 0.76rem !important;
+    }
+
+    .karlabs-modifier-popup .karlabs-modifier-option .text-xs {
+        font-size: 0.6rem !important;
+    }
+
+    .karlabs-modifier-popup textarea {
+        min-height: 3.1rem !important;
+        height: 3.1rem !important;
+        padding: 0.45rem 0.55rem !important;
+        font-size: 0.72rem !important;
+        line-height: 1.2 !important;
+    }
+
+    .karlabs-modifier-summary {
+        padding: 0.65rem !important;
+        font-size: 0.76rem !important;
+    }
+
+    .karlabs-modifier-summary h3 {
+        margin-bottom: 0.55rem !important;
+        font-size: 0.9rem !important;
+    }
+
+    .karlabs-modifier-summary .space-y-2 > * + * {
+        margin-top: 0.35rem !important;
+    }
+
+    .karlabs-modifier-final-price {
+        margin-top: 0.35rem !important;
+        padding: 0.5rem !important;
+        font-size: 0.78rem !important;
+    }
+
+    .karlabs-modifier-footer {
+        position: relative !important;
+        z-index: 5 !important;
+        flex: 0 0 auto !important;
+        min-height: 3.15rem !important;
+        padding: 0.35rem 0.55rem !important;
+        gap: 0.45rem !important;
+        background: rgba(255, 255, 255, 0.98) !important;
+    }
+
+    .karlabs-modifier-cancel,
+    .karlabs-modifier-confirm {
+        min-height: 2.45rem !important;
+        height: 2.45rem !important;
+        padding: 0.32rem 0.62rem !important;
+        border-radius: 0.52rem !important;
+        font-size: 0.76rem !important;
+        line-height: 1 !important;
+    }
+
+    .karlabs-modifier-confirm {
+        min-width: 16rem !important;
+        max-width: min(48%, 20rem) !important;
+    }
+
+    .karlabs-modifier-confirm strong {
+        padding-left: 0.45rem !important;
+        font-size: 0.76rem !important;
+    }
+}
+
+/* Tablet landscape payment geometry mirrors the desktop calculator rather than
+   falling into an independently stretched tablet composition. */
+@media (min-width: 768px) and (max-width: 1366px) and (orientation: landscape),
+       (min-width: 768px) and (pointer: coarse) and (orientation: landscape) {
+    .karlabs-pos-payment-popup {
+        padding: 0.25rem !important;
+    }
+
+    .karlabs-pos-payment-shell {
+        width: 100% !important;
+        height: 100% !important;
+        max-width: none !important;
+        max-height: 100% !important;
+        overflow: hidden !important;
+        border-radius: 0.72rem !important;
+    }
+
+    .karlabs-pos-payment-shell > div:first-child {
+        width: 8.6rem !important;
+        flex: 0 0 8.6rem !important;
+    }
+
+    .karlabs-pos-payment-shell .ns-payment-wrapper {
+        min-height: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .karlabs-pos-payment-shell .karlabs-cash-calculator-recovered {
+        gap: 0.32rem !important;
+        padding: 0.32rem !important;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-payment-stats-grid {
+        gap: 0.28rem !important;
+    }
+
+    .karlabs-cash-calculator-recovered #details,
+    .karlabs-cash-calculator-recovered #discount,
+    .karlabs-cash-calculator-recovered #paid,
+    .karlabs-cash-calculator-recovered #change,
+    .karlabs-cash-calculator-recovered #screen {
+        min-height: 2.55rem !important;
+        height: 2.55rem !important;
+        padding: 0.3rem 0.48rem !important;
+        border-radius: 0.48rem !important;
+    }
+
+    .karlabs-cash-calculator-recovered #details span:first-child,
+    .karlabs-cash-calculator-recovered #discount span:first-child,
+    .karlabs-cash-calculator-recovered #paid span:first-child,
+    .karlabs-cash-calculator-recovered #change span:first-child,
+    .karlabs-cash-calculator-recovered #screen span:first-child {
+        font-size: 0.72rem !important;
+    }
+
+    .karlabs-cash-calculator-recovered #details span:last-child,
+    .karlabs-cash-calculator-recovered #discount span:last-child,
+    .karlabs-cash-calculator-recovered #paid span:last-child,
+    .karlabs-cash-calculator-recovered #change span:last-child,
+    .karlabs-cash-calculator-recovered #screen span:last-child {
+        font-size: 0.84rem !important;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-cash-calculator-grid {
+        grid-template-columns: minmax(0, 1fr) clamp(8.75rem, 16.5%, 10rem) !important;
+        grid-template-rows: minmax(0, 1fr) 2.7rem !important;
+        gap: 0.3rem !important;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-payment-numpad {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        grid-template-rows: repeat(4, minmax(2.35rem, 1fr)) !important;
+        gap: 0.28rem !important;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-cash-shortcut-stack {
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: repeat(5, minmax(2.35rem, 1fr)) !important;
+        gap: 0.28rem !important;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-payment-numpad > .ns-numpad-key,
+    .karlabs-cash-calculator-recovered .karlabs-account-shortcut-button {
+        min-height: 2.35rem !important;
+        height: auto !important;
+        border-radius: 0.48rem !important;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-payment-numpad > .ns-numpad-key,
+    .karlabs-cash-calculator-recovered .karlabs-payment-numpad > .ns-numpad-key span,
+    .karlabs-cash-calculator-recovered .karlabs-payment-numpad > .ns-numpad-key i {
+        font-size: 0.84rem !important;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-account-shortcut-button,
+    .karlabs-cash-calculator-recovered .karlabs-account-shortcut-button span {
+        font-size: 0.72rem !important;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-account-action-button {
+        min-height: 2.7rem !important;
+        height: 2.7rem !important;
+        border-radius: 0.5rem !important;
+        font-size: 0.76rem !important;
+    }
+
+    .karlabs-cash-calculator-recovered .karlabs-account-action-button span,
+    .karlabs-cash-calculator-recovered .karlabs-account-action-button i {
+        font-size: 0.76rem !important;
+    }
+}
+
+/* KAR Labs POS v1.15.6 — Kitchen card touch-scroll chaining hotfix.
+   Tablet users must be able to pan the embedded Kitchen Display even when the
+   gesture starts on an order card. Only an actually overflowing menu list
+   should become its own scroll surface. */
+.karlabs-pos-embedded-kitchen-scroll,
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded,
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-grid,
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-card {
+    touch-action: pan-y !important;
+    overscroll-behavior-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* A card with <= 5 menu lines must not create an invisible nested scroll area. */
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-items:not(.has-overflow) {
+    overflow-y: hidden !important;
+    touch-action: pan-y !important;
+    overscroll-behavior-y: auto !important;
+}
+
+/* For > 5 lines the menu itself remains scrollable, but edge gestures are
+   allowed to chain back to the Kitchen workspace instead of becoming trapped. */
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-items.has-overflow {
+    overflow-y: auto !important;
+    touch-action: pan-y !important;
+    overscroll-behavior-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Buttons remain fast tap targets without disabling vertical page panning
+   when a drag originates immediately around them. */
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-secondary-action,
+.karlabs-pos-view-kitchen .karlabs-kitchen-display.is-embedded .karlabs-kitchen-primary-action {
+    touch-action: manipulation !important;
+}
+
+/* KAR Labs POS v1.15.7 — Dashboard sales date filter + modern compact widget polish. */
+.karlabs-dashboard-shell {
+    --karlabs-dashboard-card-radius: 0.9rem;
+    --karlabs-dashboard-card-border: rgba(15, 23, 42, 0.09);
+    --karlabs-dashboard-muted: #64748b;
+}
+
+.karlabs-dashboard-filter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+    margin: 0 0 0.9rem;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--karlabs-dashboard-card-border);
+    border-radius: var(--karlabs-dashboard-card-radius);
+    background: linear-gradient(135deg, rgba(22, 163, 74, 0.08), rgba(255, 255, 255, 0.96) 42%, rgba(255, 255, 255, 0.98));
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.045);
+}
+
+.karlabs-dashboard-filter-copy,
+.karlabs-dashboard-filter-controls,
+.karlabs-dashboard-date-field {
+    display: flex;
+    align-items: center;
+}
+
+.karlabs-dashboard-filter-copy {
+    min-width: 0;
+    gap: 0.65rem;
+}
+
+.karlabs-dashboard-filter-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.35rem;
+    height: 2.35rem;
+    flex: 0 0 2.35rem;
+    border-radius: 0.72rem;
+    background: var(--karlabs-green);
+    color: #fff;
+    font-size: 1.05rem;
+    box-shadow: 0 7px 16px rgba(22, 163, 74, 0.18);
+}
+
+.karlabs-dashboard-filter-eyebrow {
+    margin: 0 0 0.08rem;
+    color: var(--karlabs-green-strong);
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.085em;
+    text-transform: uppercase;
+}
+
+.karlabs-dashboard-filter-title {
+    margin: 0;
+    color: #1e293b;
+    font-size: 0.9rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.karlabs-dashboard-filter-controls {
+    gap: 0.38rem;
+}
+
+.karlabs-dashboard-date-field {
+    height: 2.35rem;
+    gap: 0.4rem;
+    padding: 0 0.65rem;
+    border: 1px solid rgba(100, 116, 139, 0.25);
+    border-radius: 0.68rem;
+    background: rgba(255, 255, 255, 0.95);
+    color: #475569;
+}
+
+.karlabs-dashboard-date-field input {
+    width: 8.8rem;
+    border: 0 !important;
+    outline: 0 !important;
+    background: transparent !important;
+    color: #1e293b !important;
+    font-size: 0.78rem;
+    font-weight: 700;
+    box-shadow: none !important;
+}
+
+.karlabs-dashboard-date-nav,
+.karlabs-dashboard-today-button,
+.karlabs-dashboard-apply-button {
+    height: 2.35rem;
+    border-radius: 0.68rem;
+    border: 1px solid rgba(100, 116, 139, 0.22);
+    background: rgba(255, 255, 255, 0.94);
+    color: #334155;
+    font-weight: 750;
+    transition: border-color 140ms ease, background 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+.karlabs-dashboard-date-nav {
+    width: 2.35rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.karlabs-dashboard-today-button,
+.karlabs-dashboard-apply-button {
+    padding: 0 0.72rem;
+    font-size: 0.75rem;
+}
+
+.karlabs-dashboard-date-nav:hover:not(:disabled),
+.karlabs-dashboard-today-button:hover,
+.karlabs-dashboard-apply-button:hover,
+.karlabs-dashboard-today-button.is-active {
+    border-color: rgba(22, 163, 74, 0.42);
+    background: rgba(22, 163, 74, 0.1);
+    color: var(--karlabs-green-strong);
+}
+
+.karlabs-dashboard-date-nav:active:not(:disabled),
+.karlabs-dashboard-today-button:active,
+.karlabs-dashboard-apply-button:active {
+    transform: translateY(1px);
+}
+
+.karlabs-dashboard-date-nav:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+}
+
+.karlabs-dashboard-apply-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    border-color: var(--karlabs-green) !important;
+    background: var(--karlabs-green) !important;
+    color: #fff !important;
+}
+
+.karlabs-dashboard-apply-button:hover {
+    background: var(--karlabs-green-strong) !important;
+}
+
+.karlabs-dashboard-grid {
+    align-items: flex-start;
+}
+
+.karlabs-dashboard-grid .ns-drop-zone {
+    margin-bottom: 0.8rem !important;
+}
+
+.karlabs-dashboard-grid .intermediate-dropzone {
+    min-height: 0 !important;
+}
+
+.karlabs-dashboard-widget,
+.karlabs-dashboard-grid .ns-box {
+    border: 1px solid var(--karlabs-dashboard-card-border) !important;
+    border-radius: var(--karlabs-dashboard-card-radius) !important;
+    background: var(--color-box-background, #fff);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.055) !important;
+}
+
+.karlabs-dashboard-widget-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 2.85rem;
+    padding: 0.55rem 0.68rem;
+    border-bottom: 1px solid rgba(100, 116, 139, 0.14);
+    background: linear-gradient(180deg, rgba(248, 250, 252, 0.96), rgba(255, 255, 255, 0.82));
+}
+
+.karlabs-dashboard-widget-header h5 {
+    margin: 0;
+    color: #1e293b;
+    font-size: 0.82rem;
+    font-weight: 800;
+}
+
+.karlabs-dashboard-widget-header p {
+    margin: 0.06rem 0 0;
+    color: var(--karlabs-dashboard-muted);
+    font-size: 0.62rem;
+    line-height: 1.15;
+}
+
+.karlabs-dashboard-widget-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+}
+
+.karlabs-dashboard-widget-actions button,
+.karlabs-dashboard-widget-header button {
+    transform: scale(0.88);
+    transform-origin: center;
+}
+
+.karlabs-dashboard-metric {
+    position: relative;
+    min-height: 6.55rem;
+    overflow: hidden;
+    padding: 0.72rem 0.78rem 0.65rem;
+    border: 1px solid var(--karlabs-dashboard-card-border);
+    border-radius: var(--karlabs-dashboard-card-radius);
+    background: var(--color-box-background, #fff);
+    color: #1e293b;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.055);
+}
+
+.karlabs-dashboard-metric::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0.22rem;
+    background: var(--karlabs-green);
+}
+
+.karlabs-dashboard-metric-incomplete::before {
+    background: #f59e0b;
+}
+
+.karlabs-dashboard-metric-expense::before {
+    background: #6366f1;
+}
+
+.karlabs-dashboard-metric-head,
+.karlabs-dashboard-metric-actions,
+.karlabs-dashboard-metric-foot {
+    display: flex;
+    align-items: center;
+}
+
+.karlabs-dashboard-metric-head {
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.karlabs-dashboard-metric-label {
+    margin: 0;
+    color: #334155;
+    font-size: 0.72rem;
+    font-weight: 800;
+}
+
+.karlabs-dashboard-metric-period {
+    margin: 0.06rem 0 0;
+    color: var(--karlabs-dashboard-muted);
+    font-size: 0.59rem;
+}
+
+.karlabs-dashboard-metric-actions {
+    gap: 0.18rem;
+}
+
+.karlabs-dashboard-metric-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.95rem;
+    height: 1.95rem;
+    border-radius: 0.58rem;
+    background: rgba(22, 163, 74, 0.1);
+    color: var(--karlabs-green-strong);
+    font-size: 0.9rem;
+}
+
+.karlabs-dashboard-metric-incomplete .karlabs-dashboard-metric-icon {
+    background: rgba(245, 158, 11, 0.11);
+    color: #b45309;
+}
+
+.karlabs-dashboard-metric-expense .karlabs-dashboard-metric-icon {
+    background: rgba(99, 102, 241, 0.1);
+    color: #4f46e5;
+}
+
+.karlabs-dashboard-metric-value {
+    margin: 0.38rem 0 0.35rem;
+    color: #0f172a;
+    font-size: 1.55rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.025em;
+}
+
+.karlabs-dashboard-metric-foot {
+    justify-content: space-between;
+    gap: 0.5rem;
+    color: #64748b;
+    font-size: 0.59rem;
+    font-weight: 650;
+}
+
+.karlabs-dashboard-metric-foot span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.karlabs-dashboard-list-body,
+.karlabs-dashboard-orders-body {
+    min-height: 0;
+    background: var(--color-box-background, #fff);
+}
+
+.karlabs-dashboard-list-body {
+    max-height: 15rem;
+    overflow-y: auto;
+}
+
+.karlabs-dashboard-orders-body {
+    height: 15rem;
+    overflow-y: auto;
+}
+
+.karlabs-dashboard-ranking-row,
+.karlabs-dashboard-order-row {
+    display: flex;
+    align-items: center;
+    gap: 0.58rem;
+    min-height: 2.75rem;
+    padding: 0.48rem 0.65rem;
+    border-bottom: 1px solid rgba(100, 116, 139, 0.11);
+    transition: background 130ms ease;
+}
+
+.karlabs-dashboard-ranking-row:last-child,
+.karlabs-dashboard-order-row:last-child {
+    border-bottom: 0;
+}
+
+.karlabs-dashboard-ranking-row:hover,
+.karlabs-dashboard-order-row:hover {
+    background: rgba(22, 163, 74, 0.045);
+}
+
+.karlabs-dashboard-rank {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.55rem;
+    height: 1.55rem;
+    flex: 0 0 1.55rem;
+    border-radius: 0.48rem;
+    background: rgba(22, 163, 74, 0.09);
+    color: var(--karlabs-green-strong);
+    font-size: 0.65rem;
+    font-weight: 900;
+}
+
+.karlabs-dashboard-ranking-main,
+.karlabs-dashboard-order-main {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.karlabs-dashboard-ranking-main strong {
+    display: block;
+    overflow: hidden;
+    color: #334155;
+    font-size: 0.7rem;
+    font-weight: 750;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.karlabs-dashboard-ranking-main small {
+    display: block;
+    margin-top: 0.04rem;
+    color: #94a3b8;
+    font-size: 0.56rem;
+}
+
+.karlabs-dashboard-ranking-value {
+    flex: 0 0 auto;
+    color: #1e293b;
+    font-size: 0.7rem;
+    font-weight: 850;
+}
+
+.karlabs-dashboard-order-row {
+    align-items: flex-start;
+}
+
+.karlabs-dashboard-order-code {
+    color: #1e293b;
+    font-size: 0.74rem;
+    font-weight: 850;
+}
+
+.karlabs-dashboard-order-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.55rem;
+    margin-top: 0.14rem;
+    color: #64748b;
+    font-size: 0.55rem;
+}
+
+.karlabs-dashboard-order-side {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.18rem;
+}
+
+.karlabs-dashboard-order-side strong {
+    color: #1e293b;
+    font-size: 0.72rem;
+    font-weight: 850;
+}
+
+.karlabs-dashboard-order-side span {
+    padding: 0.1rem 0.38rem;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.1);
+    color: #b45309;
+    font-size: 0.52rem;
+    font-weight: 800;
+    text-transform: capitalize;
+}
+
+.karlabs-dashboard-order-side span.is-paid {
+    background: rgba(22, 163, 74, 0.1);
+    color: var(--karlabs-green-strong);
+}
+
+.karlabs-dashboard-empty-state {
+    display: flex;
+    min-height: 9rem;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.35rem;
+    color: #94a3b8;
+    font-size: 0.68rem;
+}
+
+.karlabs-dashboard-empty-state > i {
+    font-size: 1.7rem;
+}
+
+.karlabs-dashboard-chart-body {
+    min-height: 11.5rem;
+}
+
+.karlabs-dashboard-chart-widget .foot {
+    margin-inline: 0 !important;
+}
+
+.karlabs-dashboard-chart-widget .foot > div {
+    min-height: 3.2rem;
+}
+
+.karlabs-dashboard-chart-widget .foot h2 {
+    color: #1e293b;
+    font-size: 0.9rem !important;
+}
+
+.karlabs-dashboard-chart-widget .foot span {
+    color: #64748b;
+    font-size: 0.58rem !important;
+}
+
+/* Tablet: two columns with a compact date bar and tighter widget rhythm. */
+@media (min-width: 768px) and (max-width: 1279px) {
+    #dashboard-content {
+        padding-inline: 0.65rem !important;
+    }
+
+    .karlabs-dashboard-filter {
+        margin-bottom: 0.65rem;
+        padding: 0.55rem 0.6rem;
+    }
+
+    .karlabs-dashboard-filter-icon {
+        width: 2.1rem;
+        height: 2.1rem;
+        flex-basis: 2.1rem;
+    }
+
+    .karlabs-dashboard-filter-title {
+        font-size: 0.78rem;
+    }
+
+    .karlabs-dashboard-date-field,
+    .karlabs-dashboard-date-nav,
+    .karlabs-dashboard-today-button,
+    .karlabs-dashboard-apply-button {
+        height: 2.15rem;
+    }
+
+    .karlabs-dashboard-date-nav {
+        width: 2.15rem;
+    }
+
+    .karlabs-dashboard-date-field input {
+        width: 7.6rem;
+        font-size: 0.7rem;
+    }
+
+    .karlabs-dashboard-column {
+        padding-inline: 0.3rem !important;
+    }
+
+    .karlabs-dashboard-grid {
+        margin-inline: -0.3rem !important;
+    }
+
+    .karlabs-dashboard-grid .ns-drop-zone {
+        margin-bottom: 0.6rem !important;
+    }
+
+    .karlabs-dashboard-metric {
+        min-height: 5.9rem;
+        padding: 0.6rem 0.68rem 0.55rem;
+    }
+
+    .karlabs-dashboard-metric-value {
+        font-size: 1.3rem;
+    }
+
+    .karlabs-dashboard-list-body,
+    .karlabs-dashboard-orders-body {
+        max-height: 12.5rem;
+        height: 12.5rem;
+    }
+
+    .karlabs-dashboard-ranking-row,
+    .karlabs-dashboard-order-row {
+        min-height: 2.45rem;
+        padding: 0.4rem 0.52rem;
+    }
+
+    .karlabs-dashboard-chart-body {
+        min-height: 9.5rem;
+        padding: 0.5rem !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .karlabs-dashboard-filter {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .karlabs-dashboard-filter-controls {
+        width: 100%;
+    }
+
+    .karlabs-dashboard-date-field {
+        flex: 1 1 auto;
+    }
+
+    .karlabs-dashboard-date-field input {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+[data-theme="dark"] .karlabs-dashboard-filter,
+html.dark .karlabs-dashboard-filter,
+[data-theme="dark"] .karlabs-dashboard-widget,
+html.dark .karlabs-dashboard-widget,
+[data-theme="dark"] .karlabs-dashboard-metric,
+html.dark .karlabs-dashboard-metric,
+[data-theme="dark"] .karlabs-dashboard-grid .ns-box,
+html.dark .karlabs-dashboard-grid .ns-box {
+    --karlabs-dashboard-card-border: rgba(148, 163, 184, 0.18);
+    --karlabs-dashboard-muted: #94a3b8;
+    background: rgba(15, 23, 42, 0.88);
+    color: #e2e8f0;
+}
+
+[data-theme="dark"] .karlabs-dashboard-filter,
+html.dark .karlabs-dashboard-filter {
+    background: linear-gradient(135deg, rgba(22, 163, 74, 0.12), rgba(15, 23, 42, 0.94) 45%);
+}
+
+[data-theme="dark"] .karlabs-dashboard-widget-header,
+html.dark .karlabs-dashboard-widget-header {
+    background: rgba(30, 41, 59, 0.72);
+}
+
+[data-theme="dark"] .karlabs-dashboard-filter-title,
+html.dark .karlabs-dashboard-filter-title,
+[data-theme="dark"] .karlabs-dashboard-widget-header h5,
+html.dark .karlabs-dashboard-widget-header h5,
+[data-theme="dark"] .karlabs-dashboard-metric-label,
+html.dark .karlabs-dashboard-metric-label,
+[data-theme="dark"] .karlabs-dashboard-metric-value,
+html.dark .karlabs-dashboard-metric-value,
+[data-theme="dark"] .karlabs-dashboard-ranking-main strong,
+html.dark .karlabs-dashboard-ranking-main strong,
+[data-theme="dark"] .karlabs-dashboard-ranking-value,
+html.dark .karlabs-dashboard-ranking-value,
+[data-theme="dark"] .karlabs-dashboard-order-code,
+html.dark .karlabs-dashboard-order-code,
+[data-theme="dark"] .karlabs-dashboard-order-side strong,
+html.dark .karlabs-dashboard-order-side strong,
+[data-theme="dark"] .karlabs-dashboard-chart-widget .foot h2,
+html.dark .karlabs-dashboard-chart-widget .foot h2 {
+    color: #e2e8f0 !important;
+}
+
+[data-theme="dark"] .karlabs-dashboard-date-field,
+html.dark .karlabs-dashboard-date-field,
+[data-theme="dark"] .karlabs-dashboard-date-nav,
+html.dark .karlabs-dashboard-date-nav,
+[data-theme="dark"] .karlabs-dashboard-today-button,
+html.dark .karlabs-dashboard-today-button,
+[data-theme="dark"] .karlabs-dashboard-apply-button,
+html.dark .karlabs-dashboard-apply-button {
+    border-color: rgba(148, 163, 184, 0.22);
+    background: rgba(30, 41, 59, 0.85);
+    color: #e2e8f0;
+}
+
+[data-theme="dark"] .karlabs-dashboard-date-field input,
+html.dark .karlabs-dashboard-date-field input {
+    color: #e2e8f0 !important;
+}
+
+.karlabs-dashboard-profile-avatar {
+    height: 7.25rem;
+}
+
+.karlabs-dashboard-profile-avatar > div {
+    border-width: 3px !important;
+    box-shadow: 0 7px 18px rgba(15, 23, 42, 0.08) !important;
+}
+
+.karlabs-dashboard-profile-row {
+    min-height: 2.45rem;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.42rem 0.65rem !important;
+    font-size: 0.68rem;
+}
+
+.karlabs-dashboard-profile-row span:last-child {
+    text-align: right;
+    font-weight: 750;
+}
+
+.karlabs-dashboard-core-body > div:first-child {
+    padding: 0.75rem !important;
+    border-radius: 0.72rem !important;
+}
+
+.karlabs-dashboard-core-body h3 {
+    font-size: 0.92rem !important;
+    line-height: 1.35 !important;
+}
+
+.karlabs-dashboard-core-body p,
+.karlabs-dashboard-core-body span {
+    font-size: 0.66rem;
+    line-height: 1.45;
+}
+
+@media (min-width: 768px) and (max-width: 1279px) {
+    .karlabs-dashboard-profile-avatar {
+        height: 6.1rem;
+    }
+
+    .karlabs-dashboard-profile-row {
+        min-height: 2.15rem;
+        padding-block: 0.34rem !important;
+        font-size: 0.62rem;
+    }
+}

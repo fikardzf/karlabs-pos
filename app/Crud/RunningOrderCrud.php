@@ -19,6 +19,7 @@ class RunningOrderCrud extends HoldOrderCrud
             Order::PROCESSING_PENDING,
             Order::PROCESSING_ONGOING,
             Order::PROCESSING_READY,
+            Order::PROCESSING_SERVED,
         ] );
         $query->whereNotIn( 'payment_status', [
             Order::PAYMENT_HOLD,

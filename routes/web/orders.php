@@ -1,8 +1,16 @@
 <?php
 
+use App\Http\Controllers\Dashboard\KitchenController;
 use App\Http\Controllers\Dashboard\OrdersController;
+use App\Http\Middleware\NsRestrictMiddleware;
 use Illuminate\Support\Facades\Route;
 
+Route::get( '/orders/kitchen', [ KitchenController::class, 'index' ] )
+    ->middleware( NsRestrictMiddleware::arguments( 'nexopos.manage.kitchen' ) )
+    ->name( ns()->routeName( 'ns.dashboard.orders-kitchen' ) );
+Route::get( '/orders/kitchen/ticket/{order}', [ KitchenController::class, 'ticket' ] )
+    ->middleware( NsRestrictMiddleware::arguments( 'nexopos.manage.kitchen' ) )
+    ->name( ns()->routeName( 'ns.dashboard.orders-kitchen-ticket' ) );
 Route::get( '/orders', [ OrdersController::class, 'listOrders' ] )->name( ns()->routeName( 'ns.dashboard.orders' ) );
 Route::get( '/orders/instalments', [ OrdersController::class, 'listInstalments' ] )->name( ns()->routeName( 'ns.dashboard.orders-instalments' ) );
 Route::get( '/orders/payments-types', [ OrdersController::class, 'listPaymentsTypes' ] )->name( ns()->routeName( 'ns.dashboard.orders-payments-types' ) );

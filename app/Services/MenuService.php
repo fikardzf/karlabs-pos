@@ -41,13 +41,19 @@ class MenuService
                 label: __( 'Orders' ),
                 icon: 'la-list-ol',
                 identifier: 'orders',
-                permissions: [ 'nexopos.read.orders', 'nexopos.deliver.orders' ],
+                permissions: [ 'nexopos.read.orders', 'nexopos.deliver.orders', 'nexopos.manage.kitchen' ],
                 childrens: AsideMenu::childrens(
                     AsideMenu::subMenu(
                         label: __( 'Orders List' ),
                         identifier: 'order-list',
                         permissions: [ 'nexopos.read.orders' ],
                         href: ns()->url( '/dashboard/orders' )
+                    ),
+                    AsideMenu::subMenu(
+                        label: __( 'Kitchen Display' ),
+                        identifier: 'kitchen-display',
+                        permissions: [ 'nexopos.manage.kitchen' ],
+                        href: ns()->url( '/dashboard/orders/kitchen' )
                     ),
                     AsideMenu::subMenu(
                         label: __( 'Payment Types' ),

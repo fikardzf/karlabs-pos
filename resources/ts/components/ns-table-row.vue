@@ -3,9 +3,16 @@
         <td v-if="showCheckboxes" class="font-sans text-center align-middle p-1">
             <ns-checkbox class="inline-block" @change="handleChanged( $event )" :checked="row.$checked"> </ns-checkbox>
         </td>
-        <td v-if="prependOptions && showOptions" class="font-sans p-1">
+        <td v-if="prependOptions && showOptions" class="font-sans p-1 karlabs-row-actions-cell">
             <div class=""> <!-- flex items-center justify-center -->
-                <button @click="toggleMenu( $event )" :class="row.$toggled ? 'active': ''" class="karlabs-row-actions ns-inset-button outline-hidden text-sm border"><i class="las la-ellipsis-h"></i> {{ __( 'Options' ) }}</button>
+                <button
+                    @click="toggleMenu( $event )"
+                    :class="row.$toggled ? 'active': ''"
+                    class="karlabs-row-actions ns-inset-button outline-hidden text-sm border"
+                    :title="__( 'Options' )"
+                    :aria-label="__( 'Options' )"
+                    :aria-expanded="row.$toggled ? 'true' : 'false'"
+                ><i class="las" :class="isCompactProductRow ? 'la-ellipsis-v' : 'la-ellipsis-h'"></i><span class="karlabs-row-actions-label">{{ __( 'Options' ) }}</span></button>
                 <div @click="toggleMenu( $event )" v-if="row.$toggled" class="absolute w-full h-full z-10 top-0 left-0"></div>
                 <div class="dropdown-holder">
                     <!-- @todo: Move to decoupled component -->
@@ -47,9 +54,16 @@
                 <div>{{ __( 'Undefined' ) }}</div>
             </template>
         </td>
-        <td v-if="!prependOptions && showOptions" class="font-sans p-1 flex flex-col items-center justify-center">
+        <td v-if="!prependOptions && showOptions" class="font-sans p-1 flex flex-col items-center justify-center karlabs-row-actions-cell">
             <div class=""> <!-- flex items-center justify-center -->
-                <button @click="toggleMenu( $event )" :class="row.$toggled ? 'active': ''" class="karlabs-row-actions ns-inset-button outline-hidden text-sm border"><i class="las la-ellipsis-h"></i> {{ __( 'Options' ) }}</button>
+                <button
+                    @click="toggleMenu( $event )"
+                    :class="row.$toggled ? 'active': ''"
+                    class="karlabs-row-actions ns-inset-button outline-hidden text-sm border"
+                    :title="__( 'Options' )"
+                    :aria-label="__( 'Options' )"
+                    :aria-expanded="row.$toggled ? 'true' : 'false'"
+                ><i class="las" :class="isCompactProductRow ? 'la-ellipsis-v' : 'la-ellipsis-h'"></i><span class="karlabs-row-actions-label">{{ __( 'Options' ) }}</span></button>
                 <div @click="toggleMenu( $event )" v-if="row.$toggled" class="absolute w-full h-full z-10 top-0 left-0"></div>
                 <div class="dropdown-holder">
                     <div v-if="row.$toggled" class="zoom-in-entrance anim-duration-300 z-50 origin-bottom-right mt-2 -ml-31 w-56 absolute rounded-md shadow-lg ns-menu-wrapper">
@@ -90,6 +104,13 @@ export default {
     },
     mounted() {
         // ...
+    },
+    computed: {
+        isCompactProductRow() {
+            return String( this.row?.$cssClass || '' )
+                .split( /\s+/ )
+                .includes( 'karlabs-product-row' );
+        },
     },
     methods: {
         __,

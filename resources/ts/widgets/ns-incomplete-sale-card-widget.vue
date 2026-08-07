@@ -1,52 +1,62 @@
 <template>
-    <div class="flex card-widget widget-handle flex-auto flex-col rounded-lg shadow-lg bg-gradient-to-br from-green-400 to-green-600 px-3 py-5">
-        <div class="flex flex-row md:flex-col flex-auto">
-            <div class="w-1/2 md:w-full flex md:flex-col md:items-start items-center justify-center">
-                <div class="flex justify-between w-full items-center">
-                    <h6 class="font-bold hidden text-right md:inline-block">{{ __( 'Incomplete Orders' ) }}</h6>
-                    <div>
-                        <ns-close-button class="border-success-secondary" @click="$emit( 'onRemove' )"></ns-close-button>
-                    </div>
-                </div>
-                <h3 class="text-2xl font-black">
-                    {{ nsCurrency( report.total_unpaid || 0, 'abbreviate' ) }}
-                </h3>
+    <div class="card-widget widget-handle karlabs-dashboard-metric karlabs-dashboard-metric-incomplete">
+        <div class="karlabs-dashboard-metric-head">
+            <div>
+                <p class="karlabs-dashboard-metric-label">{{ __( 'Incomplete Orders' ) }}</p>
+                <p class="karlabs-dashboard-metric-period">{{ periodLabel }}</p>
             </div>
-            <div class="w-1/2 md:w-full flex flex-col px-2 justify-end items-end">
-                <h6 class="font-bold inline-block text-right md:hidden">{{ __( 'Incomplete Orders' ) }}</h6>
-                <h4 class="text-xs text-right">+{{ nsCurrency( report.today_unpaid || 0 ) }} {{ __( 'Today' ) }}</h4>
+            <div class="karlabs-dashboard-metric-actions">
+                <span class="karlabs-dashboard-metric-icon"><i class="las la-hourglass-half"></i></span>
+                <ns-close-button @click="$emit( 'onRemove' )"></ns-close-button>
             </div>
+        </div>
+        <h3 class="karlabs-dashboard-metric-value">{{ nsCurrency( report.day_unpaid_orders || 0, 'abbreviate' ) }}</h3>
+        <div class="karlabs-dashboard-metric-foot">
+            <span><i class="las la-clock"></i> {{ report.day_unpaid_orders_count || 0 }} {{ __( 'Orders' ) }}</span>
+            <span>{{ __( 'Unpaid' ) }}</span>
         </div>
     </div>
 </template>
 <script>
 import { nsCurrency } from '~/filters/currency';
 import { __ } from '~/libraries/lang';
+import { getDashboardDate, withDashboardDate } from '~/libraries/dashboard-date';
 
 export default {
-    name: 'ns-sale-card-widget',
+    name: 'ns-incomplete-sale-card-widget',
+    data() {
+        return {
+            report: {},
+            selectedDate: getDashboardDate(),
+            dateListener: null,
+        }
+    },
+    computed: {
+        periodLabel() {
+            return this.report._is_today ? __( 'Today' ) : this.selectedDate;
+        }
+    },
     methods: {
         __,
         nsCurrency,
         loadReport() {
-            nsHttpClient.get( '/api/dashboard/day' )
+            nsHttpClient.get( withDashboardDate( '/api/dashboard/day', this.selectedDate ) )
                 .subscribe({
-                    next: report => {
-                        this.report     =   report;
-                    },
-                    error: error => {
-                        this.report     =   {};
-                    }
-                })
-        }
-    },
-    data() {
-        return {
-            report: {},
+                    next: report => this.report = report,
+                    error: () => this.report = {},
+                });
         }
     },
     mounted() {
+        this.dateListener = event => {
+            this.selectedDate = event.detail.date;
+            this.loadReport();
+        };
+        window.addEventListener( 'karlabs-dashboard-date-changed', this.dateListener );
         this.loadReport();
+    },
+    unmounted() {
+        window.removeEventListener( 'karlabs-dashboard-date-changed', this.dateListener );
     }
 }
 </script>

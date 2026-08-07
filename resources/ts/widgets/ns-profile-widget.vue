@@ -1,8 +1,8 @@
 <template>
-    <div id="ns-profile" class="flex ns-box flex-auto flex-col shadow rounded-lg overflow-hidden">
+    <div id="ns-profile" class="flex ns-box karlabs-dashboard-widget flex-auto flex-col overflow-hidden">
         <div class="flex-auto">
-            <div class="head text-center ns-box-header border-b w-full flex justify-between items-center p-2">
-                <h5>{{ __( 'Profile' ) }}</h5>
+            <div class="karlabs-dashboard-widget-header">
+                <div><h5>{{ __( 'Profile' ) }}</h5><p>{{ user.username }}</p></div>
                 <div class="flex -mx-1">
                     <div class="px-1">
                         <ns-icon-button class="widget-handle" className="la-expand-arrows-alt"></ns-icon-button>
@@ -15,15 +15,15 @@
                     </div>
                 </div>
             </div>
-            <div class="body">
-                <div class="h-40 flex items-center justify-center">
+            <div class="body karlabs-dashboard-profile">
+                <div class="karlabs-dashboard-profile-avatar flex items-center justify-center">
                     <div class="rounded-full border-4 border-secondary bg-white shadow-lg overflow-hidden">
-                        <ns-avatar-image  :size="32" :url="user.attributes.avatar_link" :name="user.username"></ns-avatar-image>
+                        <ns-avatar-image  :size="24" :url="user.attributes.avatar_link" :name="user.username"></ns-avatar-image>
                     </div>
                 </div>
                 <div class="border-t ns-box-body">
                     <ul>
-                        <li v-for="(detail, key) of profileDetails" :key="key" class="border-b border-box-edge p-2 flex justify-between">
+                        <li v-for="(detail, key) of profileDetails" :key="key" class="karlabs-dashboard-profile-row border-b border-box-edge flex justify-between">
                             <span>{{ detail.label }}</span>
                             <span>{{ detail.value }}</span>
                         </li>

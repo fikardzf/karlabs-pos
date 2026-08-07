@@ -37,3 +37,7 @@ $storeAdmin->addPermissions( Permission::includes( '.units' )->get()->map( fn( $
 $storeAdmin->addPermissions( Permission::includes( '.manage-payments-types' )->get()->map( fn( $permission ) => $permission->namespace ) );
 $storeAdmin->addPermissions( Permission::includes( '.pos' )->get()->map( fn( $permission ) => $permission->namespace ) );
 $storeAdmin->addPermissions( Permission::includes( '-widget' )->get()->map( fn( $permission ) => $permission->namespace ) );
+
+$storeAdmin->addPermissions( Permission::whereIn( 'namespace', [
+    'nexopos.manage.kitchen',
+] )->get()->map( fn( $permission ) => $permission->namespace ) );

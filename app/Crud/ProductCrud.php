@@ -786,6 +786,8 @@ class ProductCrud extends CrudService
             default => 'text-info-tertiary'
         };
 
+        $entry->addClass( 'karlabs-product-row' );
+
         $entry->rawType = $entry->getOriginalValue( 'type' );
         $entry->rawStockManagement = $entry->getOriginalValue( 'stock_management' );
 
@@ -899,7 +901,7 @@ class ProductCrud extends CrudService
      */
     public function getHeaderButtons(): array
     {
-        return [ 'nsProductModifierPresetButton' ];
+        return [ 'nsProductCategoryFilter', 'nsProductModifierPresetButton' ];
     }
 
     /**

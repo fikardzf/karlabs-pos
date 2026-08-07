@@ -1,6 +1,6 @@
 <template>
     <div class="ns-box shadow w-[94vw] max-w-4xl max-h-[92vh] overflow-hidden flex flex-col karlabs-modifier-popup">
-        <header class="flex items-center justify-between gap-3 px-4 py-3 border-b ns-box-header">
+        <header class="flex items-center justify-between gap-3 px-4 py-3 border-b ns-box-header karlabs-modifier-header">
             <div class="min-w-0">
                 <p class="text-xs uppercase tracking-wide text-fontcolor-soft">{{ __( 'Customize Item' ) }}</p>
                 <h2 class="text-xl font-bold text-fontcolor truncate">{{ productName }}</h2>
@@ -8,9 +8,9 @@
             <ns-close-button @click="closePopup()"></ns-close-button>
         </header>
 
-        <div class="flex-auto overflow-y-auto karlabs-modifier-body">
-            <div class="grid grid-cols-1 lg:grid-cols-[1fr_18rem] min-h-full">
-                <div class="p-4 space-y-4">
+        <div class="flex-auto overflow-y-auto karlabs-modifier-body karlabs-modifier-scroll-area">
+            <div class="grid grid-cols-1 lg:grid-cols-[1fr_18rem] min-h-full karlabs-modifier-layout">
+                <div class="p-4 space-y-4 karlabs-modifier-options-pane">
                     <section v-for="group of groups" :key="group.identifier" class="karlabs-modifier-group">
                         <div class="flex items-center justify-between gap-3 mb-2">
                             <div>
@@ -83,7 +83,7 @@
             </div>
         </div>
 
-        <footer class="flex items-center justify-between gap-3 p-3 border-t ns-box-footer">
+        <footer class="flex items-center justify-between gap-3 p-3 border-t ns-box-footer karlabs-modifier-footer">
             <button type="button" @click="closePopup()" class="karlabs-modifier-cancel">
                 {{ __( 'Cancel' ) }}
             </button>

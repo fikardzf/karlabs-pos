@@ -1,7 +1,7 @@
 <template>
-    <div id="ns-orders-chart" class="flex flex-auto flex-col shadow ns-box rounded-lg overflow-hidden">
-        <div class="p-2 flex ns-box-header items-center justify-between border-b">
-            <h3 class="font-semibold">{{ __( 'Recents Orders' ) }}</h3>
+    <div id="ns-orders-chart" class="flex flex-auto flex-col ns-box karlabs-dashboard-widget karlabs-dashboard-chart-widget overflow-hidden">
+        <div class="karlabs-dashboard-widget-header">
+            <div><h5>{{ __( 'Weekly Sales' ) }}</h5><p>{{ __( 'Current Week' ) }} vs {{ __( 'Previous Week' ) }}</p></div>
             <div class="flex justify-between">
                 <div class="px-1">
                     <ns-icon-button class="widget-handle" className="la-expand-arrows-alt"></ns-icon-button>
@@ -11,7 +11,7 @@
                 </div>
             </div>
         </div>
-        <div class="p-2 ns-box-body border-b">
+        <div class="p-3 ns-box-body border-b karlabs-dashboard-chart-body">
             <Bar v-if="report" id="chart" :options="chartOptions" :data="chartData"/>
         </div>
         <div class="foot -mx-4 flex flex-wrap">
@@ -45,8 +45,6 @@ import { Chart, registerables } from 'chart.js';
 import { Bar } from 'vue-chartjs';
 
 Chart.register( ...registerables );
-
-console.log(ns.theme)
 
 export default {
     name: 'ns-orders-chart',

@@ -1,5 +1,5 @@
 <template>
-    <div class="h-full w-full karlabs-pos-payment-method karlabs-payment-mode-standard">
+    <div class="h-full w-full karlabs-pos-payment-method karlabs-payment-mode-standard karlabs-cash-calculator-recovered">
         <div class="karlabs-payment-summary-section" v-if="order">
             <div class="grid grid-cols-2 karlabs-payment-stats-grid karlabs-payment-stats-professional">
                 <div id="details" class="flex justify-between items-center border elevation-surface info karlabs-payment-stat-card karlabs-payment-stat-total">
@@ -26,7 +26,7 @@
         </div>
 
         <div class="karlabs-payment-keypad-section">
-            <div class="karlabs-account-style-calculator">
+            <div class="karlabs-account-style-calculator karlabs-cash-calculator-grid">
                 <div class="karlabs-account-style-numpad">
                     <div id="numpad" class="karlabs-payment-numpad">
                         <div
@@ -40,7 +40,7 @@
                     </div>
                 </div>
 
-                <div class="karlabs-account-style-shortcuts">
+                <div class="karlabs-account-style-shortcuts karlabs-cash-shortcut-stack">
                     <button
                         v-for="(amount, index) of amountShortcuts"
                         :key="index"

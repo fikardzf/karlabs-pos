@@ -10,17 +10,29 @@ $storeLogo          =   ns()->option->get( 'ns_invoice_receipt_logo' );
 $cashierName        =   trim( collect([ $order->author?->first_name ?? null, $order->author?->last_name ?? null ])->filter()->implode(' ') ) ?: ( $order->author?->username ?? '—' );
 $customerName       =   trim( collect([ $order->customer?->first_name ?? null, $order->customer?->last_name ?? null ])->filter()->implode(' ') ) ?: ( $order->customer?->name ?? $order->customer?->username ?? __( 'Walk-in customer' ) );
 $receiptDate        =   $order->created_at instanceof \Carbon\CarbonInterface ? $order->created_at->format('d/m/Y H:i') : $order->created_at;
+$receiptPaperWidth  =   in_array( (string) ns()->option->get( 'ns_pos_receipt_paper_width', '80' ), [ '58', '80' ], true )
+    ? (string) ns()->option->get( 'ns_pos_receipt_paper_width', '80' )
+    : '80';
+$receiptDensity     =   in_array( (string) ns()->option->get( 'ns_pos_receipt_density', 'standard' ), [ 'compact', 'standard', 'comfortable' ], true )
+    ? (string) ns()->option->get( 'ns_pos_receipt_density', 'standard' )
+    : 'standard';
+$showReceiptLogo    =   ns()->option->get( 'ns_pos_receipt_show_logo', 'yes' ) === 'yes';
 ?>
+<style>
+    @media print {
+        @page { size: {{ $receiptPaperWidth }}mm auto; margin: 0; }
+    }
+</style>
 <div class="w-full h-full karlabs-receipt-document">
-    <div class="shadow-lg bg-white p-3 mx-auto karlabs-receipt-paper">
-        <div class="karlabs-thermal-receipt">
+    <div
+        class="shadow-lg bg-white p-3 mx-auto karlabs-receipt-paper karlabs-paper-{{ $receiptPaperWidth }}"
+        style="--karlabs-receipt-width: {{ $receiptPaperWidth }}mm;">
+        <div class="karlabs-thermal-receipt density-{{ $receiptDensity }}">
             <div class="karlabs-thermal-header">
-                @if ( empty( $storeLogo ) )
-                    <h3 class="karlabs-thermal-title">{{ $storeName }}</h3>
-                @else
+                @if ( $showReceiptLogo && filled( $storeLogo ) )
                     <img class="karlabs-thermal-logo" src="{{ $storeLogo }}" alt="{{ $storeName }}">
-                    <h3 class="karlabs-thermal-title">{{ $storeName }}</h3>
                 @endif
+                <h3 class="karlabs-thermal-title">{{ $storeName }}</h3>
             </div>
 
             <div class="karlabs-thermal-meta">

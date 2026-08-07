@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware( NsRestrictMiddleware::arguments( 'nexopos.read.products' ) )->group( function () {
     Route::get( 'products/modifier-presets/library', [ ProductsController::class, 'getModifierPresets' ] );
+    Route::get( 'products/modifier-presets/category-rules', [ ProductsController::class, 'getModifierCategoryRules' ] );
     Route::get( 'products', [ ProductsController::class, 'getProduts' ] );
     Route::get( 'products/all/variations', [ ProductsController::class, 'getAllVariations' ] );
     Route::get( 'products/{identifier}', [ ProductsController::class, 'singleProduct' ] );
@@ -37,6 +38,16 @@ Route::middleware( [
 } );
 
 Route::post( 'products/modifier-presets/bulk-assign', [ ProductsController::class, 'bulkAssignModifierPreset' ] )
+    ->middleware( NsRestrictMiddleware::arguments( 'nexopos.update.products' ) );
+Route::post( 'products/modifier-presets', [ ProductsController::class, 'createModifierPreset' ] )
+    ->middleware( NsRestrictMiddleware::arguments( 'nexopos.update.products' ) );
+Route::put( 'products/modifier-presets/{preset}', [ ProductsController::class, 'updateModifierPreset' ] )
+    ->middleware( NsRestrictMiddleware::arguments( 'nexopos.update.products' ) );
+Route::delete( 'products/modifier-presets/{preset}', [ ProductsController::class, 'deleteModifierPreset' ] )
+    ->middleware( NsRestrictMiddleware::arguments( 'nexopos.update.products' ) );
+Route::post( 'products/modifier-presets/category-rules', [ ProductsController::class, 'saveModifierCategoryRule' ] )
+    ->middleware( NsRestrictMiddleware::arguments( 'nexopos.update.products' ) );
+Route::delete( 'products/modifier-presets/category-rules/{categoryId}', [ ProductsController::class, 'deleteModifierCategoryRule' ] )
     ->middleware( NsRestrictMiddleware::arguments( 'nexopos.update.products' ) );
 Route::post( 'products', [ ProductsController::class, 'saveProduct' ] )->middleware( NsRestrictMiddleware::arguments( 'nexopos.create.products' ) );
 Route::post( 'products/search', [ ProductsController::class, 'searchProduct' ] )->middleware( NsRestrictMiddleware::arguments( 'nexopos.read.products' ) );

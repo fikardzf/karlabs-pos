@@ -4,8 +4,13 @@ namespace App\Services;
 
 use App\Exceptions\NotAllowedException;
 use App\Models\Product;
+use App\Models\ProductCategory;
+use App\Models\ProductModifierCategoryRule;
+use App\Models\ProductModifierPreset;
 use App\Models\ProductUnitQuantity;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
 class ProductModifierService
@@ -18,11 +23,32 @@ class ProductModifierService
 
 
     /**
-     * Return the built-in modifier preset library.
+     * Return the complete modifier preset library. Built-in presets remain
+     * file-backed while administrator-created presets are stored in the database.
      *
      * @return array<int, array<string, mixed>>
      */
     public function getPresetLibrary(): array
+    {
+        return collect( [
+            ...$this->getBuiltInPresetLibrary(),
+            ...$this->getCustomPresetLibrary(),
+        ] )
+            ->sortBy( fn ( array $preset ): string => sprintf(
+                '%s-%s',
+                $preset['source'] === 'built-in' ? '0' : '1',
+                mb_strtolower( $preset['name'] )
+            ) )
+            ->values()
+            ->all();
+    }
+
+    /**
+     * Return the built-in JSON preset library.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function getBuiltInPresetLibrary(): array
     {
         $path = base_path( 'database/data/product-modifier-presets.json' );
 
@@ -35,26 +61,35 @@ class ProductModifierService
 
         return collect( $presets )
             ->filter( fn ( mixed $preset ): bool => is_array( $preset ) )
-            ->map( function ( array $preset ): array {
-                $identifier = Str::slug( (string) ( $preset['identifier'] ?? $preset['name'] ?? '' ) );
-                $name = trim( (string) ( $preset['name'] ?? '' ) );
+            ->map( fn ( array $preset ): array => $this->formatPreset( $preset, 'built-in' ) )
+            ->values()
+            ->all();
+    }
 
-                if ( $identifier === '' || $name === '' ) {
-                    throw new NotAllowedException( __( 'Every modifier preset requires a name and identifier.' ) );
-                }
+    /**
+     * Return administrator-created presets.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function getCustomPresetLibrary(): array
+    {
+        if ( ! Schema::hasTable( 'nexopos_product_modifier_presets' ) ) {
+            return [];
+        }
 
-                $groups = self::normalizeConfiguration( $preset['groups'] ?? [] );
-
-                return [
-                    'identifier' => $identifier,
-                    'name' => mb_substr( $name, 0, 100 ),
-                    'description' => mb_substr( trim( (string) ( $preset['description'] ?? '' ) ), 0, 220 ),
-                    'icon' => trim( (string) ( $preset['icon'] ?? 'la-sliders-h' ) ),
-                    'groups' => $groups,
-                    'group_count' => count( $groups ),
-                    'option_count' => collect( $groups )->sum( fn ( array $group ): int => count( $group['options'] ?? [] ) ),
-                ];
-            } )
+        return ProductModifierPreset::query()
+            ->orderBy( 'name' )
+            ->get()
+            ->map( fn ( ProductModifierPreset $preset ): array => $this->formatPreset( [
+                'id' => $preset->id,
+                'identifier' => $preset->identifier,
+                'name' => $preset->name,
+                'description' => $preset->description,
+                'icon' => $preset->icon,
+                'groups' => $preset->groups,
+                'created_at' => optional( $preset->created_at )->toISOString(),
+                'updated_at' => optional( $preset->updated_at )->toISOString(),
+            ], 'custom' ) )
             ->values()
             ->all();
     }
@@ -75,6 +110,251 @@ class ProductModifierService
         }
 
         return $preset;
+    }
+
+    /**
+     * Create or update one administrator preset.
+     *
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    public function saveCustomPreset( array $data, ?ProductModifierPreset $preset = null ): array
+    {
+        if ( ! Schema::hasTable( 'nexopos_product_modifier_presets' ) ) {
+            throw new NotAllowedException( __( 'Run the latest database migration before creating custom modifier presets.' ) );
+        }
+
+        $name = trim( (string) ( $data['name'] ?? '' ) );
+        $identifier = Str::slug( (string) ( $data['identifier'] ?? $name ) );
+
+        if ( $name === '' || $identifier === '' ) {
+            throw new NotAllowedException( __( 'A custom modifier preset requires a name and identifier.' ) );
+        }
+
+        if ( collect( $this->getBuiltInPresetLibrary() )->contains( 'identifier', $identifier ) ) {
+            throw new NotAllowedException( __( 'This identifier is reserved by a built-in modifier preset.' ) );
+        }
+
+        $duplicate = ProductModifierPreset::query()
+            ->where( 'identifier', $identifier )
+            ->when( $preset, fn ( $query ) => $query->where( 'id', '!=', $preset->id ) )
+            ->exists();
+
+        if ( $duplicate ) {
+            throw new NotAllowedException( __( 'Another custom modifier preset already uses this identifier.' ) );
+        }
+
+        $groups = self::normalizeConfiguration( $data['groups'] ?? [] );
+
+        if ( $groups === [] ) {
+            throw new NotAllowedException( __( 'Add at least one modifier group before saving the preset.' ) );
+        }
+
+        $previousIdentifier = $preset?->identifier;
+        $preset ??= new ProductModifierPreset;
+        $preset->name = mb_substr( $name, 0, 120 );
+        $preset->identifier = $identifier;
+        $preset->description = mb_substr( trim( (string) ( $data['description'] ?? '' ) ), 0, 255 );
+        $preset->icon = mb_substr( trim( (string) ( $data['icon'] ?? 'la-sliders-h' ) ) ?: 'la-sliders-h', 0, 80 );
+        $preset->groups = $groups;
+        $preset->author_id = $preset->author_id ?: Auth::id();
+        $preset->save();
+
+        if (
+            $previousIdentifier
+            && $previousIdentifier !== $preset->identifier
+            && Schema::hasTable( 'nexopos_product_modifier_category_rules' )
+        ) {
+            ProductModifierCategoryRule::query()
+                ->where( 'preset_identifier', $previousIdentifier )
+                ->update( [ 'preset_identifier' => $preset->identifier ] );
+        }
+
+        return $this->formatPreset( [
+            'id' => $preset->id,
+            'identifier' => $preset->identifier,
+            'name' => $preset->name,
+            'description' => $preset->description,
+            'icon' => $preset->icon,
+            'groups' => $preset->groups,
+            'created_at' => optional( $preset->created_at )->toISOString(),
+            'updated_at' => optional( $preset->updated_at )->toISOString(),
+        ], 'custom' );
+    }
+
+    public function deleteCustomPreset( ProductModifierPreset $preset ): void
+    {
+        if ( Schema::hasTable( 'nexopos_product_modifier_category_rules' ) ) {
+            ProductModifierCategoryRule::query()
+                ->where( 'preset_identifier', $preset->identifier )
+                ->delete();
+        }
+
+        $preset->delete();
+    }
+
+    /**
+     * Return configured category auto-assignment rules.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function getCategoryRules(): array
+    {
+        if ( ! Schema::hasTable( 'nexopos_product_modifier_category_rules' ) ) {
+            return [];
+        }
+
+        $presets = collect( $this->getPresetLibrary() )->keyBy( 'identifier' );
+
+        return ProductModifierCategoryRule::query()
+            ->with( 'category:id,name' )
+            ->orderBy( 'category_id' )
+            ->get()
+            ->map( function ( ProductModifierCategoryRule $rule ) use ( $presets ): array {
+                $preset = $presets->get( $rule->preset_identifier );
+
+                return [
+                    'id' => $rule->id,
+                    'category_id' => $rule->category_id,
+                    'category_name' => $rule->category?->name,
+                    'preset_identifier' => $rule->preset_identifier,
+                    'preset_name' => is_array( $preset ) ? $preset['name'] : __( 'Unavailable preset' ),
+                    'strategy' => $rule->strategy === 'merge' ? 'merge' : 'replace',
+                    'enabled' => (bool) $rule->enabled,
+                ];
+            } )
+            ->values()
+            ->all();
+    }
+
+    /**
+     * Create or replace the automatic preset rule for a product category.
+     *
+     * @return array<string, mixed>
+     */
+    public function saveCategoryRule(
+        int $categoryId,
+        string $presetIdentifier,
+        string $strategy = 'replace',
+        bool $enabled = true
+    ): array {
+        if ( ! Schema::hasTable( 'nexopos_product_modifier_category_rules' ) ) {
+            throw new NotAllowedException( __( 'Run the latest database migration before configuring category rules.' ) );
+        }
+
+        $category = ProductCategory::find( $categoryId );
+
+        if ( ! $category instanceof ProductCategory ) {
+            throw new NotAllowedException( __( 'The selected product category is unavailable.' ) );
+        }
+
+        $preset = $this->findPreset( $presetIdentifier );
+        $strategy = $strategy === 'merge' ? 'merge' : 'replace';
+
+        $rule = ProductModifierCategoryRule::query()->updateOrCreate(
+            [ 'category_id' => $category->id ],
+            [
+                'preset_identifier' => $preset['identifier'],
+                'strategy' => $strategy,
+                'enabled' => $enabled,
+                'author_id' => Auth::id(),
+            ]
+        );
+
+        return [
+            'id' => $rule->id,
+            'category_id' => $category->id,
+            'category_name' => $category->name,
+            'preset_identifier' => $preset['identifier'],
+            'preset_name' => $preset['name'],
+            'strategy' => $strategy,
+            'enabled' => (bool) $rule->enabled,
+        ];
+    }
+
+    public function deleteCategoryRule( int $categoryId ): void
+    {
+        if ( Schema::hasTable( 'nexopos_product_modifier_category_rules' ) ) {
+            ProductModifierCategoryRule::query()
+                ->where( 'category_id', $categoryId )
+                ->delete();
+        }
+    }
+
+    /**
+     * Automatically apply a category default to a newly-created simple product.
+     */
+    public function applyCategoryRule( Product $product ): bool
+    {
+        if (
+            $product->product_type !== 'product'
+            || $product->type === Product::TYPE_GROUPED
+            || ! Schema::hasTable( 'nexopos_product_modifier_category_rules' )
+            || ! Schema::hasColumn( 'nexopos_products', 'modifier_groups' )
+        ) {
+            return false;
+        }
+
+        $rule = ProductModifierCategoryRule::query()
+            ->where( 'category_id', $product->category_id )
+            ->where( 'enabled', true )
+            ->first();
+
+        if ( ! $rule instanceof ProductModifierCategoryRule ) {
+            return false;
+        }
+
+        $preset = $this->findPreset( $rule->preset_identifier );
+        $current = self::normalizeConfiguration( $product->modifier_groups ?? [] );
+        $next = $rule->strategy === 'merge'
+            ? self::mergeConfigurations( $current, $preset['groups'] )
+            : $preset['groups'];
+
+        if ( json_encode( $current ) === json_encode( $next ) ) {
+            return false;
+        }
+
+        DB::table( 'nexopos_products' )
+            ->where( 'id', $product->id )
+            ->update( [
+                'modifier_groups' => json_encode( $next, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ),
+                'updated_at' => now(),
+            ] );
+
+        $product->modifier_groups = $next;
+
+        return true;
+    }
+
+    /**
+     * @param  array<string, mixed>  $preset
+     * @return array<string, mixed>
+     */
+    private function formatPreset( array $preset, string $source ): array
+    {
+        $identifier = Str::slug( (string) ( $preset['identifier'] ?? $preset['name'] ?? '' ) );
+        $name = trim( (string) ( $preset['name'] ?? '' ) );
+
+        if ( $identifier === '' || $name === '' ) {
+            throw new NotAllowedException( __( 'Every modifier preset requires a name and identifier.' ) );
+        }
+
+        $groups = self::normalizeConfiguration( $preset['groups'] ?? [] );
+
+        return [
+            'id' => isset( $preset['id'] ) ? (int) $preset['id'] : null,
+            'identifier' => $identifier,
+            'name' => mb_substr( $name, 0, 120 ),
+            'description' => mb_substr( trim( (string) ( $preset['description'] ?? '' ) ), 0, 255 ),
+            'icon' => trim( (string) ( $preset['icon'] ?? 'la-sliders-h' ) ) ?: 'la-sliders-h',
+            'groups' => $groups,
+            'group_count' => count( $groups ),
+            'option_count' => collect( $groups )->sum( fn ( array $group ): int => count( $group['options'] ?? [] ) ),
+            'source' => $source,
+            'editable' => $source === 'custom',
+            'created_at' => $preset['created_at'] ?? null,
+            'updated_at' => $preset['updated_at'] ?? null,
+        ];
     }
 
     /**

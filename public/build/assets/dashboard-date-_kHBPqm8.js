@@ -1,0 +1,1 @@
+const r=()=>{if(window.karlabsDashboardDate)return window.karlabsDashboardDate;const t=new Date,a=t.getFullYear(),e=String(t.getMonth()+1).padStart(2,"0"),n=String(t.getDate()).padStart(2,"0");return`${a}-${e}-${n}`},o=(t,a=r())=>{const e=t.includes("?")?"&":"?";return`${t}${e}date=${encodeURIComponent(a)}`};export{r as g,o as w};

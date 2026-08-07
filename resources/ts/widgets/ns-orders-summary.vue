@@ -1,51 +1,34 @@
 <template>
-    <div id="ns-orders-summary" class="flex ns-box flex-auto flex-col shadow rounded-lg overflow-hidden">
-        <div class="p-2 flex title ns-box-header items-center justify-between border-b">
-            <h3 class="font-semibold">{{ __( 'Recents Orders' ) }}</h3>
-            <div class="flex justify-between">
-                <div class="px-1">
-                    <ns-icon-button class="widget-handle" className="la-expand-arrows-alt"></ns-icon-button>
-                </div>
-                <div class="px-1">
-                    <ns-close-button @click="$emit( 'onRemove' )"></ns-close-button>
-                </div>
+    <div id="ns-orders-summary" class="ns-box karlabs-dashboard-widget flex flex-auto flex-col overflow-hidden">
+        <div class="karlabs-dashboard-widget-header">
+            <div>
+                <h5>{{ __( 'Orders' ) }}</h5>
+                <p>{{ selectedDate }}</p>
+            </div>
+            <div class="karlabs-dashboard-widget-actions">
+                <ns-icon-button class="widget-handle" className="la-expand-arrows-alt"></ns-icon-button>
+                <ns-close-button @click="$emit( 'onRemove' )"></ns-close-button>
             </div>
         </div>
-        <div class="head flex-auto flex-col flex h-64 overflow-y-auto ns-scrollbar">
-            <div class="h-full flex items-center justify-center" v-if="! hasLoaded">
-                <ns-spinner size="8" border="4"></ns-spinner>
+        <div class="karlabs-dashboard-orders-body ns-scrollbar">
+            <div v-if="! hasLoaded" class="karlabs-dashboard-empty-state">
+                <ns-spinner size="10" border="3"></ns-spinner>
             </div>
-            <div class="h-full flex items-center justify-center flex-col" v-if="hasLoaded && orders.length === 0">
-                <i class="las la-grin-beam-sweat text-6xl"></i>
-                <p class="text-sm text-center">{{ __( 'Well.. nothing to show for the meantime.' ) }}</p>
+            <div v-if="hasLoaded && orders.length === 0" class="karlabs-dashboard-empty-state">
+                <i class="las la-receipt"></i>
+                <p>{{ __( 'No result to display.' ) }}</p>
             </div>
-            <div
-                v-for="order of orders"
-                :key="order.id"
-                :class="order.payment_status === 'paid' ? 'paid-order' : 'other-order'"
-                class="border-b p-2 flex justify-between">
-                <div>
-                    <h3 class="text-lg font-semibold">{{ __( 'Order' ) }} : {{ order.code }}</h3>
-                    <div class="flex -mx-2">
-                        <div class="px-1">
-                            <h4 class="text-semibold text-fontcolor text-xs">
-                                <i class="lar la-user-circle"></i>
-                                <span>{{ order.user.username }}</span>
-                            </h4>
-                        </div>
-                        <div class="divide-y-4"></div>
-                        <div class="px-1">
-                            <h4 class="text-semibold text-xs">
-                                <i class="las la-clock"></i>
-                                <span>{{ order.created_at }}</span>
-                            </h4>
-                        </div>
+            <div v-for="order of orders" :key="order.id" class="karlabs-dashboard-order-row">
+                <div class="karlabs-dashboard-order-main">
+                    <div class="karlabs-dashboard-order-code">#{{ order.code }}</div>
+                    <div class="karlabs-dashboard-order-meta">
+                        <span><i class="lar la-user-circle"></i> {{ order.user?.username || '-' }}</span>
+                        <span><i class="las la-clock"></i> {{ order.created_at }}</span>
                     </div>
                 </div>
-                <div>
-                    <h2 
-                        :class="order.payment_status === 'paid' ? 'paid-currency' : 'unpaid-currency'" 
-                        class="text-xl font-bold">{{ nsCurrency( order.total ) }}</h2>
+                <div class="karlabs-dashboard-order-side">
+                    <strong>{{ nsCurrency( order.total ) }}</strong>
+                    <span :class="order.payment_status === 'paid' ? 'is-paid' : 'is-unpaid'">{{ order.payment_status }}</span>
                 </div>
             </div>
         </div>
@@ -54,34 +37,46 @@
 <script>
 import { nsCurrency } from '~/filters/currency';
 import { __ } from '~/libraries/lang';
+import { getDashboardDate, withDashboardDate } from '~/libraries/dashboard-date';
+
 export default {
     name: 'ns-orders-summary',
     data() {
         return {
             orders: [],
             hasLoaded: false,
+            selectedDate: getDashboardDate(),
+            dateListener: null,
+        }
+    },
+    methods: {
+        __,
+        nsCurrency,
+        loadReport() {
+            this.hasLoaded = false;
+            nsHttpClient.get( withDashboardDate( '/api/dashboard/recent-orders', this.selectedDate ) )
+                .subscribe({
+                    next: orders => {
+                        this.orders = orders;
+                        this.hasLoaded = true;
+                    },
+                    error: () => {
+                        this.orders = [];
+                        this.hasLoaded = true;
+                    }
+                });
         }
     },
     mounted() {
+        this.dateListener = event => {
+            this.selectedDate = event.detail.date;
+            this.loadReport();
+        };
+        window.addEventListener( 'karlabs-dashboard-date-changed', this.dateListener );
         this.loadReport();
     },
-    methods: { 
-        __, 
-        nsCurrency,
-        loadReport() {
-            this.hasLoaded      =   false;
-            nsHttpClient.get( '/api/dashboard/recent-orders' )
-                .subscribe({
-                    next: orders => {
-                        this.orders     =   orders;
-                        this.hasLoaded  = true;
-                    },
-                    error: error => {
-                        this.orders     =   [];
-                        this.hasLoaded  =   true;
-                    }
-                })
-        }
-    },
+    unmounted() {
+        window.removeEventListener( 'karlabs-dashboard-date-changed', this.dateListener );
+    }
 }
 </script>

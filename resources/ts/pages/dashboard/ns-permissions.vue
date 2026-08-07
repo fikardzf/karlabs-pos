@@ -1,291 +1,464 @@
 <template>
-    <div id="permission-wrapper">
-        <div class="my-2">
-            <input ref="search" v-model="searchText" type="text" :placeholder="__( 'Press &quot;/&quot; to search permissions' )" class="border-2 p-2 w-full outline-hidden bg-input-background border-secondary text-fontcolor">
-        </div>
-        <div class="ns-box mb-2 rounded">
-            <template v-if="showRoleSelector">
-                <div class="ns-box-body p-1 flex flex-wrap">
-                    <div v-for="role of roles" :label="role.name" class="mr-4 mb-2 flex">
-                        <label @click="role.visible = ! role.visible" class="mr-1">{{ role.name }} </label>
-                        <ns-checkbox @change="role.visible = $event" :checked="role.visible"></ns-checkbox>
-                    </div>
+    <div id="permission-wrapper" class="karlabs-permission-manager">
+        <header class="karlabs-permission-toolbar">
+            <div class="karlabs-permission-search">
+                <i class="las la-search"></i>
+                <input
+                    ref="search"
+                    v-model="searchText"
+                    type="search"
+                    :placeholder="__( 'Search permission name or namespace' )"
+                    autocomplete="off"
+                >
+                <kbd>/</kbd>
+            </div>
+            <div class="karlabs-permission-toolbar-stats">
+                <span>
+                    <strong>{{ filteredPermissionList.length }}</strong>
+                    {{ __( 'visible permissions' ) }}
+                </span>
+                <span>
+                    <strong>{{ visibleRoles.length }}</strong>
+                    {{ __( 'visible roles' ) }}
+                </span>
+            </div>
+            <button type="button" class="karlabs-permission-role-trigger" :class="showRoleSelector ? 'is-active' : ''" @click="showRoleSelector = ! showRoleSelector">
+                <i class="las la-user-shield"></i>
+                <span>{{ __( 'Choose Roles' ) }}</span>
+                <i class="las" :class="showRoleSelector ? 'la-angle-up' : 'la-angle-down'"></i>
+            </button>
+        </header>
+
+        <section v-if="showRoleSelector" class="karlabs-permission-role-selector">
+            <div class="karlabs-permission-role-selector-heading">
+                <div>
+                    <strong>{{ __( 'Roles shown in the matrix' ) }}</strong>
+                    <span>{{ __( 'Hide roles that are not relevant to the current review.' ) }}</span>
                 </div>
-                <div class="flex justify-end p-2 text-xs">
-                    <div class="-mx-2 flex">
-                        <div class="px-2">
-                            <a href="javascript:void(0)" class="hover:underline" @click="selectAllRoles()">{{ __( 'Select All' ) }}</a>
-                        </div>
-                        <div class="px-2">
-                            <a href="javascript:void(0)" class="hover:underline" @click="unselectAllRoles()">{{ __( 'Unselect All' ) }}</a>
-                        </div>
-                        <div class="px-2">
-                            <a href="javascript:void(0)" @click="showRoleSelector = false" class="hover:underline ns-link">{{  __( 'Hide Roles' ) }}</a>
-                        </div>
-                    </div>
-                </div>
-            </template>
-            <div v-else>
-                <div class="p-2 text-xs">
-                    <a href="javascript:void(0)" class="hover:underline ns-link" @click="showRoleSelector = true">{{ __( 'Show Roles' ) }}</a>
+                <div>
+                    <button type="button" @click="selectAllRoles()">{{ __( 'Show all' ) }}</button>
+                    <button type="button" @click="unselectAllRoles()">{{ __( 'Hide all' ) }}</button>
                 </div>
             </div>
-        </div>
-        <div class="rounded shadow ns-box flex">
-            <div id="permissions" class="w-54 bg-gray-800 flex-shrink-0">
-                <div class="h-[50px] pl-[10px] border-b border-gray-700 flex justify-between items-center">
-                    <span>{{ __( 'Permissions' ) }}</span>
-                </div>
-                <div :key="permission.id" v-for="permission of filteredPermissions" class="w-54 h-[40px] flex items-center pl-[10px] border-b border-gray-700">
-                    <a @click="copyPermisson( permission.namespace )" href="javascript:void(0)" :title="permission.namespace">
-                        <span class="text-xs">{{ permission.name }}</span>
-                    </a>
-                </div>
+            <div class="karlabs-permission-role-chips">
+                <button
+                    v-for="role of roles"
+                    :key="role.id"
+                    type="button"
+                    :class="role.visible ? 'is-visible' : ''"
+                    @click="role.visible = ! role.visible"
+                >
+                    <span class="karlabs-permission-role-chip-check">
+                        <i class="las" :class="role.visible ? 'la-check' : 'la-minus'"></i>
+                    </span>
+                    <span>
+                        <strong>{{ role.name }}</strong>
+                        <small>{{ grantedCount( role ) }}/{{ permissions.length }} {{ __( 'granted' ) }}</small>
+                    </span>
+                    <i v-if="role.locked" class="las la-lock" :title="__( 'System role' )"></i>
+                </button>
             </div>
-            <div class="flex flex-auto overflow-hidden">
-                <div class="overflow-y-auto">
-                    <div class="text-gray-700 flex h-[50px]">
-                        <div v-for="role of visibleRoles" :key="role.id" class="w-32 shrink-0 items-center border-b border-box-edge justify-center flex flex-col role text-xs border-r border-table-th-edge text-fontcolor">
-                            <p class="mx-1 text-center"><span>{{ role.name }}</span></p>
-                            <span class="mx-1"><ns-checkbox @change="selectAllPermissions( role )" :field="role.field"></ns-checkbox></span>
+        </section>
+
+        <div class="karlabs-permission-workspace ns-box">
+            <aside class="karlabs-permission-groups">
+                <div class="karlabs-permission-groups-heading">
+                    <span>{{ __( 'Permission Groups' ) }}</span>
+                    <strong>{{ permissionGroups.length }}</strong>
+                </div>
+                <button
+                    type="button"
+                    :class="activeGroup === 'all' ? 'is-active' : ''"
+                    @click="activeGroup = 'all'"
+                >
+                    <span class="karlabs-permission-group-icon"><i class="las la-th-large"></i></span>
+                    <span>
+                        <strong>{{ __( 'All Permissions' ) }}</strong>
+                        <small>{{ permissions.length }} {{ __( 'items' ) }}</small>
+                    </span>
+                </button>
+                <button
+                    v-for="group of permissionGroups"
+                    :key="group.key"
+                    type="button"
+                    :class="activeGroup === group.key ? 'is-active' : ''"
+                    @click="activeGroup = group.key"
+                >
+                    <span class="karlabs-permission-group-icon"><i class="las" :class="group.icon"></i></span>
+                    <span>
+                        <strong>{{ group.label }}</strong>
+                        <small>{{ group.permissions.length }} {{ __( 'items' ) }}</small>
+                    </span>
+                </button>
+            </aside>
+
+            <main class="karlabs-permission-matrix-wrap">
+                <div v-if="visibleRoles.length === 0" class="karlabs-permission-empty-state">
+                    <i class="las la-user-shield"></i>
+                    <h3>{{ __( 'No roles are visible' ) }}</h3>
+                    <p>{{ __( 'Open Choose Roles and select at least one role to review permissions.' ) }}</p>
+                    <button type="button" @click="selectAllRoles()">{{ __( 'Show all roles' ) }}</button>
+                </div>
+
+                <div v-else-if="filteredPermissionList.length === 0" class="karlabs-permission-empty-state">
+                    <i class="las la-search"></i>
+                    <h3>{{ __( 'No permissions found' ) }}</h3>
+                    <p>{{ __( 'Try a different search term or permission group.' ) }}</p>
+                    <button type="button" @click="clearFilters()">{{ __( 'Clear filters' ) }}</button>
+                </div>
+
+                <div v-else class="karlabs-permission-matrix-scroll">
+                    <div class="karlabs-permission-matrix-row karlabs-permission-matrix-head" :style="matrixGridStyle">
+                        <div class="karlabs-permission-sticky-cell karlabs-permission-name-head">
+                            <div>
+                                <strong>{{ activeGroupLabel }}</strong>
+                                <span>{{ filteredPermissionList.length }} {{ __( 'permissions' ) }}</span>
+                            </div>
+                        </div>
+                        <div v-for="role of visibleRoles" :key="role.id" class="karlabs-permission-role-head">
+                            <div>
+                                <strong>{{ role.name }}</strong>
+                                <span>{{ grantedCount( role, filteredPermissionList ) }}/{{ filteredPermissionList.length }}</span>
+                            </div>
+                            <button
+                                type="button"
+                                :class="allGranted( role, filteredPermissionList ) ? 'is-enabled' : ''"
+                                :title="__( 'Toggle all visible permissions for this role' )"
+                                @click="toggleRolePermissions( role )"
+                            >
+                                <i class="las" :class="allGranted( role, filteredPermissionList ) ? 'la-check-double' : 'la-minus'"></i>
+                            </button>
                         </div>
                     </div>
-                    <div :key="permission.id" v-for="permission of filteredPermissions" class="permission flex h-[40px]">
-                        <div v-for="role of visibleRoles" :key="role.id" class="border-b border-table-th-edge shrink-0 w-32 text-xs flex items-center justify-center border-r">
-                            <ns-checkbox @change="submitPermissions( role, role.fields[ permission.namespace ] )" :field="role.fields[ permission.namespace ]"></ns-checkbox>
+
+                    <template v-for="group of filteredPermissionGroups" :key="group.key">
+                        <div class="karlabs-permission-matrix-row karlabs-permission-section-row" :style="matrixGridStyle">
+                            <div class="karlabs-permission-sticky-cell karlabs-permission-section-name">
+                                <span class="karlabs-permission-section-icon"><i class="las" :class="group.icon"></i></span>
+                                <div>
+                                    <strong>{{ group.label }}</strong>
+                                    <span>{{ group.permissions.length }} {{ __( 'permissions' ) }}</span>
+                                </div>
+                            </div>
+                            <div v-for="role of visibleRoles" :key="role.id" class="karlabs-permission-section-bulk">
+                                <button
+                                    type="button"
+                                    :class="allGranted( role, group.permissions ) ? 'is-enabled' : ''"
+                                    @click="toggleGroupPermissions( role, group )"
+                                >
+                                    <i class="las" :class="allGranted( role, group.permissions ) ? 'la-check' : 'la-plus'"></i>
+                                    <span>{{ grantedCount( role, group.permissions ) }}/{{ group.permissions.length }}</span>
+                                </button>
+                            </div>
                         </div>
-                    </div>
+
+                        <div
+                            v-for="permission of group.permissions"
+                            :key="permission.id"
+                            class="karlabs-permission-matrix-row karlabs-permission-item-row"
+                            :style="matrixGridStyle"
+                        >
+                            <div class="karlabs-permission-sticky-cell karlabs-permission-name-cell">
+                                <div>
+                                    <strong>{{ permission.name }}</strong>
+                                    <button type="button" @click="copyPermission( permission.namespace )" :title="__( 'Copy namespace' )">
+                                        <code>{{ permission.namespace }}</code>
+                                        <i class="las la-copy"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div v-for="role of visibleRoles" :key="role.id" class="karlabs-permission-toggle-cell">
+                                <button
+                                    type="button"
+                                    class="karlabs-permission-toggle"
+                                    :class="role.fields[ permission.namespace ].value ? 'is-enabled' : ''"
+                                    :aria-pressed="role.fields[ permission.namespace ].value"
+                                    :title="role.fields[ permission.namespace ].value ? __( 'Permission granted' ) : __( 'Permission denied' )"
+                                    @click="togglePermission( role, permission )"
+                                >
+                                    <i class="las" :class="role.fields[ permission.namespace ].value ? 'la-check' : 'la-minus'"></i>
+                                    <span>{{ role.fields[ permission.namespace ].value ? __( 'Granted' ) : __( 'Denied' ) }}</span>
+                                </button>
+                            </div>
+                        </div>
+                    </template>
                 </div>
-            </div>
+            </main>
         </div>
     </div>
 </template>
+
 <script>
-import { nsTruncate } from '~/filters/truncate';
-import { forkJoin } from "rxjs";
-import { nsHttpClient, nsSnackBar } from "~/bootstrap";
+import { nsHttpClient, nsSnackBar } from '~/bootstrap';
 import { __ } from '~/libraries/lang';
+
 export default {
     name: 'ns-permissions',
-    filters: [
-        nsTruncate,
-    ],
     data() {
         return {
             permissions: [],
             roles: [],
             searchText: '',
             showRoleSelector: false,
-        }
+            activeGroup: 'all',
+            loading: false,
+        };
     },
     computed: {
-        filteredPermissions() {
-            if ( this.searchText.length !== 0 ) {
-                return this.permissions.filter( permission => {
-                    const expression       =   new RegExp( this.searchText, 'i' );
-                    return expression.test( permission.name ) || expression.test( permission.namespace );
-                });
-            }
+        permissionGroups() {
+            const groups = new Map();
 
-            return this.permissions;
+            this.permissions.forEach( permission => {
+                const meta = this.resolvePermissionGroup( permission );
+                if ( ! groups.has( meta.key ) ) {
+                    groups.set( meta.key, {
+                        ...meta,
+                        permissions: [],
+                    } );
+                }
+                groups.get( meta.key ).permissions.push( permission );
+            } );
+
+            return Array.from( groups.values() )
+                .map( group => ({
+                    ...group,
+                    permissions: group.permissions.sort( ( a, b ) => a.name.localeCompare( b.name ) ),
+                }) )
+                .sort( ( a, b ) => a.label.localeCompare( b.label ) );
+        },
+        filteredPermissionGroups() {
+            const expression = this.searchText.trim().toLowerCase();
+            const source = this.activeGroup === 'all'
+                ? this.permissionGroups
+                : this.permissionGroups.filter( group => group.key === this.activeGroup );
+
+            return source
+                .map( group => ({
+                    ...group,
+                    permissions: group.permissions.filter( permission => {
+                        if ( ! expression ) {
+                            return true;
+                        }
+                        return permission.name.toLowerCase().includes( expression )
+                            || permission.namespace.toLowerCase().includes( expression );
+                    } ),
+                }) )
+                .filter( group => group.permissions.length > 0 );
+        },
+        filteredPermissionList() {
+            return this.filteredPermissionGroups.flatMap( group => group.permissions );
         },
         visibleRoles() {
             return this.roles.filter( role => role.visible );
-        }
+        },
+        activeGroupLabel() {
+            if ( this.activeGroup === 'all' ) {
+                return __( 'All Permissions' );
+            }
+            return this.permissionGroups.find( group => group.key === this.activeGroup )?.label || __( 'Permissions' );
+        },
+        matrixGridStyle() {
+            return {
+                gridTemplateColumns: `minmax(250px, 1.65fr) repeat(${this.visibleRoles.length}, minmax(126px, 1fr))`,
+                minWidth: `${250 + ( this.visibleRoles.length * 126 )}px`,
+            };
+        },
     },
     mounted() {
         this.loadPermissionsAndRoles();
         nsHotPress
             .create( 'ns-permissions' )
-            .whenPressed( 'shift+/', ( event ) => {
-                this.searchText     =   '';
-                setTimeout( () => {
-                    this.$refs[ 'search' ].focus();
-                }, 5 );
-            })
-            .whenPressed( '/', ( event ) => {
-                this.searchText     =   '';
-                setTimeout( () => {
-                    this.$refs[ 'search' ].focus();
-                }, 5 );
-            });
+            .whenPressed( 'shift+/', () => this.focusSearch() )
+            .whenPressed( '/', () => this.focusSearch() );
+    },
+    unmounted() {
+        nsHotPress.destroy( 'ns-permissions' );
     },
     methods: {
         __,
-
-        copyPermisson(text) {
-            navigator.clipboard.writeText(text).then(function() {
-                nsSnackBar.success( __( 'Copied to clipboard' ), null, {
-                    duration: 3000
-                });
-            }, function(err) {
-                console.error('Could not copy text: ', err);
-            });
+        focusSearch() {
+            this.searchText = '';
+            setTimeout( () => this.$refs.search?.focus(), 5 );
         },
+        clearFilters() {
+            this.searchText = '';
+            this.activeGroup = 'all';
+        },
+        resolvePermissionGroup( permission ) {
+            const namespace = String( permission.namespace || '' ).toLowerCase();
+            const tokens = namespace.split( '.' ).filter( Boolean );
+            const ignored = new Set( [
+                'nexopos', 'create', 'read', 'update', 'delete', 'manage', 'view', 'see',
+                'upload', 'access', 'edit', 'use', 'list', 'enable', 'disable', 'print',
+            ] );
+            const candidate = tokens.find( token => ! ignored.has( token ) ) || tokens[0] || 'general';
+            const aliases = {
+                user: [ 'users', __( 'Users' ), 'la-users' ],
+                users: [ 'users', __( 'Users' ), 'la-users' ],
+                role: [ 'roles', __( 'Roles & Access' ), 'la-user-shield' ],
+                roles: [ 'roles', __( 'Roles & Access' ), 'la-user-shield' ],
+                product: [ 'inventory', __( 'Products & Inventory' ), 'la-boxes' ],
+                products: [ 'inventory', __( 'Products & Inventory' ), 'la-boxes' ],
+                categories: [ 'inventory', __( 'Products & Inventory' ), 'la-boxes' ],
+                category: [ 'inventory', __( 'Products & Inventory' ), 'la-boxes' ],
+                procurement: [ 'procurements', __( 'Procurements' ), 'la-truck-loading' ],
+                procurements: [ 'procurements', __( 'Procurements' ), 'la-truck-loading' ],
+                order: [ 'orders', __( 'Orders & POS' ), 'la-cash-register' ],
+                orders: [ 'orders', __( 'Orders & POS' ), 'la-cash-register' ],
+                pos: [ 'orders', __( 'Orders & POS' ), 'la-cash-register' ],
+                report: [ 'reports', __( 'Reports' ), 'la-chart-bar' ],
+                reports: [ 'reports', __( 'Reports' ), 'la-chart-bar' ],
+                setting: [ 'settings', __( 'Settings' ), 'la-cogs' ],
+                settings: [ 'settings', __( 'Settings' ), 'la-cogs' ],
+                options: [ 'settings', __( 'Settings' ), 'la-cogs' ],
+                media: [ 'media', __( 'Media' ), 'la-images' ],
+                dashboard: [ 'dashboard', __( 'Dashboard & Widgets' ), 'la-columns' ],
+                widget: [ 'dashboard', __( 'Dashboard & Widgets' ), 'la-columns' ],
+                profile: [ 'account', __( 'Account & Profile' ), 'la-id-card' ],
+                account: [ 'account', __( 'Account & Profile' ), 'la-id-card' ],
+                customer: [ 'customers', __( 'Customers' ), 'la-address-book' ],
+                customers: [ 'customers', __( 'Customers' ), 'la-address-book' ],
+                provider: [ 'providers', __( 'Providers' ), 'la-people-carry' ],
+                providers: [ 'providers', __( 'Providers' ), 'la-people-carry' ],
+                tax: [ 'taxes', __( 'Taxes & Accounting' ), 'la-percentage' ],
+                taxes: [ 'taxes', __( 'Taxes & Accounting' ), 'la-percentage' ],
+                accounting: [ 'taxes', __( 'Taxes & Accounting' ), 'la-percentage' ],
+                module: [ 'modules', __( 'Modules & System' ), 'la-cubes' ],
+                modules: [ 'modules', __( 'Modules & System' ), 'la-cubes' ],
+                core: [ 'modules', __( 'Modules & System' ), 'la-cubes' ],
+            };
+            const resolved = aliases[ candidate ];
 
-        /**
-         * before performing a bulk edit action for a specific role
-         * we should first check if it's a system role and ask for confirmation
-         * @param {object} role
-         * @return void
-         */
-        async selectAllPermissions( role ) {
-            const roles   =   new Object;
-            roles[ role.namespace ]                     =   new Object;
-
-            let confirmed   =   false;
-
-            /**
-             * If we're attempting to edit a system role
-             * we should warn the user about that.
-             */
-            if ( role.locked ) {
-                confirmed   =   await new Promise( ( resolve, reject) => {
-                    Popup.show( nsConfirmPopup, { 
-                        title: __( 'Confirm Your Action' ), 
-                        message: __( 'Would you like to bulk edit a system role ?' ),
-                        onAction: action => {
-                            if ( action ) {
-                                return resolve( true );
-                            }
-                            return resolve( false );
-                        }
-                    })
-                });
+            if ( resolved ) {
+                return { key: resolved[0], label: resolved[1], icon: resolved[2] };
             }
 
-            if ( 
-                ! role.locked ||
-                ( role.locked && confirmed )
-            ) {    
-                const editedRoles   =   this.filterObjectByKeys( role.fields, this.filteredPermissions.map( permission => permission.namespace ) );
-
-                for( let permission in editedRoles ) {
-                    role.fields[ permission ].value             =   role.field.value;
-                    roles[ role.namespace ][ permission ]       =   role.field.value;
-                }    
-
-                /**
-                 * This will only update the currently
-                 * filtered permissions.
-                 */
-                const filtredRoles    =   this.arrayToObject( this.filteredPermissions, 'namespace', ( permission ) => {
-                    return roles[ role.namespace ][ permission.namespace ];
-                });
-
-                nsHttpClient.put( '/api/users/roles', roles )
-                    .subscribe( result => {
-                        nsSnackBar.success( result.message, null, {
-                            duration: 3000
-                        });
-                    });
-            } else {
-                /**
-                 * if there is no confirmation, let's 
-                 * revert the preview value. Since it's supposed to be a boolean
-                 * the preview value is the opposite (!)
-                 */
-                role.field.value    =   ! role.field.value;
+            return {
+                key: candidate,
+                label: candidate.replace( /[-_]/g, ' ' ).replace( /\b\w/g, letter => letter.toUpperCase() ),
+                icon: 'la-shield-alt',
+            };
+        },
+        grantedCount( role, permissionList = this.permissions ) {
+            return permissionList.filter( permission => role.fields[ permission.namespace ]?.value ).length;
+        },
+        allGranted( role, permissionList ) {
+            return permissionList.length > 0 && this.grantedCount( role, permissionList ) === permissionList.length;
+        },
+        async confirmLockedBulk( role ) {
+            if ( ! role.locked ) {
+                return true;
             }
+            return window.confirm( __( 'This is a system role. Continue with the bulk permission change?' ) );
         },
-
-        filterObjectByKeys( object, keys ) {
-            return Object.fromEntries(
-                Object.entries(object).filter(([key]) => keys.includes(key))
-            );
+        async toggleRolePermissions( role ) {
+            await this.bulkUpdateRole( role, this.filteredPermissionList, ! this.allGranted( role, this.filteredPermissionList ) );
         },
-
-        /**
-         * Maps an array to convert it into an object
-         * @param {collect} array 
-         * @param {string} key 
-         * @param {any} value 
-         */
-        arrayToObject( array, key, valueCallback ) {
-            return Object.assign(
-                {}, 
-                ...array.map(item => {
-                    return {
-                        [item[ key ]]: valueCallback( item )
-                    };
-                })
-            );
+        async toggleGroupPermissions( role, group ) {
+            await this.bulkUpdateRole( role, group.permissions, ! this.allGranted( role, group.permissions ) );
         },
+        async bulkUpdateRole( role, permissionList, value ) {
+            if ( ! await this.confirmLockedBulk( role ) ) {
+                return;
+            }
 
-        /**
-         * Submit role and permissions change
-         * @param {Role} role
-         * @param {Permission} permission
-         * @return void
-         */
-        submitPermissions( role, permission ) {
-            const roles   =   new Object;
+            const payload = { [ role.namespace ]: {} };
+            const previous = {};
+            permissionList.forEach( permission => {
+                const field = role.fields[ permission.namespace ];
+                previous[ permission.namespace ] = field.value;
+                field.value = value;
+                payload[ role.namespace ][ permission.namespace ] = value;
+            } );
 
-            roles[ role.namespace ]                     =   new Object;
-            roles[ role.namespace ][ permission.name ]  =   permission.value;
-
-            nsHttpClient.put( '/api/users/roles', roles )
-                .subscribe( result => {
-                    nsSnackBar.success( result.message, null, {
-                        duration: 3000
-                    });
-                })
+            nsHttpClient.put( '/api/users/roles', payload ).subscribe( {
+                next: result => nsSnackBar.success( result.message, null, { duration: 2500 } ),
+                error: error => {
+                    permissionList.forEach( permission => {
+                        role.fields[ permission.namespace ].value = previous[ permission.namespace ];
+                    } );
+                    nsSnackBar.error( error.message || __( 'The permissions could not be updated.' ) );
+                },
+            } );
         },
+        togglePermission( role, permission ) {
+            const field = role.fields[ permission.namespace ];
+            const previous = field.value;
+            field.value = ! field.value;
+            const payload = {
+                [ role.namespace ]: {
+                    [ permission.namespace ]: field.value,
+                },
+            };
 
-        /**
-         * Select all roles
-         * @return void
-         */
+            nsHttpClient.put( '/api/users/roles', payload ).subscribe( {
+                next: result => nsSnackBar.success( result.message, null, { duration: 1800 } ),
+                error: error => {
+                    field.value = previous;
+                    nsSnackBar.error( error.message || __( 'The permission could not be updated.' ) );
+                },
+            } );
+        },
         selectAllRoles() {
-            this.roles.forEach( role => {
-                role.visible     =   true;
-            });
+            this.roles.forEach( role => role.visible = true );
+            this.showRoleSelector = false;
         },
-
-        /**
-         * Unselect all roles
-         * @return void
-         */
         unselectAllRoles() {
-            this.roles.forEach( role => {
-                role.visible     =   false;
-            });
+            this.roles.forEach( role => role.visible = false );
         },
-
-        /**
-         * Load Permission and roles
-         * @return void
-         */
+        copyPermission( text ) {
+            navigator.clipboard.writeText( text ).then( () => {
+                nsSnackBar.success( __( 'Permission namespace copied.' ), null, { duration: 1800 } );
+            } ).catch( () => {
+                nsSnackBar.error( __( 'Unable to copy the permission namespace.' ) );
+            } );
+        },
         loadPermissionsAndRoles() {
-            return forkJoin([
-                nsHttpClient.get( '/api/users/roles' ),
-                nsHttpClient.get( '/api/users/permissions' ),
-            ]).subscribe( result => {
-                this.permissions    =   result[1];
-                this.roles          =   result[0].map( role => {
-                    let isChecked           =   false;
-                    role.fields             =   {};
-                    role.visible            =   true;
-                    role.field              =   {
-                        type: 'checkbox',
-                        name: role.namespace,
-                        value: false
-                    }
+            this.loading = true;
+            let permissionsLoaded = false;
+            let rolesLoaded = false;
+            let rawRoles = [];
+
+            const finish = () => {
+                if ( ! permissionsLoaded || ! rolesLoaded ) {
+                    return;
+                }
+
+                this.roles = rawRoles.map( role => {
+                    const rolePermissions = Array.isArray( role.permissions ) ? role.permissions : [];
+                    role.visible = true;
+                    role.fields = {};
                     this.permissions.forEach( permission => {
-                        role.fields[ permission.namespace ]     =   {
+                        role.fields[ permission.namespace ] = {
                             type: 'checkbox',
-                            value: role.permissions
-                                .filter( role_permission => role_permission.namespace === permission.namespace )
-                                .length > 0,
+                            value: rolePermissions.some( rolePermission => rolePermission.namespace === permission.namespace ),
                             name: permission.namespace,
                             label: null,
                         };
-                    });
-
+                    } );
                     return role;
-                });
-            });
-        }
-    }
-}
+                } );
+                this.loading = false;
+            };
+
+            nsHttpClient.get( '/api/users/permissions' ).subscribe( {
+                next: permissions => {
+                    this.permissions = Array.isArray( permissions ) ? permissions : [];
+                    permissionsLoaded = true;
+                    finish();
+                },
+                error: error => nsSnackBar.error( error.message || __( 'Unable to load permissions.' ) ),
+            } );
+
+            nsHttpClient.get( '/api/users/roles' ).subscribe( {
+                next: roles => {
+                    rawRoles = Array.isArray( roles ) ? roles : [];
+                    rolesLoaded = true;
+                    finish();
+                },
+                error: error => nsSnackBar.error( error.message || __( 'Unable to load roles.' ) ),
+            } );
+        },
+    },
+};
 </script>

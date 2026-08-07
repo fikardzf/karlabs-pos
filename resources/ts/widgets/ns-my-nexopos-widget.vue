@@ -1,6 +1,6 @@
 <template>
-    <div id="ns-my-nexopos-widget" class="ns-box flex flex-auto flex-col overflow-hidden rounded-lg border border-box-edge bg-box-background text-fontcolor shadow">
-        <div class="ns-box-header flex items-center justify-between border-b border-box-edge p-2">
+    <div id="ns-my-nexopos-widget" class="ns-box karlabs-dashboard-widget flex flex-auto flex-col overflow-hidden border border-box-edge bg-box-background text-fontcolor">
+        <div class="karlabs-dashboard-widget-header">
             <div class="flex min-w-0 items-center gap-2">
                 <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded border border-info-secondary bg-info-primary text-info-tertiary">
                     <i class="las" :class="isConnected ? 'la-check-circle' : 'la-plug'"></i>
@@ -20,7 +20,7 @@
             </div>
         </div>
 
-        <div v-if="! isConnected" class="flex flex-auto flex-col gap-4 p-4">
+        <div v-if="! isConnected" class="karlabs-dashboard-core-body flex flex-auto flex-col gap-3 p-3">
             <div class="rounded border border-box-edge bg-box-elevation-background p-4">
                 <div class="mb-3 flex items-center gap-2 text-info-tertiary">
                     <i class="las la-cloud text-2xl"></i>
@@ -58,7 +58,7 @@
             </div>
         </div>
 
-        <div v-else class="flex flex-auto flex-col gap-4 p-4">
+        <div v-else class="karlabs-dashboard-core-body flex flex-auto flex-col gap-3 p-3">
             <div class="grid gap-3">
                 <a
                     v-for="item of connectedSuggestions"
